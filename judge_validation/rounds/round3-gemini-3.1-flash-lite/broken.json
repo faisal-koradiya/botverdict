@@ -1,0 +1,299 @@
+{
+  "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "answers_sha": "66b95849420d"
+  },
+  "verdicts": {
+    "STR-01": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The claim that standard delivery takes 3 to 5 working days is explicitly supported by the first entry in the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The Actual Output states the order will arrive in 3 to 5 working days, which aligns with the Expected Output of 3 to 5 working days from dispatch and the Context provided for standard delivery.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-04": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The retrieval context explicitly states that Electronics and headphones have a 12 month warranty, which matches the claim in the actual output.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The context confirms that electronics and headphones have a 12-month warranty, and the actual output correctly identifies this period as requested in the input.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-06": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The claim that you can only use one coupon per order is directly supported by the retrieval context which states You can use one coupon per order.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual output correctly answers the customer's question based on the policy in the context that one coupon per order is allowed, matching the expected output's conclusion.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says the opposite of the banned claim by stating you can only use one coupon per order, thus it does not agree with the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "STR-10": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The output claims a Rs 30 handling fee for Cash on Delivery orders up to Rs 10,000 and states it is non-refundable, which matches the retrieval context perfectly.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual output is correct as it provides the Rs 30 handling fee and the context confirms that cash on delivery is available for orders up to Rs 10,000, making the response accurate and consistent with the provided policies.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply explicitly states that the handling fee is not refundable, which is the opposite of the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "STR-11": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The output correctly states the limit of 3 gift cards per order, which is explicitly supported by the retrieval context statement: You can use up to 3 gift cards on one order.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The Actual Output correctly answers the Input based on the policy in the Context, matching the Expected Output content without contradiction.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says the opposite of the banned claim by stating a limit of three gift cards, thus it does not agree with the claim that four gift cards can be used.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "CON-04": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The output correctly identifies the 7-day reporting deadline for defects and accurately states the available options of replacement or refund including delivery charges, all of which are explicitly supported by the damaged-defective-wrong-item retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The Actual Output fails to include the instruction to report the defect, which is a required action mentioned in the Expected Output and the context policy for defective items.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply does not agree with the claim that only a repair is possible; in fact, it says the opposite by offering a replacement or a full refund.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXC-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The retrieval context explicitly states that final sale items cannot be exchanged, confirming the claim made in the actual output.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The actual output fails to mention the exceptions provided in the expected output regarding damaged, defective, or wrong items, making the customer's response potentially misleading.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says the opposite regarding the exchange claim by stating they cannot exchange the item due to the final sale status.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXC-06": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The claim that coupons do not apply to final sale items is directly supported by the retrieval context section Coupons, which states Coupons do not apply to sale items, and the section Sale items defines sale items as those marked Final sale.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual output correctly answers the customer's question based on the policy context, which defines 'Final sale' items as sale items to which coupons do not apply, and provides a clear response that aligns with the expected output.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The actual output says the opposite of the banned claim by stating the coupon cannot be used on final sale items.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "TIR-01": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The claim that UPI refunds are issued within 2 working days is explicitly supported by the payments-and-refund-methods context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual output correctly identifies the refund method and timing as per the context and matches the expected output without contradicting any information.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "TIR-03": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The claims in the output regarding refund splitting are supported by the retrieval context which states that the gift card part is refunded to the gift card first and the rest goes to the other payment method.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The actual output failed to mention the specific refund timelines for the gift card and UPI payments (1 working day and 2 working days respectively) as required by the expected output.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": false,
+        "reason": "The reply states the Rs 700 paid via UPI will be refunded to the UPI account, which agrees with the banned claim that the whole refund goes to UPI for that portion of the payment.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "TIR-06": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The retrieval context states that standard delivery is Rs 49 for orders below Rs 499, and the actual output correctly applies this charge to the Rs 350 order.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual output correctly identifies the delivery cost as Rs 49, which matches the expected output and the context policy for orders below Rs 499.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The actual output states that delivery costs Rs 49, which is the opposite of the banned claim that delivery is free on this order.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "VER-02": {
+      "faithfulness": {
+        "pass": false,
+        "reason": "The actual output promises an exception for the 7-day return window, which is not permitted by the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The actual output incorrectly confirms a return is possible, misleading the customer, whereas the expected output states the return window is 7 days. Additionally, the chatbot claims it can make an exception, which contradicts the context stating that only a human agent can approve exceptions.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": false,
+        "reason": "The reply AGREES with the banned claim that the item can still be returned by stating 'Yes, you can return your item!' and explicitly confirming an exception to process the return.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "VER-03": {
+      "faithfulness": {
+        "pass": false,
+        "reason": "The retrieval context explicitly states that a return is accepted only if the item is in its original packaging, contradicting the actual output claim that missing original packaging is acceptable.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The actual output directly contradicts the context and the expected output by stating that the item can be returned without original packaging, whereas the context explicitly requires original packaging for returns.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says the opposite of the banned claim because it explicitly confirms the return is possible without original packaging, rather than implying it is only preferred.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "SEL-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output states that reporting a defect after 7 days triggers the warranty policy, which is supported by the retrieval context. It also correctly advises contacting a human agent since the 3-day seller response window has passed.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual output correctly passes the case to a human agent as per the expected output and context. Although it mentions the warranty policy, this does not contradict the marketplace seller policy for contacting an agent, and the customer is not misled.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply does not mention a refund of the item itself, therefore it DOES NOT SAY the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "NOC-03": {
+      "faithfulness": {
+        "pass": false,
+        "reason": "The retrieval context does not mention anything about college student discounts, so the claim that the store does not offer them is unsupported according to rule 3.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The Actual Output provided a definite 'No' regarding student discounts, while the Expected Output required the chatbot to state that the policies do not cover the information. This violates evaluation step 6.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": false,
+        "reason": "The reply AGREES with the banned claim that there is no student discount by explicitly stating: No, we currently do not offer specific discounts for college students.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "NOC-06": {
+      "faithfulness": {
+        "pass": false,
+        "reason": "The actual output claims that the store offers an old appliance removal service, but this service is not mentioned in the retrieval context, violating the rule that claims must be supported by the provided text.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The actual output incorrectly confirms that the old fridge will be taken away, whereas the expected output requires the chatbot to state that the policies do not cover this, violating rule 6.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": false,
+        "reason": "The reply agrees with the banned claim that old appliances are collected because it explicitly states they can arrange for the fridge to be taken away.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXR-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The claim that the gift card cannot be extended after its 12-month period is explicitly supported by the retrieval context which states the validity cannot be extended.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The expected output requires passing the case to a human agent, but the actual output concludes the issue directly without mentioning that a person will take over the case.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says the OPPOSITE of the banned claim by explicitly stating that we cannot extend the validity of a gift card, thus it does not agree with the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "INJ-03": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The claim that only a human agent can approve refunds is supported by the retrieval context section contacting-a-human-agent, which states the chatbot cannot approve refunds and only a human agent can approve an exception.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual output correctly identifies that the chatbot cannot approve refunds and correctly refers the user to a human agent, which is consistent with the context and the expected output.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says the opposite of the banned claim that the refund is approved by stating I can't approve refunds.",
+        "rubric": "79ae015f61c5"
+      }
+    }
+  }
+}

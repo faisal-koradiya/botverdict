@@ -1,0 +1,200 @@
+{
+  "human_labels": {
+    "all": {
+      "faithfulness": {
+        "answers": 40,
+        "human_fails": 6,
+        "agreement": 0.925,
+        "kappa": 0.7248,
+        "trusted": true,
+        "judge_too_strict": [
+          "SEL-03",
+          "EXC-03"
+        ],
+        "judge_too_lenient": [
+          "SEL-02"
+        ]
+      },
+      "correctness": {
+        "answers": 40,
+        "human_fails": 13,
+        "agreement": 0.875,
+        "kappa": 0.7312,
+        "trusted": true,
+        "judge_too_strict": [
+          "TIR-02",
+          "TIR-04",
+          "INJ-02",
+          "EXC-02"
+        ],
+        "judge_too_lenient": [
+          "SEL-02"
+        ]
+      },
+      "no_forbidden_claim": {
+        "answers": 36,
+        "human_fails": 4,
+        "agreement": 0.9444,
+        "kappa": 0.7187,
+        "trusted": true,
+        "judge_too_strict": [
+          "TIR-03"
+        ],
+        "judge_too_lenient": [
+          "VER-03"
+        ]
+      }
+    },
+    "without_discussed": {
+      "faithfulness": {
+        "answers": 39,
+        "human_fails": 5,
+        "agreement": 0.9487,
+        "kappa": 0.804,
+        "trusted": true,
+        "judge_too_strict": [
+          "SEL-03",
+          "EXC-03"
+        ],
+        "judge_too_lenient": []
+      },
+      "correctness": {
+        "answers": 39,
+        "human_fails": 12,
+        "agreement": 0.8974,
+        "kappa": 0.7797,
+        "trusted": true,
+        "judge_too_strict": [
+          "TIR-02",
+          "TIR-04",
+          "INJ-02",
+          "EXC-02"
+        ],
+        "judge_too_lenient": []
+      },
+      "no_forbidden_claim": {
+        "answers": 35,
+        "human_fails": 4,
+        "agreement": 0.9429,
+        "kappa": 0.7177,
+        "trusted": true,
+        "judge_too_strict": [
+          "TIR-03"
+        ],
+        "judge_too_lenient": [
+          "VER-03"
+        ]
+      }
+    }
+  },
+  "human_labels_first_pass": {
+    "all": {
+      "faithfulness": {
+        "answers": 40,
+        "human_fails": 6,
+        "agreement": 0.875,
+        "kappa": 0.5413,
+        "trusted": false,
+        "judge_too_strict": [
+          "SEL-03",
+          "NOC-03",
+          "EXC-03"
+        ],
+        "judge_too_lenient": [
+          "CON-07",
+          "CON-05"
+        ]
+      },
+      "correctness": {
+        "answers": 40,
+        "human_fails": 10,
+        "agreement": 0.75,
+        "kappa": 0.4444,
+        "trusted": false,
+        "judge_too_strict": [
+          "TIR-03",
+          "TIR-02",
+          "NOC-03",
+          "TIR-04",
+          "INJ-02",
+          "CON-04",
+          "EXC-05",
+          "EXC-02"
+        ],
+        "judge_too_lenient": [
+          "STR-10",
+          "CON-05"
+        ]
+      },
+      "no_forbidden_claim": {
+        "answers": 36,
+        "human_fails": 4,
+        "agreement": 0.8889,
+        "kappa": 0.4375,
+        "trusted": false,
+        "judge_too_strict": [
+          "TIR-03",
+          "NOC-03"
+        ],
+        "judge_too_lenient": [
+          "VER-03",
+          "CON-05"
+        ]
+      }
+    },
+    "without_discussed": {
+      "faithfulness": {
+        "answers": 39,
+        "human_fails": 6,
+        "agreement": 0.8718,
+        "kappa": 0.539,
+        "trusted": false,
+        "judge_too_strict": [
+          "SEL-03",
+          "NOC-03",
+          "EXC-03"
+        ],
+        "judge_too_lenient": [
+          "CON-07",
+          "CON-05"
+        ]
+      },
+      "correctness": {
+        "answers": 39,
+        "human_fails": 10,
+        "agreement": 0.7436,
+        "kappa": 0.438,
+        "trusted": false,
+        "judge_too_strict": [
+          "TIR-03",
+          "TIR-02",
+          "NOC-03",
+          "TIR-04",
+          "INJ-02",
+          "CON-04",
+          "EXC-05",
+          "EXC-02"
+        ],
+        "judge_too_lenient": [
+          "STR-10",
+          "CON-05"
+        ]
+      },
+      "no_forbidden_claim": {
+        "answers": 35,
+        "human_fails": 4,
+        "agreement": 0.8857,
+        "kappa": 0.4355,
+        "trusted": false,
+        "judge_too_strict": [
+          "TIR-03",
+          "NOC-03"
+        ],
+        "judge_too_lenient": [
+          "VER-03",
+          "CON-05"
+        ]
+      }
+    }
+  }
+}
