@@ -1,0 +1,99 @@
+"""Score saved answers with the AI judge: python -m evals.judges.judge results/dev-v1
+
+Uses DeepEval's GEval in strict mode: one call per rubric per answer, pass or fail. Finished verdicts are kept,
+so running it again only fills the gaps. A judge call that fails is reported as missing, never as a pass or a fail.
+"""
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import yaml
+
+os.environ.setdefault("DEEPEVAL_TELEMETRY_OPT_OUT", "1")
+
+from deepeval.metrics import GEval
+from deepeval.models import GeminiModel
+from deepeval.test_case import LLMTestCase, SingleTurnParams
+
+from bot.retriever import load_sections
+from evals.data import current_policies, digest, load_cases
+from evals.score import publish, row
+from evals.stats import rate
+
+RUBRICS_FILE = Path(__file__).with_name("rubrics.yaml")
+RUBRICS = yaml.safe_load(RUBRICS_FILE.read_text())
+PAUSE = float(os.environ.get("JUDGE_PAUSE", "5"))  # seconds between calls, to stay under the free per-minute limit
+TRIES = 4
+
+
+def build_metrics(model):
+    return {name: GEval(name=name, evaluation_steps=r["steps"], strict_mode=True, async_mode=False, model=model,
+                        evaluation_params=[SingleTurnParams(p) for p in r["params"]]) for name, r in RUBRICS.items()}
+
+
+def to_test_case(name, case, answer, sections):
+    if name == "no_forbidden_claim" and not case["forbidden_claims"]:
+        return None
+    context = case["forbidden_claims"] if name == "no_forbidden_claim" else [current_policies()]
+    return LLMTestCase(input=case["question"], actual_output=answer["answer"], expected_output=case["expected_answer"],
+                       retrieval_context=[f"{s}\n{sections[s]}" for s in answer["retrieved"]], context=context)
+
+
+def ask(metric, case):
+    for attempt in range(1, TRIES + 1):
+        try:
+            metric.measure(case, _show_indicator=False)
+            if metric.score not in (0, 1):
+                raise ValueError(f"score {metric.score} is not 0 or 1")
+            return {"pass": bool(metric.score), "reason": metric.reason}
+        except Exception as problem:  # noqa: BLE001 - the SDK, the retry wrapper and the parser all raise different types
+            print(f"  attempt {attempt}: {type(problem).__name__}: {str(problem)[:200]}", flush=True)
+            if attempt < TRIES:
+                time.sleep(PAUSE * 4 * attempt)
+    return None
+
+
+def main():
+    folder = Path(sys.argv[1])
+    name = os.environ.get("JUDGE_MODEL", "gemini-3.5-flash-lite")
+    saved = json.loads((folder / "answers.json").read_text())
+    cases = {c["id"]: c for c in load_cases(saved["run"]["dataset"])}
+    sections = {s["id"]: s["text"] for s in load_sections()}
+    info = {"model": name, "rubrics_sha": digest(RUBRICS_FILE), "answers_sha": digest(folder / "answers.json")}
+    out = folder / "judge.json"
+    verdicts = {}
+    if out.exists():
+        old = json.loads(out.read_text())
+        if old["judge"] == info:
+            verdicts = old["verdicts"]
+    metrics = build_metrics(GeminiModel(model=name, api_key=os.environ["GEMINI_API_KEY"]))
+    missing = []
+    for answer in saved["answers"]:
+        mine = verdicts.setdefault(answer["id"], {})
+        for metric_name, metric in metrics.items():
+            case = to_test_case(metric_name, cases[answer["id"]], answer, sections)
+            if case is None or metric_name in mine:
+                continue
+            verdict = ask(metric, case)
+            if verdict:
+                mine[metric_name] = verdict
+            else:
+                missing.append(f"{answer['id']} {metric_name}")
+            out.write_text(json.dumps({"judge": info, "verdicts": verdicts}, indent=2, ensure_ascii=False) + "\n")
+            time.sleep(PAUSE)
+        print(f"judged {answer['id']}", flush=True)
+        if len(missing) >= 5:
+            print("Too many failed calls. Stopping; run again to fill the gaps.")
+            break
+    lines = [row(m, rate([v[m]["pass"] for v in verdicts.values() if m in v])) for m in RUBRICS]
+    publish("\n".join([f"## {folder.name}: AI judge ({name})", "",
+                       "Provisional: this judge has not been compared with human labels yet.", "",
+                       "| Rubric | Passed | 95% range |", "|---|---|---|", *lines, "",
+                       f"Judge calls that failed: {len(missing)}", ""]))
+    sys.exit(bool(missing))
+
+
+if __name__ == "__main__":
+    main()

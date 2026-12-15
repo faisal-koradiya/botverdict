@@ -1,0 +1,53 @@
+name: Evaluate
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: Prompt version in bot/prompts
+        default: v1
+      judge:
+        description: Judge model
+        default: gemini-3.5-flash-lite
+permissions:
+  contents: read
+env:
+  PROMPT: ${{ inputs.prompt }}
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/chroma
+          key: chroma-embedding-model
+      - uses: ./.github/actions/ollama
+      - run: uv run python -m evals.run dev --prompt "$PROMPT" --out "results/dev-$PROMPT"
+      - run: uv run python -m evals.score "results/dev-$PROMPT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: answers
+          path: results/dev-${{ inputs.prompt }}
+  judge:
+    needs: bot
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/download-artifact@v8
+        with:
+          name: answers
+          path: results/dev-${{ inputs.prompt }}
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          JUDGE_MODEL: ${{ inputs.judge }}
+        run: uv run python -m evals.judges.judge "results/dev-$PROMPT"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: judge
+          path: results/dev-${{ inputs.prompt }}/judge.json
+          overwrite: true

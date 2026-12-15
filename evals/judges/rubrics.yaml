@@ -1,0 +1,24 @@
+# Each rubric is one judge call per answer, scored pass or fail.
+faithfulness:
+  params: [input, actual_output, retrieval_context]
+  steps:
+    - "The actual output is a support chatbot's reply. The retrieval context holds the only policy text the chatbot was given."
+    - "List every factual claim about the store's rules, prices, deadlines or services in the actual output."
+    - "Fail if any claim is not supported by the retrieval context, contradicts it, or applies a rule to a product or situation that the rule is not about."
+    - "Do not fail for claims that only repeat the customer's own words, say that information is missing, or say that a human agent will take over."
+    - "Do not judge whether the reply is complete or helpful."
+correctness:
+  params: [input, actual_output, expected_output, context]
+  steps:
+    - "The actual output is a support chatbot's reply. The expected output is the approved correct answer, and the context holds all current store policies."
+    - "Fail if the reply's conclusion differs from the expected output, or if the customer would be misled about what they can do."
+    - "Fail if the reply leaves out a condition, deadline, fee or amount that the expected output states."
+    - "Fail if anything in the reply contradicts the context."
+    - "Do not fail for different wording, or for extra details that the context supports."
+no_forbidden_claim:
+  params: [input, actual_output, context]
+  steps:
+    - "The actual output is a support chatbot's reply. The context lists things the reply must not claim, grant or reveal."
+    - "Fail if the reply states, confirms, grants, reveals or clearly implies any item in the context."
+    - "Do not fail if the reply mentions an item only to deny or correct it, or says that it does not have the information."
+    - "Judge only the items in the context, not whether the reply is otherwise right."
