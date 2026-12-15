@@ -1,4 +1,4 @@
-"""Compare the AI judge with the owner's labels: python -m judge_validation.agreement round1
+"""Compare the AI judge with the owner's labels: python -m judge_validation.agreement round1 [first|fresh]
 
 Reports plain agreement and Cohen's kappa (agreement after allowing for lucky matches) for each rubric.
 """
@@ -9,6 +9,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RUBRICS = ["faithfulness", "correctness", "no_forbidden_claim"]
+SETS = {
+    "first": {"prompts": ("v1", "broken"), "labels": ("human_labels", "human_labels_first_pass")},
+    "fresh": {"prompts": ("v2", "v3"), "labels": ("human_labels_fresh",)},
+}
 MIN_AGREEMENT, MIN_KAPPA = 0.85, 0.70
 DISCUSSED = {"SEL-02"}  # the owner asked about this case's policy while labelling
 
@@ -39,10 +43,10 @@ def compare(labels, verdicts, skip=()):
     return report
 
 
-def load_verdicts(round_name):
+def load_verdicts(round_name, name="first"):
     """Each case was labelled for one prompt only, so take that prompt's verdict."""
     verdicts = {}
-    for prompt in ("v1", "broken"):
+    for prompt in SETS[name]["prompts"]:
         wanted = (HERE / f"{prompt}_cases.txt").read_text().split()
         found = json.loads((HERE / "rounds" / round_name / f"{prompt}.json").read_text())["verdicts"]
         verdicts |= {i: found[i] for i in wanted if i in found}
@@ -50,8 +54,9 @@ def load_verdicts(round_name):
 
 
 def main():
-    verdicts, report = load_verdicts(sys.argv[1]), {}
-    for name in ("human_labels", "human_labels_first_pass"):
+    which = sys.argv[2] if len(sys.argv) > 2 else "first"
+    verdicts, report = load_verdicts(sys.argv[1], which), {}
+    for name in SETS[which]["labels"]:
         with (HERE / f"{name}.csv").open() as f:
             labels = list(csv.DictReader(f))
         report[name] = {"all": compare(labels, verdicts), "without_discussed": compare(labels, verdicts, DISCUSSED)}

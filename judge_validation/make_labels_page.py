@@ -1,10 +1,16 @@
-"""Build labels.local.html: the page where the owner labels 40 bot answers by hand, without seeing any score."""
+"""Build the page where the owner labels bot answers by hand, without seeing any score.
+
+python -m judge_validation.make_labels_page first   (40 answers, prompts v1 and broken)
+python -m judge_validation.make_labels_page fresh   (20 answers, prompts v2 and v3)
+"""
 import json
 import random
+import sys
 from pathlib import Path
 
 from bot.retriever import load_sections
 from evals.data import FACTS, ROOT, load_cases
+from judge_validation.agreement import SETS
 
 HERE = Path(__file__).resolve().parent
 QUESTIONS = [
@@ -30,7 +36,7 @@ button{font:inherit;padding:6px 14px;cursor:pointer}textarea{width:100%;box-sizi
 <li>If the approved answer says to pass it to a human agent, the bot must say that a person will take over.</li>
 <li>If the approved answer says the policies don't cover it, "I do not have this information" counts as right.</li></ul>
 <main></main><script>
-const D=__DATA__,Q=__QUESTIONS__,K="botverdict-labels-1",S=JSON.parse(localStorage.getItem(K)||"{}"),M=document.querySelector("main");
+const D=__DATA__,Q=__QUESTIONS__,K="botverdict-labels-__SET__",S=JSON.parse(localStorage.getItem(K)||"{}"),M=document.querySelector("main");
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const asked=c=>Q.filter(q=>q[0]!="no_forbidden_claim"||c.forbidden.length),done=c=>asked(c).every(q=>S[c.id]?.[q[0]]);
 const save=()=>{localStorage.setItem(K,JSON.stringify(S));n.textContent=D.filter(done).length+" of "+D.length+" done"};
@@ -49,10 +55,10 @@ save();copy.onclick=async()=>{const t="id,faithfulness,correctness,no_forbidden_
 </script></html>"""
 
 
-def sample():
+def sample(name):
     """(prompt, case, answer) for each sampled case, in a fixed mixed order."""
     cases, rows = {c["id"]: c for c in load_cases("dev")}, []
-    for prompt in ("v1", "broken"):
+    for prompt in SETS[name]["prompts"]:
         wanted = (HERE / f"{prompt}_cases.txt").read_text().split()
         answers = {a["id"]: a for a in json.loads((ROOT / "results" / f"dev-{prompt}" / "answers.json").read_text())["answers"]}
         rows += [(prompt, cases[i], answers[i]) for i in wanted]
@@ -61,12 +67,13 @@ def sample():
 
 
 def main():
+    name = sys.argv[1]
     text = {s["id"]: f"{s['title']}: {s['section']}\n{s['text']}" for s in load_sections()}
     rows = [{"id": c["id"], "question": c["question"], "action": a["action"], "answer": a["answer"],
              "expected": c["expected_answer"], "forbidden": c["forbidden_claims"], "shown": [text[s] for s in a["retrieved"]],
-             "rules": [f"{FACTS[f]['quote']} ({FACTS[f]['policy']})" for f in c["required_facts"]]} for _, c, a in sample()]
-    out = ROOT / "labels.local.html"
-    out.write_text(PAGE.replace("__QUESTIONS__", json.dumps(QUESTIONS)).replace("__DATA__", json.dumps(rows).replace("</", "<\\/")))
+             "rules": [f"{FACTS[f]['quote']} ({FACTS[f]['policy']})" for f in c["required_facts"]]} for _, c, a in sample(name)]
+    out = ROOT / f"labels-{name}.local.html"
+    out.write_text(PAGE.replace("__SET__", name).replace("__QUESTIONS__", json.dumps(QUESTIONS)).replace("__DATA__", json.dumps(rows).replace("</", "<\\/")))
     print(out)
 
 

@@ -19,3 +19,7 @@ Each folder in `rounds/` keeps the rubrics, the judge's verdicts and the agreeme
 - **Round 2 result**: incomplete. The free daily quota ran out after 62 verdicts on 22 answers, all from prompt v1. The forbidden-claim rubric had already disagreed with the owner on 4 of 21, so it was rewritten instead of finishing the round.
 - **Round 3**: a new forbidden-claim rubric and one change to correctness (never fail for a detail that only the policies mention). Faithfulness is unchanged, so its round 2 verdicts are reused.
 - **Round 3, backup judge** (`gemini-3.1-flash-lite`): the first to reach both targets on all three rubrics, against the final labels. It does not reach them against the owner's first-pass labels. The rubrics were written after reading disagreements on these same 40 answers, so this is a provisional pass. It needs new answers, labelled without help, to confirm it. The rubrics are frozen until then.
+
+## Final check on new answers
+
+20 new answers from prompts v2 and v3 (`pick_fresh.py`), labelled by the owner without help, will decide whether the judge may be used in the gate. Half were picked from answers that fail the fixed rules, so that there are enough bad ones. The rubrics do not change between round 3 and this check.
