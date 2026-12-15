@@ -7,3 +7,4 @@ smoke/out/
 *.local.md
 .ollama-models/
 *.local.html
+*.local.json

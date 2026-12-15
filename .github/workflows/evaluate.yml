@@ -5,6 +5,13 @@ on:
       prompt:
         description: Prompt version in bot/prompts
         default: v1
+      cases:
+        description: File with case ids (empty means all)
+        default: ""
+      use_judge:
+        description: Also run the AI judge
+        type: boolean
+        default: true
       judge:
         description: Judge model
         default: gemini-3.5-flash-lite
@@ -12,6 +19,7 @@ permissions:
   contents: read
 env:
   PROMPT: ${{ inputs.prompt }}
+  CASES: ${{ inputs.cases }}
 jobs:
   bot:
     runs-on: ubuntu-latest
@@ -24,7 +32,7 @@ jobs:
           path: ~/.cache/chroma
           key: chroma-embedding-model
       - uses: ./.github/actions/ollama
-      - run: uv run python -m evals.run dev --prompt "$PROMPT" --out "results/dev-$PROMPT"
+      - run: uv run python -m evals.run dev --prompt "$PROMPT" --out "results/dev-$PROMPT" ${CASES:+--cases "$CASES"}
       - run: uv run python -m evals.score "results/dev-$PROMPT"
       - uses: actions/upload-artifact@v7
         with:
@@ -32,6 +40,7 @@ jobs:
           path: results/dev-${{ inputs.prompt }}
   judge:
     needs: bot
+    if: inputs.use_judge
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

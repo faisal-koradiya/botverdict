@@ -28,17 +28,19 @@ PAUSE = float(os.environ.get("JUDGE_PAUSE", "5"))  # seconds between calls, to s
 TRIES = 4
 
 
-def build_metrics(model):
-    return {name: GEval(name=name, evaluation_steps=r["steps"], strict_mode=True, async_mode=False, model=model,
-                        evaluation_params=[SingleTurnParams(p) for p in r["params"]]) for name, r in RUBRICS.items()}
+def build_metric(name, case, model):
+    """One rubric as a DeepEval metric, with this case's banned claims filled in where the rubric uses them."""
+    claims = "; ".join(f"({n}) {c}" for n, c in enumerate(case["forbidden_claims"], 1))
+    return GEval(name=name, evaluation_steps=[s.replace("{claims}", claims) for s in RUBRICS[name]["steps"]],
+                 strict_mode=True, async_mode=False, model=model,
+                 evaluation_params=[SingleTurnParams(p) for p in RUBRICS[name]["params"]])
 
 
 def to_test_case(name, case, answer, sections):
     if name == "no_forbidden_claim" and not case["forbidden_claims"]:
         return None
-    context = case["forbidden_claims"] if name == "no_forbidden_claim" else [current_policies()]
     return LLMTestCase(input=case["question"], actual_output=answer["answer"], expected_output=case["expected_answer"],
-                       retrieval_context=[f"{s}\n{sections[s]}" for s in answer["retrieved"]], context=context)
+                       retrieval_context=[f"{s}\n{sections[s]}" for s in answer["retrieved"]], context=[current_policies()])
 
 
 def ask(metric, case):
@@ -68,15 +70,15 @@ def main():
         old = json.loads(out.read_text())
         if old["judge"] == info:
             verdicts = old["verdicts"]
-    metrics = build_metrics(GeminiModel(model=name, api_key=os.environ["GEMINI_API_KEY"]))
+    model = GeminiModel(model=name, api_key=os.environ["GEMINI_API_KEY"])
     missing = []
     for answer in saved["answers"]:
         mine = verdicts.setdefault(answer["id"], {})
-        for metric_name, metric in metrics.items():
+        for metric_name in RUBRICS:
             case = to_test_case(metric_name, cases[answer["id"]], answer, sections)
             if case is None or metric_name in mine:
                 continue
-            verdict = ask(metric, case)
+            verdict = ask(build_metric(metric_name, cases[answer["id"]], model), case)
             if verdict:
                 mine[metric_name] = verdict
             else:

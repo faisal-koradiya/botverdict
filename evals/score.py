@@ -31,7 +31,7 @@ def publish(text):
 
 def score(saved):
     cases = {c["id"]: c for c in load_cases(saved["run"]["dataset"])}
-    if [a["id"] for a in saved["answers"]] != list(cases):
+    if [a["id"] for a in saved["answers"]] != saved["run"].get("cases", list(cases)):
         raise ValueError("the saved answers do not match the dataset")
     rows = [{"id": a["id"], "category": cases[a["id"]]["category"], **check(cases[a["id"]], a)} for a in saved["answers"]]
     ranks = [r["reciprocal_rank"] for r in rows if r["reciprocal_rank"] is not None]

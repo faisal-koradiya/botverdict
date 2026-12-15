@@ -41,11 +41,11 @@ def no_waiting(monkeypatch):
 @pytest.mark.parametrize("name, shown, hidden", [
     ("faithfulness", ["SECTION TEXT"], ["EXPECTED", "FORBIDDEN"]),
     ("correctness", ["EXPECTED", "within 7 days of delivery"], ["FORBIDDEN"]),
-    ("no_forbidden_claim", ["FORBIDDEN"], ["EXPECTED", "SECTION TEXT"]),
+    ("no_forbidden_claim", ["FALSE statements", "(1) FORBIDDEN"], ["EXPECTED", "SECTION TEXT", "{claims}"]),
 ])
 def test_one_call_with_only_the_text_that_rubric_needs(name, shown, hidden):
     model = FakeJudge([OK])
-    metric = judge.build_metrics(model)[name]
+    metric = judge.build_metric(name, CASE, model)
     assert judge.ask(metric, judge.to_test_case(name, CASE, ANSWER, {"a#b": "SECTION TEXT"})) == {"pass": True, "reason": "fine"}
     assert len(model.prompts) == 1
     assert all(t in model.prompts[0] for t in [*shown, "QUESTION?", "REPLY"])
@@ -54,7 +54,7 @@ def test_one_call_with_only_the_text_that_rubric_needs(name, shown, hidden):
 
 def test_fail_retry_and_giving_up():
     def ask(*replies):
-        metric = judge.build_metrics(FakeJudge(replies))["faithfulness"]
+        metric = judge.build_metric("faithfulness", CASE, FakeJudge(replies))
         return judge.ask(metric, judge.to_test_case("faithfulness", CASE, ANSWER, {"a#b": "T"}))
 
     assert ask(BAD)["pass"] is False

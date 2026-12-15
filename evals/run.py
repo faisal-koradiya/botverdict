@@ -26,6 +26,7 @@ def main():
     parser.add_argument("--k", type=int, default=4)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--cases", help="file with the case ids to run, one per line (default: all)")
     parser.add_argument("--final", action="store_true", help="needed for holdout: it is for the final score only")
     args = parser.parse_args()
     if args.dataset == "holdout" and not args.final:
@@ -44,13 +45,18 @@ def main():
         "started": datetime.now(UTC).isoformat(timespec="seconds"),
     }
     bot, answers = build(args.prompt, args.k, args.seed), []
+    wanted = Path(args.cases).read_text().split() if args.cases else None
     for case in load_cases(args.dataset):
+        if wanted is not None and case["id"] not in wanted:
+            continue
         start = time.time()
         r = bot.invoke({"question": case["question"]})
         answers.append({"id": case["id"], "action": r["action"], "answer": r["answer"], "citations": r["citations"],
                         "retrieved": [s["id"] for s in r["sections"]], "error": r["error"],
                         "seconds": round(time.time() - start, 1)})
         print(f"{answers[-1]['seconds']:>6}s  {case['id']}  {r['action']}", flush=True)
+    if wanted is not None:
+        info["cases"] = [a["id"] for a in answers]
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "answers.json").write_text(json.dumps({"run": info, "answers": answers}, indent=2, ensure_ascii=False) + "\n")
 
