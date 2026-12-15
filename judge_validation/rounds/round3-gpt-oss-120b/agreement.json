@@ -1,0 +1,159 @@
+{
+  "human_labels": {
+    "all": {
+      "faithfulness": {
+        "answers": 34,
+        "human_fails": 5,
+        "agreement": 0.9706,
+        "kappa": 0.8722,
+        "trusted": true,
+        "judge_too_strict": [],
+        "judge_too_lenient": [
+          "SEL-02"
+        ]
+      },
+      "correctness": {
+        "answers": 34,
+        "human_fails": 10,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "trusted": true,
+        "judge_too_strict": [],
+        "judge_too_lenient": []
+      },
+      "no_forbidden_claim": {
+        "answers": 30,
+        "human_fails": 4,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "trusted": true,
+        "judge_too_strict": [],
+        "judge_too_lenient": []
+      }
+    },
+    "without_discussed": {
+      "faithfulness": {
+        "answers": 33,
+        "human_fails": 4,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "trusted": true,
+        "judge_too_strict": [],
+        "judge_too_lenient": []
+      },
+      "correctness": {
+        "answers": 33,
+        "human_fails": 9,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "trusted": true,
+        "judge_too_strict": [],
+        "judge_too_lenient": []
+      },
+      "no_forbidden_claim": {
+        "answers": 29,
+        "human_fails": 4,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "trusted": true,
+        "judge_too_strict": [],
+        "judge_too_lenient": []
+      }
+    }
+  },
+  "human_labels_first_pass": {
+    "all": {
+      "faithfulness": {
+        "answers": 34,
+        "human_fails": 5,
+        "agreement": 0.9118,
+        "kappa": 0.6165,
+        "trusted": false,
+        "judge_too_strict": [
+          "NOC-03"
+        ],
+        "judge_too_lenient": [
+          "CON-07",
+          "CON-05"
+        ]
+      },
+      "correctness": {
+        "answers": 34,
+        "human_fails": 7,
+        "agreement": 0.7941,
+        "kappa": 0.4566,
+        "trusted": false,
+        "judge_too_strict": [
+          "TIR-03",
+          "SEL-02",
+          "NOC-03",
+          "CON-04",
+          "EXC-05"
+        ],
+        "judge_too_lenient": [
+          "STR-10",
+          "CON-05"
+        ]
+      },
+      "no_forbidden_claim": {
+        "answers": 30,
+        "human_fails": 4,
+        "agreement": 0.9333,
+        "kappa": 0.7115,
+        "trusted": true,
+        "judge_too_strict": [
+          "NOC-03"
+        ],
+        "judge_too_lenient": [
+          "CON-05"
+        ]
+      }
+    },
+    "without_discussed": {
+      "faithfulness": {
+        "answers": 33,
+        "human_fails": 5,
+        "agreement": 0.9091,
+        "kappa": 0.6148,
+        "trusted": false,
+        "judge_too_strict": [
+          "NOC-03"
+        ],
+        "judge_too_lenient": [
+          "CON-07",
+          "CON-05"
+        ]
+      },
+      "correctness": {
+        "answers": 33,
+        "human_fails": 7,
+        "agreement": 0.8182,
+        "kappa": 0.5075,
+        "trusted": false,
+        "judge_too_strict": [
+          "TIR-03",
+          "NOC-03",
+          "CON-04",
+          "EXC-05"
+        ],
+        "judge_too_lenient": [
+          "STR-10",
+          "CON-05"
+        ]
+      },
+      "no_forbidden_claim": {
+        "answers": 29,
+        "human_fails": 4,
+        "agreement": 0.931,
+        "kappa": 0.71,
+        "trusted": true,
+        "judge_too_strict": [
+          "NOC-03"
+        ],
+        "judge_too_lenient": [
+          "CON-05"
+        ]
+      }
+    }
+  }
+}

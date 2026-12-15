@@ -19,6 +19,7 @@ Each folder in `rounds/` keeps the rubrics, the judge's verdicts and the agreeme
 - **Round 2 result**: incomplete. The free daily quota ran out after 62 verdicts on 22 answers, all from prompt v1. The forbidden-claim rubric had already disagreed with the owner on 4 of 21, so it was rewritten instead of finishing the round.
 - **Round 3**: a new forbidden-claim rubric and one change to correctness (never fail for a detail that only the policies mention). Faithfulness is unchanged, so its round 2 verdicts are reused.
 - **Round 3, backup judge** (`gemini-3.1-flash-lite`): the first to reach both targets on all three rubrics, against the final labels. It does not reach them against the owner's first-pass labels. The rubrics were written after reading disagreements on these same 40 answers, so this is a provisional pass. It needs new answers, labelled without help, to confirm it. The rubrics are frozen until then.
+- **Round 3, Groq** (`gpt-oss-120b`, shown only the related policies): incomplete, because the free plan allowed 100 requests a day. On the 34 answers it judged, it agreed with 97 of 98 final labels. The one miss is SEL-02. Against the first-pass labels, only the forbidden-claim rubric reaches both targets.
 
 ## Final check on new answers
 

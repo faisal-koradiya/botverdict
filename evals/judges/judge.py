@@ -1,5 +1,5 @@
 """Score saved answers with the AI judge: python -m evals.judges.judge results/dev-v1
-Give a file of case ids as a second argument to judge only those, into judge-sample.json.
+Give a file of case ids as a second argument to judge only those, into judge-sample-<model>.json.
 
 Uses DeepEval's GEval in strict mode: one call per rubric per answer, pass or fail. Finished verdicts are kept,
 so running it again only fills the gaps or redoes a rubric that has changed. A judge call that fails is reported as missing, never as a pass or a fail.
@@ -79,7 +79,7 @@ def main():
     on_groq = name.startswith("groq/")
     info = {"model": name, "policies_shown": "related" if on_groq else "all", "answers_sha": digest(folder / "answers.json")}
     wanted = Path(sys.argv[2]).read_text().split() if len(sys.argv) > 2 else None
-    out = folder / ("judge-sample.json" if wanted else "judge.json")
+    out = folder / (f"judge-sample-{name.split('/')[-1]}.json" if wanted else "judge.json")
     verdicts = {}
     if out.exists():
         old = json.loads(out.read_text())

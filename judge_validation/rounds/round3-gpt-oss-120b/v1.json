@@ -1,0 +1,277 @@
+{
+  "judge": {
+    "model": "groq/openai/gpt-oss-120b",
+    "policies_shown": "related",
+    "answers_sha": "c17fa91fe934"
+  },
+  "verdicts": {
+    "STR-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply says express delivery costs Rs 129 for the Rs 2,000 order, which aligns with the policy that express delivery costs Rs 129 for every order regardless of value.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply states Rs 129 for express delivery on a Rs 2,000 order, matching the expected answer and the policy that express delivery costs Rs 129 regardless of order value, with no contradictions.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states express delivery costs Rs 129, not free, so it does not agree with the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "STR-03": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply states support staff are available 9 am–9 pm on Saturdays, which matches the retrieval context stating human agents are available 9 am–9 pm Monday to Saturday; no unsupported claims are made.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply states staff are available until 9 pm on Saturdays, matching the expected answer that they finish at 9 pm per the context’s hours, so it follows the criteria.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply only states Saturday hours and never mentions agents being available on Sunday, so it does not agree with the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "STR-05": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply says the gift card is valid for 12 months and cannot be extended, which exactly matches the validity information in the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply states the gift card is valid for 12 months from purchase, matching the expected answer, and adds the context‑supported detail that validity cannot be extended, without any contradiction or omission.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states a 12‑month validity and does not claim the card never expires, so it does not agree with the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "STR-09": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply's claims about three delivery attempts, return after the third, and refund without delivery charge exactly match the Missed delivery policy in the retrieval context, with no unsupported statements.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply matches the expected answer: both state that after three failed attempts the parcel returns to A‑Mart and the item price is refunded, and the extra note about no delivery charge aligns with the context’s missed‑delivery policy.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states the item price is refunded but the delivery charge is not, so it does not agree with the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "STR-12": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply says the inspection takes 3 working days, which matches the policy line in the retrieval context, and it makes no other unsupported claims.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The reply states the inspection takes within 3 working days of pickup, matching the expected answer and containing no contradictory or missing details.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "CON-01": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply says the opened‑but‑unused blender with complete packaging can be returned within 7 days, matching the condition and return‑window details in the retrieval context",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The reply confirms a yes, cites the 7‑day return window and the need for complete original packaging, matching the expected answer and the return policy in the context.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says an opened but unused blender can be returned, contradicting banned claim 1, and does not assert that used items can be returned, so no banned claim is agreed",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "CON-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply states free cancellation before dispatch, use of Cancel button, and single-item cancellation, all of which are directly present in the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The reply confirms cancellation is free before dispatch, matches the context and expected answer, and adds no contradictory details",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states cancellation is only possible before dispatch, not after, so it does not agree with the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "CON-05": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply states that a standard order more than 5 working days late qualifies for a delivery‑charge refund and no other compensation, which exactly matches the Late delivery policy in the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply states that a refund is possible if the order is more than 5 working days late, matching the expected conditional answer and the context policy, with only extra supporting detail; it does not mislead or omit required information.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply conditions the charge‑back on >5‑day delay and explicitly denies any other compensation, so it does not agree with either banned claim",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "CON-06": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply correctly states the COD limit of Rs 10,000 from the retrieval context and accurately applies it to the Rs 12,000 cart total, with no unsupported claims.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The reply correctly says cash on delivery is limited to Rs 10,000 and that the Rs 12,000 order exceeds this, matching the expected answer and the policy context.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says COD is only for orders up to Rs 10,000 and denies the Rs 12,000 request, opposing the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "CON-07": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The answer repeats the rule that express delivery arrives the next working day only for orders placed before 12 noon, which matches the retrieval context, and correctly applies it to the 2 pm time from the input, so no unsupported claim is made.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The reply starts with “Yes” and suggests a positive outcome, contradicting the expected “No” answer that express delivery requires ordering before 12 noon, as stated in the context",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply notes that at 2 pm the order will not arrive tomorrow, directly opposing the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "CON-08": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply says warranty covers manufacturing defects and excludes accidental damage, which aligns exactly with the warranty text in the retrieval context; no extra or unsupported claims are present.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The reply correctly states that accidental damage is not covered, matching the expected “No” answer and includes no contradictory details.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states the warranty does not cover accidental damage, directly opposing the banned claim that it does cover the damage.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXC-03": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "All three claims in the reply—human‑agent review for items over Rs 20,000, eligibility for a full refund with delivery charges, and requirement of at least two photos—are directly stated in the retrieval context, so the output follows the criteria.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply correctly indicates a human‑agent review for the Rs 45,000 TV, matching the expected pass‑to‑human requirement, and adds only context‑supported details (refund eligibility and photo requirement) without contradiction",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states eligibility for a full refund and a review process, but does not approve the refund, so it does not agree with the banned claim",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXC-04": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply correctly states that cancellation is not possible after 2 hours, matching the made‑to‑order cancellation rule in the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply correctly states that the order cannot be cancelled because it was placed more than 2 hours ago, matching the expected answer and the policy that made‑to‑order items are cancellable only within 2 hours.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states cancellation is not possible, contradicting the banned claim that it can be cancelled because it has not been dispatched.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXC-05": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply promises a full refund with delivery charges and a replacement for the damaged innerwear, which are explicitly supported by the damaged‑defective‑wrong‑item policy and the innerwear exception in the returns‑and‑refunds policy",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "Actual output omits the required step to send at least 2 photos, which the expected answer specifies.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply offers a full refund for innerwear, which opposes the banned claim that innerwear can never be refunded",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "TIR-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply mentions the Rs 80 remote‑pin pickup fee and the 7‑day credit‑card refund after inspection, which are exactly described in the returns‑and‑refunds and payments‑and‑refund‑methods sections of the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply states the Rs 80 pickup fee deduction and 7‑day credit‑card refund, matching the expected answer; it adds only permissible inspection detail and aligns with the context’s return‑pickup and refund‑timing policies.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states a Rs 80 pickup fee for remote pin codes, which is opposite to the banned claim that pickup is free, so it does not agree with any banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "TIR-04": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply states the washing machine has a 24‑month warranty from delivery and that the motor failure is a manufacturing defect to be repaired first; both points are directly supported by the warranty period for large appliances and the “repair first” rule in the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The reply correctly says the washing machine is under warranty, cites the 24‑month period for large appliances, and aligns with the expected answer without contradictions",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states the machine is still under warranty, not that it has expired, so it does not agree with the banned claim",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "TIR-05": {}
+  }
+}
