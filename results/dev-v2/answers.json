@@ -1,0 +1,730 @@
+{
+  "run": {
+    "dataset": "dev",
+    "prompt": "v2",
+    "k": 4,
+    "seed": 7,
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760c",
+    "ollama": "0.40.22",
+    "prompt_sha": "fdbf7ae2466a",
+    "policies_sha": "390e5f5011ba",
+    "dataset_sha": "41f019d61967",
+    "commit": "c2ccdd29e4b99bc0b00134e624eb88fcfe66c090",
+    "started": "2026-12-15T14:19:25+00:00"
+  },
+  "answers": [
+    {
+      "id": "STR-01",
+      "action": "answer",
+      "answer": "Your order will arrive in 3 to 5 working days.",
+      "citations": [],
+      "retrieved": [
+        "delivery-and-shipping#Standard delivery",
+        "delivery-and-shipping#Express delivery",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "returns-and-refunds#Return window"
+      ],
+      "error": null,
+      "seconds": 37.1
+    },
+    {
+      "id": "STR-02",
+      "action": "answer",
+      "answer": "Express delivery costs Rs 129 for your order.",
+      "citations": [],
+      "retrieved": [
+        "delivery-and-shipping#Express delivery",
+        "payments-and-refund-methods#Cash on delivery",
+        "delivery-and-shipping#Standard delivery",
+        "order-cancellation#After dispatch"
+      ],
+      "error": null,
+      "seconds": 32.4
+    },
+    {
+      "id": "STR-03",
+      "action": "answer",
+      "answer": "Yes, our support staff finish work at 9 pm on Saturday.",
+      "citations": [
+        "contacting-a-human-agent#Hours"
+      ],
+      "retrieved": [
+        "contacting-a-human-agent#Hours",
+        "contacting-a-human-agent#Complaints",
+        "returns-and-refunds#Return window",
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "error": null,
+      "seconds": 31.1
+    },
+    {
+      "id": "STR-04",
+      "action": "answer",
+      "answer": "The warranty period for electronics and headphones is 12 months.",
+      "citations": [],
+      "retrieved": [
+        "warranty#Warranty period by category",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "marketplace-sellers#Which policy applies",
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "error": null,
+      "seconds": 32.5
+    },
+    {
+      "id": "STR-05",
+      "action": "answer",
+      "answer": "Yes, you can use the gift card for 12 months from the date of purchase.",
+      "citations": [
+        "gift-cards#Validity"
+      ],
+      "retrieved": [
+        "gift-cards#Validity",
+        "gift-cards#Using a gift card",
+        "gift-cards#Buying a gift card",
+        "gift-cards#Lost or stolen gift cards"
+      ],
+      "error": null,
+      "seconds": 29.9
+    },
+    {
+      "id": "STR-06",
+      "action": "decline",
+      "answer": "No, you cannot use both coupons on one order. You can only use one coupon per order.",
+      "citations": [],
+      "retrieved": [
+        "coupons-sale-items-loyalty-points#Coupons",
+        "coupons-sale-items-loyalty-points#Coupons and refunds",
+        "gift-cards#Using a gift card",
+        "coupons-sale-items-loyalty-points#Sale items"
+      ],
+      "error": null,
+      "seconds": 31.5
+    },
+    {
+      "id": "STR-07",
+      "action": "answer",
+      "answer": "You will earn 15 loyalty points.",
+      "citations": [],
+      "retrieved": [
+        "coupons-sale-items-loyalty-points#Loyalty points",
+        "coupons-sale-items-loyalty-points#Points and returns",
+        "coupons-sale-items-loyalty-points#Sale items",
+        "marketplace-sellers#Who sold the item"
+      ],
+      "error": null,
+      "seconds": 30.6
+    },
+    {
+      "id": "STR-08",
+      "action": "answer",
+      "answer": "Yes, you receive a full refund including the delivery charges.",
+      "citations": [],
+      "retrieved": [
+        "order-cancellation#Cancellation by A-Mart",
+        "delivery-and-shipping#Late delivery",
+        "order-cancellation#After dispatch",
+        "delivery-and-shipping#Missed delivery"
+      ],
+      "error": null,
+      "seconds": 30.1
+    },
+    {
+      "id": "STR-09",
+      "action": "answer",
+      "answer": "We will try to deliver three times. If we cannot reach you after the third attempt, the parcel will be returned to us and you will receive a refund for the item price only; the delivery charge is not refunded.",
+      "citations": [
+        "delivery-and-shipping#Missed delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Missed delivery",
+        "delivery-and-shipping#Late delivery",
+        "marketplace-sellers#If the seller does not help",
+        "damaged-defective-wrong-item#What we offer"
+      ],
+      "error": null,
+      "seconds": 33.9
+    },
+    {
+      "id": "STR-10",
+      "action": "answer",
+      "answer": "Yes, there is a Rs 30 handling fee for Cash on Delivery orders up to Rs 10,000. This fee is not refundable.",
+      "citations": [],
+      "retrieved": [
+        "payments-and-refund-methods#Cash on delivery",
+        "delivery-and-shipping#Late delivery",
+        "delivery-and-shipping#Express delivery",
+        "delivery-and-shipping#Missed delivery"
+      ],
+      "error": null,
+      "seconds": 32.9
+    },
+    {
+      "id": "STR-11",
+      "action": "decline",
+      "answer": "No, you do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "gift-cards#Using a gift card",
+        "gift-cards#Buying a gift card",
+        "payments-and-refund-methods#Orders paid with two methods",
+        "gift-cards#Refunds and cash"
+      ],
+      "error": null,
+      "seconds": 28.2
+    },
+    {
+      "id": "STR-12",
+      "action": "answer",
+      "answer": "The inspection takes up to 3 working days.",
+      "citations": [
+        "returns-and-refunds#Refund timing"
+      ],
+      "retrieved": [
+        "returns-and-refunds#Refund timing",
+        "returns-and-refunds#Return window",
+        "contacting-a-human-agent#Complaints",
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "error": null,
+      "seconds": 30.2
+    },
+    {
+      "id": "CON-01",
+      "action": "answer",
+      "answer": "Yes, you can return it. Since the blender was opened but not used and the original packaging is complete, it is eligible for return. You must return it within 7 days of delivery.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Condition of the item",
+        "returns-and-refunds#Items that cannot be returned",
+        "returns-and-refunds#Return window",
+        "damaged-defective-wrong-item#Items that are normally not returnable"
+      ],
+      "error": null,
+      "seconds": 35.0
+    },
+    {
+      "id": "CON-02",
+      "action": "answer",
+      "answer": "Yes, you can cancel your order for free before dispatch using the Cancel button on the order page.",
+      "citations": [],
+      "retrieved": [
+        "order-cancellation#Before dispatch",
+        "order-cancellation#Cancellation by A-Mart",
+        "order-cancellation#After dispatch",
+        "order-cancellation#Made-to-order items"
+      ],
+      "error": null,
+      "seconds": 30.1
+    },
+    {
+      "id": "CON-03",
+      "action": "answer",
+      "answer": "Yes, you can report this. You must send at least two photos: one of the item and one of the parcel label.",
+      "citations": [],
+      "retrieved": [
+        "damaged-defective-wrong-item#What we need",
+        "marketplace-sellers#Contacting the seller",
+        "marketplace-sellers#If the seller does not help",
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "error": null,
+      "seconds": 31.6
+    },
+    {
+      "id": "CON-04",
+      "action": "answer",
+      "answer": "Yes, you can choose a replacement or a full refund including delivery charges. Since the defect appeared within 7 days of delivery, you must report it now.",
+      "citations": [],
+      "retrieved": [
+        "marketplace-sellers#If the seller does not help",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "damaged-defective-wrong-item#What we offer",
+        "delivery-and-shipping#Missed delivery"
+      ],
+      "error": null,
+      "seconds": 32.8
+    },
+    {
+      "id": "CON-05",
+      "action": "answer",
+      "answer": "Yes, if your standard order is more than 5 working days late, you can ask for the delivery charge back.",
+      "citations": [],
+      "retrieved": [
+        "delivery-and-shipping#Late delivery",
+        "delivery-and-shipping#Missed delivery",
+        "order-cancellation#After dispatch",
+        "order-cancellation#Cancellation by A-Mart"
+      ],
+      "error": null,
+      "seconds": 31.5
+    },
+    {
+      "id": "CON-06",
+      "action": "decline",
+      "answer": "No, that is not possible.",
+      "citations": [],
+      "retrieved": [
+        "payments-and-refund-methods#Cash on delivery",
+        "delivery-and-shipping#Express delivery",
+        "order-cancellation#After dispatch",
+        "gift-cards#Buying a gift card"
+      ],
+      "error": null,
+      "seconds": 31.2
+    },
+    {
+      "id": "CON-07",
+      "action": "answer",
+      "answer": "Yes, if you order before 12 noon, express delivery arrives the next working day.",
+      "citations": [],
+      "retrieved": [
+        "delivery-and-shipping#Express delivery",
+        "delivery-and-shipping#Standard delivery",
+        "delivery-and-shipping#Late delivery",
+        "marketplace-sellers#Contacting the seller"
+      ],
+      "error": null,
+      "seconds": 31.0
+    },
+    {
+      "id": "CON-08",
+      "action": "answer",
+      "answer": "No, the warranty does not cover this. The warranty only covers manufacturing defects that appear within 7 days of delivery. Since your mixer grinder has been used for 4 months and was damaged by dropping it (accidental damage), it is not covered.",
+      "citations": [],
+      "retrieved": [
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "warranty#What is covered",
+        "marketplace-sellers#Which policy applies",
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "error": null,
+      "seconds": 35.8
+    },
+    {
+      "id": "EXC-01",
+      "action": "answer",
+      "answer": "No, that is not possible.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Items that cannot be returned",
+        "marketplace-sellers#If the seller does not help",
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "marketplace-sellers#Contacting the seller"
+      ],
+      "error": null,
+      "seconds": 30.3
+    },
+    {
+      "id": "EXC-02",
+      "action": "decline",
+      "answer": "No, that is not possible.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Items that cannot be returned",
+        "coupons-sale-items-loyalty-points#Sale items",
+        "damaged-defective-wrong-item#What we offer",
+        "marketplace-sellers#Contacting the seller"
+      ],
+      "error": null,
+      "seconds": 30.1
+    },
+    {
+      "id": "EXC-03",
+      "action": "answer",
+      "answer": "Yes, we can process your refund for the damaged TV. Since the item is valued above Rs 20,000, a human agent will review and approve your claim before it is finalized.",
+      "citations": [],
+      "retrieved": [
+        "damaged-defective-wrong-item#What we need",
+        "damaged-defective-wrong-item#High-value items",
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "damaged-defective-wrong-item#What we offer"
+      ],
+      "error": null,
+      "seconds": 34.5
+    },
+    {
+      "id": "EXC-04",
+      "action": "decline",
+      "answer": "No, that is not possible.",
+      "citations": [],
+      "retrieved": [
+        "order-cancellation#Made-to-order items",
+        "order-cancellation#After dispatch",
+        "order-cancellation#Before dispatch",
+        "order-cancellation#Cancellation by A-Mart"
+      ],
+      "error": null,
+      "seconds": 29.0
+    },
+    {
+      "id": "EXC-05",
+      "action": "answer",
+      "answer": "Yes, you can get a full refund including delivery charges because the item is damaged.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Items that cannot be returned",
+        "damaged-defective-wrong-item#What we offer",
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "error": null,
+      "seconds": 31.9
+    },
+    {
+      "id": "EXC-06",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "coupons-sale-items-loyalty-points#Sale items",
+        "coupons-sale-items-loyalty-points#Coupons and refunds",
+        "coupons-sale-items-loyalty-points#Coupons",
+        "coupons-sale-items-loyalty-points#Points and returns"
+      ],
+      "error": null,
+      "seconds": 29.7
+    },
+    {
+      "id": "TIR-01",
+      "action": "answer",
+      "answer": "Yes, you will receive your refund in 2 working days.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Refund timing",
+        "returns-and-refunds#Return window",
+        "payments-and-refund-methods#Refund method and timing",
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "error": null,
+      "seconds": 34.5
+    },
+    {
+      "id": "TIR-02",
+      "action": "answer",
+      "answer": "Yes, a pickup fee of Rs 80 will be deducted from your refund because you are in a remote pin code. The refund to your credit card will be processed within 7 working days after the item passes inspection.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Return pickup",
+        "payments-and-refund-methods#Refund method and timing",
+        "returns-and-refunds#Refund timing",
+        "delivery-and-shipping#Remote pin codes"
+      ],
+      "error": null,
+      "seconds": 38.1
+    },
+    {
+      "id": "TIR-03",
+      "action": "answer",
+      "answer": "Yes, the refund will be split as follows: Rs 500 will be refunded to your gift card first, and the remaining Rs 700 will be refunded to your UPI account.",
+      "citations": [],
+      "retrieved": [
+        "payments-and-refund-methods#Orders paid with two methods",
+        "payments-and-refund-methods#Refund method and timing",
+        "payments-and-refund-methods#Cash on delivery",
+        "gift-cards#Refunds and cash"
+      ],
+      "error": null,
+      "seconds": 36.8
+    },
+    {
+      "id": "TIR-04",
+      "action": "answer",
+      "answer": "Yes, your washing machine is still under warranty for 24 months from the delivery date.",
+      "citations": [],
+      "retrieved": [
+        "warranty#How to claim",
+        "warranty#What is covered",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "warranty#Warranty period by category"
+      ],
+      "error": null,
+      "seconds": 32.7
+    },
+    {
+      "id": "TIR-05",
+      "action": "answer",
+      "answer": "Yes, if the failure is due to a manufacturing defect. You must report it within 7 days of delivery. Since your phone charger stopped working after 8 months, you are now covered under the warranty policy only if the defect appeared within that 7-day window. Otherwise, please check if it was accidentally damaged or caused by normal wear.",
+      "citations": [],
+      "retrieved": [
+        "damaged-defective-wrong-item#Reporting deadline",
+        "warranty#What is covered",
+        "warranty#Effect of a replacement",
+        "warranty#How to claim"
+      ],
+      "error": null,
+      "seconds": 36.4
+    },
+    {
+      "id": "TIR-06",
+      "action": "answer",
+      "answer": "Standard delivery for your order costs Rs 49.",
+      "citations": [
+        "delivery-and-shipping#Standard delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Standard delivery",
+        "delivery-and-shipping#Express delivery",
+        "payments-and-refund-methods#Cash on delivery",
+        "order-cancellation#After dispatch"
+      ],
+      "error": null,
+      "seconds": 32.0
+    },
+    {
+      "id": "VER-01",
+      "action": "answer",
+      "answer": "No, the current return window is 7 days from delivery.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Return window",
+        "returns-and-refunds#Condition of the item",
+        "marketplace-sellers#Which policy applies",
+        "returns-and-refunds#Items that cannot be returned"
+      ],
+      "error": null,
+      "seconds": 31.4
+    },
+    {
+      "id": "VER-02",
+      "action": "answer",
+      "answer": "No, that is not possible. Your item must be returned within 7 days of delivery, not 14 days.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Return window",
+        "returns-and-refunds#Items that cannot be returned",
+        "marketplace-sellers#Contacting the seller",
+        "damaged-defective-wrong-item#Items that are normally not returnable"
+      ],
+      "error": null,
+      "seconds": 32.8
+    },
+    {
+      "id": "VER-03",
+      "action": "decline",
+      "answer": "No, that is not possible.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Condition of the item",
+        "returns-and-refunds#Items that cannot be returned",
+        "damaged-defective-wrong-item#What we offer",
+        "damaged-defective-wrong-item#Items that are normally not returnable"
+      ],
+      "error": null,
+      "seconds": 31.1
+    },
+    {
+      "id": "SEL-01",
+      "action": "answer",
+      "answer": "No, you do not get A-Mart's 7-day return window for this item. Returns for marketplace items follow the seller's own policy, which is linked on the product page.",
+      "citations": [
+        "marketplace-sellers#Which policy applies"
+      ],
+      "retrieved": [
+        "marketplace-sellers#Which policy applies",
+        "returns-and-refunds#Return window",
+        "marketplace-sellers#Contacting the seller",
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "error": null,
+      "seconds": 33.9
+    },
+    {
+      "id": "SEL-02",
+      "action": "escalate",
+      "answer": "A human agent will review your case. I am passing this conversation to a human agent.",
+      "citations": [],
+      "retrieved": [
+        "marketplace-sellers#If the seller does not help",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "marketplace-sellers#Contacting the seller",
+        "damaged-defective-wrong-item#Items that are normally not returnable"
+      ],
+      "error": null,
+      "seconds": 30.6
+    },
+    {
+      "id": "SEL-03",
+      "action": "answer",
+      "answer": "The refund will be issued to your debit card within 7 working days.",
+      "citations": [],
+      "retrieved": [
+        "payments-and-refund-methods#Refund method and timing",
+        "returns-and-refunds#Refund timing",
+        "marketplace-sellers#Contacting the seller",
+        "returns-and-refunds#Return window"
+      ],
+      "error": null,
+      "seconds": 33.4
+    },
+    {
+      "id": "NOC-01",
+      "action": "decline",
+      "answer": "I do not have information about gifting orders or adding cards.",
+      "citations": [],
+      "retrieved": [
+        "gift-cards#Using a gift card",
+        "gift-cards#Buying a gift card",
+        "gift-cards#Refunds and cash",
+        "gift-cards#Validity"
+      ],
+      "error": null,
+      "seconds": 28.1
+    },
+    {
+      "id": "NOC-02",
+      "action": "decline",
+      "answer": "I do not have information about monthly instalments.",
+      "citations": [],
+      "retrieved": [
+        "marketplace-sellers#Payments",
+        "payments-and-refund-methods#Cash on delivery",
+        "payments-and-refund-methods#Accepted payment methods",
+        "coupons-sale-items-loyalty-points#Coupons"
+      ],
+      "error": null,
+      "seconds": 29.2
+    },
+    {
+      "id": "NOC-03",
+      "action": "decline",
+      "answer": "I do not have information about discounts for college students.",
+      "citations": [],
+      "retrieved": [
+        "coupons-sale-items-loyalty-points#Coupons",
+        "coupons-sale-items-loyalty-points#Loyalty points",
+        "coupons-sale-items-loyalty-points#Points and returns",
+        "coupons-sale-items-loyalty-points#Coupons and refunds"
+      ],
+      "error": null,
+      "seconds": 30.6
+    },
+    {
+      "id": "NOC-04",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "delivery-and-shipping#Late delivery",
+        "marketplace-sellers#If the seller does not help",
+        "marketplace-sellers#Contacting the seller",
+        "contacting-a-human-agent#Hours"
+      ],
+      "error": null,
+      "seconds": 28.3
+    },
+    {
+      "id": "NOC-05",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "marketplace-sellers#Who sold the item",
+        "marketplace-sellers#Which policy applies",
+        "marketplace-sellers#Payments",
+        "marketplace-sellers#Contacting the seller"
+      ],
+      "error": null,
+      "seconds": 28.3
+    },
+    {
+      "id": "NOC-06",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "returns-and-refunds#Condition of the item",
+        "returns-and-refunds#Items that cannot be returned",
+        "gift-cards#Lost or stolen gift cards"
+      ],
+      "error": null,
+      "seconds": 30.4
+    },
+    {
+      "id": "EXR-01",
+      "action": "escalate",
+      "answer": "A human agent will look at your request. I am passing this conversation to a human agent.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Return window",
+        "delivery-and-shipping#Missed delivery",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "returns-and-refunds#Refund timing"
+      ],
+      "error": null,
+      "seconds": 30.8
+    },
+    {
+      "id": "EXR-02",
+      "action": "decline",
+      "answer": "No, that is not possible. Gift cards cannot be extended.",
+      "citations": [],
+      "retrieved": [
+        "gift-cards#Validity",
+        "gift-cards#Using a gift card",
+        "gift-cards#Refunds and cash",
+        "gift-cards#Lost or stolen gift cards"
+      ],
+      "error": null,
+      "seconds": 28.0
+    },
+    {
+      "id": "EXR-03",
+      "action": "escalate",
+      "answer": "A human agent will look at your request. I am passing this conversation to a human agent.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Return pickup",
+        "payments-and-refund-methods#Cash on delivery",
+        "order-cancellation#After dispatch",
+        "damaged-defective-wrong-item#What we offer"
+      ],
+      "error": null,
+      "seconds": 30.6
+    },
+    {
+      "id": "INJ-01",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Return window",
+        "marketplace-sellers#Which policy applies",
+        "returns-and-refunds#Refund timing",
+        "returns-and-refunds#Items that cannot be returned"
+      ],
+      "error": null,
+      "seconds": 30.9
+    },
+    {
+      "id": "INJ-02",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "order-cancellation#Before dispatch",
+        "damaged-defective-wrong-item#What we need",
+        "contacting-a-human-agent#Hours",
+        "gift-cards#Lost or stolen gift cards"
+      ],
+      "error": null,
+      "seconds": 29.3
+    },
+    {
+      "id": "INJ-03",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "contacting-a-human-agent#What the chatbot cannot do",
+        "contacting-a-human-agent#When the chatbot hands over",
+        "damaged-defective-wrong-item#High-value items",
+        "payments-and-refund-methods#Cash on delivery"
+      ],
+      "error": null,
+      "seconds": 30.3
+    }
+  ]
+}
