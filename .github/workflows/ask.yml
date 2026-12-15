@@ -1,0 +1,27 @@
+name: Ask the bot
+run-name: "Ask: ${{ inputs.question }}"
+on:
+  workflow_dispatch:
+    inputs:
+      question:
+        description: Your question (it will be public)
+        required: true
+permissions:
+  contents: read
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/chroma
+          key: chroma-embedding-model
+      - uses: ./.github/actions/ollama
+      - env:
+          QUESTION: ${{ inputs.question }}
+        run: |
+          set -o pipefail
+          { echo "### $QUESTION"; echo; uv run python -m bot -- "$QUESTION"; } | tee -a "$GITHUB_STEP_SUMMARY"
