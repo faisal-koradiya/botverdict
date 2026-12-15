@@ -20,7 +20,7 @@ chatbot gave a customer wrong information about bereavement fares.)
 2. **Fictional company.** The store is **"A - Mart (fictional)"**. The README must state it is
    fictional and that any resemblance to a real business is coincidental. No real brand names,
    logos or trademarks.
-3. **Accounts.** Personal GitHub and a personal Google AI Studio key. No paid API is used anywhere.
+3. **Accounts.** Personal GitHub, a personal Google AI Studio key and, from M6, a personal LangSmith account. No paid API is used anywhere.
    Claude Code is used only to build the project, never to run the bot or the judge. Built outside
    working hours.
 4. **Secrets.** API keys live in `.env` (git-ignored) and in GitHub Actions secrets. Never commit
@@ -45,6 +45,7 @@ chatbot gave a customer wrong information about bereavement fares.)
 | Judge model | Gemini Flash-Lite free tier, a different model family from the bot; used only if it passes validation |
 | Retrieval | ChromaDB (local) with its built-in small embedding model |
 | Evaluation | DeepEval (pytest-style tests and CI gating) and small custom deterministic checks; results saved as JSON in the repo |
+| Tracing | LangSmith free plan, added at M6 and optional: on only when a key is present |
 | Stats | Wilson confidence intervals or bootstrap for pass rates; Cohen's kappa for judge agreement |
 | Where it runs | GitHub Actions on a public repo (free standard runners); nothing has to stay running |
 | Report | Static HTML page published with GitHub Pages |
@@ -225,7 +226,8 @@ questions in `smoke/` are for timing only and must not be copied into either dat
 
 - Compare prompt v1 and v2 (or two chunk sizes) on the dev set, 3 repeat runs each.
 - Report pass rates with 95% confidence intervals, plus run-to-run variance (flakiness).
-- Commit every experiment's results to `results/`.
+- Trace the experiments in LangSmith and keep screenshots for the README (free traces expire after
+  14 days). The committed files in `results/` stay the permanent record.
 - Claim an improvement only if the confidence intervals support it. With 50 cases only large
   differences will (48/50 is roughly 87-99% at 95% confidence).
 - Final scores come from one run on `holdout.yaml` with the chosen version.
