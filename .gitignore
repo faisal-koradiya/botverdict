@@ -6,3 +6,4 @@ __pycache__/
 smoke/out/
 *.local.md
 .ollama-models/
+*.local.html

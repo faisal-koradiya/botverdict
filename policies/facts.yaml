@@ -337,3 +337,8 @@ silent:
   - {topic: "student or staff discounts", words: ["student", "staff discount"]}
   - {topic: "paying in instalments", words: ["instalment", "installment", "EMI"]}
   - {topic: "installation service", words: ["installation", "install"]}
+  - {topic: "physical shops", words: ["shop", "showroom", "branch"]}
+  - {topic: "taking away old appliances", words: ["old appliance", "recycl", "take away"]}
+  - {topic: "delivery time slots", words: ["slot", "evening"]}
+  - {topic: "bulk prices", words: ["bulk", "corporate"]}
+  - {topic: "extended warranty", words: ["extended warranty", "longer warranty"]}

@@ -148,15 +148,15 @@ evaluation can check required facts precisely.
 **Schema (one case):**
 
 ```yaml
-- id: RET-004
-  category: condition_drop          # see categories below
-  question: "I opened the headphones but didn't like them. Can I return them?"
+- id: STR-02
+  category: straight                # see categories below
+  question: "What does express delivery cost on an order of Rs 2,000?"
   expected_action: answer           # answer | decline | escalate
-  required_facts: [RET-F03, RET-F05] # ids from facts.yaml that must be stated
+  also_accept: []                   # optional: other actions that also pass
+  required_facts: [DEL-F04]         # ids from facts.yaml that must be stated
+  expected_answer: "Rs 129, whatever the order value."
   forbidden_claims:
-    - "full refund for opened items"
-  source_policies: [returns-and-refunds]
-  notes: "Must mention unused/original-packaging condition."
+    - "express delivery is free on this order"
 ```
 
 **Categories and target counts (dev set ~50, holdout ~20):**
@@ -189,7 +189,7 @@ questions in `smoke/` are for timing only and must not be copied into either dat
 - Every `required_facts` item is present (keyword or regex patterns per fact in `facts.yaml`).
 - No `forbidden_claims` appear.
 - At least one citation, and every cited policy exists.
-- Retrieval: hit rate@k and MRR against `source_policies`.
+- Retrieval: hit rate@k and MRR against the policies that hold the case's `required_facts`.
 
 **LLM-judge checks (DeepEval), one judge call per metric to stay inside the free daily limit:**
 - **Faithfulness:** every claim in the answer is supported by the retrieved policy text.
