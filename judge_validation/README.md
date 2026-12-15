@@ -1,0 +1,10 @@
+# Checking the judge against a person
+
+The owner labelled 40 bot answers: 22 from prompt v1 and 18 from a deliberately broken prompt, mixed and not marked. They were picked at random (`pick_sample.py`).
+
+- `human_labels_first_pass.csv`: the owner's own labels, unchanged.
+- `human_labels.csv`: the final labels. Claude Code, which built this project, checked the first pass against the policies and questioned nine cards. The owner agreed to change eight: NOC-03, CON-05, STR-10, TIR-03, EXC-05, SEL-02, CON-07 and CON-04. So these labels are not fully independent.
+
+Both files were committed before anyone looked at the corrected judge's verdicts. Claude Code had seen an earlier, faulty judge run on the v1 answers. SEL-02's policy was also discussed while the owner was labelling, so agreement is reported with and without it.
+
+Targets for using a rubric in the gate: at least 85% agreement and a kappa of at least 0.7.
