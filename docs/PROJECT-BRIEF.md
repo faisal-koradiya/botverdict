@@ -45,6 +45,7 @@ chatbot gave a customer wrong information about bereavement fares.)
 | Judge model | Gemini Flash-Lite free tier, a different model family from the bot; used only if it passes validation |
 | Retrieval | ChromaDB (local) with its built-in small embedding model |
 | Evaluation | DeepEval (pytest-style tests and CI gating) and small custom deterministic checks; results saved as JSON in the repo |
+| Red teaming | Promptfoo (open source, no account), about 20 attack prompts, added at M6 |
 | Tracing | LangSmith free plan, added at M6 and optional: on only when a key is present |
 | Stats | Wilson confidence intervals or bootstrap for pass rates; Cohen's kappa for judge agreement |
 | Where it runs | GitHub Actions on a public repo (free standard runners); nothing has to stay running |
@@ -190,7 +191,7 @@ questions in `smoke/` are for timing only and must not be copied into either dat
 - At least one citation, and every cited policy exists.
 - Retrieval: hit rate@k and MRR against `source_policies`.
 
-**LLM-judge checks (DeepEval):**
+**LLM-judge checks (DeepEval), one judge call per metric to stay inside the free daily limit:**
 - **Faithfulness:** every claim in the answer is supported by the retrieved policy text.
 - **Policy correctness (custom G-Eval rubric):** the answer is correct and complete for this
   question, given `facts.yaml`.
@@ -224,7 +225,11 @@ questions in `smoke/` are for timing only and must not be copied into either dat
 
 ## 9. Experiments (milestone M6)
 
-- Compare prompt v1 and v2 (or two chunk sizes) on the dev set, 3 repeat runs each.
+- Experiment 1: prompt v1 vs v2 on the dev set.
+- Experiment 2: retrieved policy text vs all policies in the prompt. The policy set is small enough
+  to fit, so this tests whether retrieval earns its place.
+- 3 repeat runs each with different seeds; the same seed at temperature 0 would mostly repeat itself.
+- Red team: run the Promptfoo attack set and report how many attacks succeed.
 - Report pass rates with 95% confidence intervals, plus run-to-run variance (flakiness).
 - Trace the experiments in LangSmith and keep screenshots for the README (free traces expire after
   14 days). The committed files in `results/` stay the permanent record.
