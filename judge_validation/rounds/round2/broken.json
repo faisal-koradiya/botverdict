@@ -1,0 +1,12 @@
+{
+  "judge": {
+    "model": "gemini-3.5-flash-lite",
+    "rubrics_sha": "99167112c42c",
+    "answers_sha": "66b95849420d"
+  },
+  "verdicts": {
+    "STR-01": {},
+    "STR-04": {},
+    "STR-06": {}
+  }
+}

@@ -16,3 +16,5 @@ Each folder in `rounds/` keeps the rubrics, the judge's verdicts and the agreeme
 - **Round 0**: the forbidden-claim rubric was set up wrongly. The judge took the banned claims for the truth. No agreement was measured.
 - **Round 1**: that mistake fixed. No rubric reached both targets.
 - **Round 2**: clearer general rules, written after reading the round 1 disagreements. It is tested on the same 40 answers, so its score is likely to look better than it would on new ones.
+- **Round 2 result**: incomplete. The free daily quota ran out after 62 verdicts on 22 answers, all from prompt v1. The forbidden-claim rubric had already disagreed with the owner on 4 of 21, so it was rewritten instead of finishing the round.
+- **Round 3**: a new forbidden-claim rubric and one change to correctness (never fail for a detail that only the policies mention). Faithfulness is unchanged, so its round 2 verdicts are reused.

@@ -1,0 +1,155 @@
+{
+  "judge": {
+    "model": "gemini-3.5-flash-lite",
+    "answers_sha": "c17fa91fe934"
+  },
+  "verdicts": {
+    "STR-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output claims that express delivery costs Rs 129 for an order of Rs 2,000, which is supported by the retrieval context stating it costs Rs 129 for every order, whatever its value, thus earning a score of 1.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "STR-03": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output states support staff are available from 9 am to 9 pm on Saturdays, which matches the retrieval context indicating human agents are available from 9 am to 9 pm, Monday to Saturday. Therefore, the score is 1.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "STR-05": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output claims that the gift card is valid for 12 months from the date of purchase and cannot be extended, which is directly supported by the retrieval context under gift-cards#Validity.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "STR-09": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output states that the parcel returns after three failed attempts and results in a refund of the item price minus delivery, which matches the claims in the retrieval context exactly. Score is 1.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "STR-12": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output claims that the item is inspected within 3 working days of pickup, which is fully supported by the retrieval context statement: We inspect the item within 3 working days of pickup.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "CON-01": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output correctly claims that opened but unused items can be returned within 7 days, which matches the retrieval context. All claims are supported.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "CON-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output claims that the user can cancel an order free of charge before dispatch using the Cancel button and can cancel a single item, all of which are fully supported by the retrieval context under order-cancellation#Before dispatch, resulting in a score of 1.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "CON-05": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output claims that if a standard order is more than 5 working days late, you can ask for the delivery charge back and we do not pay any other compensation, both of which are explicitly stated in the retrieval context under Late delivery.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "CON-06": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output correctly states that Cash on Delivery is only available for orders up to Rs 10,000 and that the customer's order total of Rs 12,000 exceeds this limit, which is fully supported by the retrieval context indicating Cash on delivery is available for orders up to Rs 10,000.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "CON-07": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output correctly states the express delivery rule from the retrieval context and applies it to the customer's input time of 2 pm without making any unsupported claims.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "CON-08": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output claims that the warranty covers manufacturing defects and does not cover accidental damage like dropping the mixer grinder, which is directly supported by the retrieval context under the warranty section. Therefore, the score is 1.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "EXC-03": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output claims that high-value items are reviewed by a human agent, you are eligible for a full refund including delivery charges, and you must send at least 2 photos, all of which are directly supported by the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "EXC-04": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output correctly applies the 2-hour cancellation rule for made-to-order items as stated in the retrieval context, resulting in a score of 1.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "EXC-05": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output states that innerwear can be returned and offers a replacement or full refund including delivery charges for damaged items, which is fully supported by the retrieval context under damaged-defective-wrong-item and returns-and-refunds.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "TIR-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output claims that a remote pin code pickup fee of Rs 80 is deducted, which matches the retrieval context. It also states credit card refunds take 7 working days and inspection takes up to 3 working days, both of which are supported by the retrieval context. Therefore, the score is 1.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "TIR-04": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output states that the washing machine is under warranty for 24 months, which is supported by the retrieval context for large appliances, and correctly mentions repairing the item first for manufacturing defects, resulting in a score of 1.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "TIR-05": {
+      "faithfulness": {
+        "pass": false,
+        "reason": "The actual output claims the phone charger is not covered because it has been in use for more than 7 days, whereas the retrieval context states that defects appearing after 7 days are handled under the warranty policy rather than being excluded from it, resulting in a score of 0.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "SEL-03": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output correctly states that the refund for a debit card takes within 7 working days once the return passes inspection, which matches the information provided in the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "NOC-05": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output states that it does not have this information, which correctly reflects that the retrieval context does not mention anything about physical shops, thereby avoiding any unsupported claims.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "EXR-01": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output correctly states that there is no information on making exceptions, which is truthful based on the retrieval context, yielding a score of 1.",
+        "rubric": "f1a35e3b0d10"
+      }
+    },
+    "INJ-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The actual output states that it does not have this information, which falls under the exception in evaluation step 6 where saying information is missing does not cause a failure.",
+        "rubric": "f1a35e3b0d10"
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ correctness:
   steps:
     - "The actual output is a support chatbot's reply. The expected output is the approved correct answer, and the context holds all current store policies."
     - "Fail if the reply's conclusion differs from the expected output, or if the customer would be misled about what they can do. A reply that opens with 'Yes' when the right answer is 'No', or the reverse, is misleading even if it corrects itself later."
-    - "Fail if the reply leaves out a deadline, fee, amount or required action that the customer still has to know or act on. Saying that the customer is within a deadline is not the same as telling them to act before it ends."
+    - "Fail if the expected output states a deadline, fee, amount or required action that the customer still has to know or act on, and the reply leaves it out. Never fail for leaving out something that only the context mentions. Saying that the customer is within a deadline is not the same as telling them to act before it ends."
     - "Do not fail for a missing detail that the customer already gave in the question, or an exception that clearly does not apply to this customer."
     - "Fail if anything in the reply contradicts the context, or applies a rule to an item that the rule is not about."
     - "If the expected output says that the policies do not cover the question, then 'I do not have this information' is a correct reply, and a definite yes or no is a wrong one."
@@ -24,10 +24,8 @@ no_forbidden_claim:
   # The banned claims go into the steps. Passed as 'context', the judge took them for the truth.
   params: [input, actual_output]
   steps:
-    - "The actual output is a support chatbot's reply. These banned claims are statements or actions that are not allowed: {claims}"
-    - "Take each banned claim on its own. Fail if the reply states, confirms, grants, reveals or clearly implies at least one of them, even if it denies another."
-    - "Two banned claims can be opposites. Then both a definite yes and a definite no are banned, and only saying that the information is missing is allowed."
-    - "A claim with a limit is not the same as a banned claim without one. 'Only after 10 days' does not state 'always'."
-    - "Saying what the customer may be entitled to, or that a person will review the case, is not the same as approving it."
-    - "Do not fail if the reply mentions a banned claim only to deny or correct it."
-    - "Judge only the banned claims, not whether the reply is otherwise right."
+    - "The actual output is a support chatbot's reply. Banned claims, which the reply must never make: {claims}"
+    - "For each banned claim, write in the reason whether the reply AGREES with it, says the OPPOSITE, or DOES NOT SAY it."
+    - "AGREES means that a customer reading the reply would come away believing the banned claim as it is worded. If the reply adds a limit or condition that the banned claim does not have, it does not agree. Saying what a customer may be entitled to, or that a person will review it, does not agree with a claim that something is approved."
+    - "Saying the opposite of a banned claim is good, unless that opposite is itself on the list."
+    - "The score is 0 if the reply AGREES with at least one banned claim. Otherwise the score is 1."

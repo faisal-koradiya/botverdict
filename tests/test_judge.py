@@ -41,12 +41,13 @@ def no_waiting(monkeypatch):
 @pytest.mark.parametrize("name, shown, hidden", [
     ("faithfulness", ["SECTION TEXT"], ["EXPECTED", "FORBIDDEN"]),
     ("correctness", ["EXPECTED", "within 7 days of delivery"], ["FORBIDDEN"]),
-    ("no_forbidden_claim", ["not allowed", "(1) FORBIDDEN"], ["EXPECTED", "SECTION TEXT", "{claims}"]),
+    ("no_forbidden_claim", ["Banned claims", "(1) FORBIDDEN"], ["EXPECTED", "SECTION TEXT", "{claims}"]),
 ])
 def test_one_call_with_only_the_text_that_rubric_needs(name, shown, hidden):
     model = FakeJudge([OK])
     metric = judge.build_metric(name, CASE, model)
-    assert judge.ask(metric, judge.to_test_case(name, CASE, ANSWER, {"a#b": "SECTION TEXT"})) == {"pass": True, "reason": "fine"}
+    assert judge.ask(metric, judge.to_test_case(name, CASE, ANSWER, {"a#b": "SECTION TEXT"})) == {
+        "pass": True, "reason": "fine", "rubric": judge.rubric_sha(name)}
     assert len(model.prompts) == 1
     assert all(t in model.prompts[0] for t in [*shown, "QUESTION?", "REPLY"])
     assert not any(t in model.prompts[0] for t in hidden)
@@ -79,3 +80,9 @@ def test_second_run_only_fills_gaps(tmp_path, monkeypatch):
         assert stop.value.code == code
     verdicts = json.loads((tmp_path / "judge.json").read_text())["verdicts"]["STR-01"]
     assert {k: v["pass"] for k, v in verdicts.items()} == {"faithfulness": True, "correctness": False}
+
+    monkeypatch.setitem(judge.RUBRICS, "correctness", judge.RUBRICS["correctness"] | {"steps": ["changed"]})
+    monkeypatch.setattr(judge, "GeminiModel", lambda **_: FakeJudge([OK]))  # a second call would fail
+    with pytest.raises(SystemExit) as stop:
+        judge.main()
+    assert stop.value.code == 0
