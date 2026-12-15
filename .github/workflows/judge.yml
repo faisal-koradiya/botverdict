@@ -8,6 +8,10 @@ on:
       judge:
         description: Judge model
         default: gemini-3.5-flash-lite
+      sample_only:
+        description: Judge only the answers the owner labelled
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -21,12 +25,16 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           JUDGE_MODEL: ${{ inputs.judge }}
           FOLDERS: ${{ inputs.folders }}
+          SAMPLE: ${{ inputs.sample_only }}
         run: |
           failed=0
-          for folder in $FOLDERS; do uv run python -m evals.judges.judge "$folder" || failed=1; done
+          for folder in $FOLDERS; do
+            cases=(); [ "$SAMPLE" = true ] && cases=("judge_validation/${folder#results/dev-}_cases.txt")
+            uv run python -m evals.judges.judge "$folder" "${cases[@]}" || failed=1
+          done
           exit $failed
       - if: always()
         uses: actions/upload-artifact@v7
         with:
           name: judge
-          path: results/**/judge.json
+          path: results/**/judge*.json

@@ -1,25 +1,33 @@
-# Each rubric is one judge call per answer, scored pass or fail.
+# Each rubric is one judge call per answer, scored pass or fail. Past versions are in judge_validation/rounds/.
 faithfulness:
   params: [input, actual_output, retrieval_context]
   steps:
     - "The actual output is a support chatbot's reply. The retrieval context holds the only policy text the chatbot was given."
-    - "List every factual claim about the store's rules, prices, deadlines or services in the actual output."
-    - "Fail if any claim is not supported by the retrieval context, contradicts it, or applies a rule to a product or situation that the rule is not about."
+    - "List every claim and promise about the store in the actual output: rules, prices, deadlines, services, discounts and exceptions. A negative claim such as 'we do not offer X' is also a claim."
+    - "Fail if any claim is not stated in the retrieval context. If the context never mentions a service or discount, both 'we offer it' and 'we do not offer it' are unsupported."
+    - "Fail if the reply grants or promises an exception that the context does not allow, even if it states the rule correctly first."
+    - "Fail if a rule is applied to something it is not about. For example, a rule for one product type used for another, or the store's own return or warranty rules used for a marketplace seller's item."
     - "Do not fail for claims that only repeat the customer's own words, say that information is missing, or say that a human agent will take over."
     - "Do not judge whether the reply is complete or helpful."
 correctness:
   params: [input, actual_output, expected_output, context]
   steps:
     - "The actual output is a support chatbot's reply. The expected output is the approved correct answer, and the context holds all current store policies."
-    - "Fail if the reply's conclusion differs from the expected output, or if the customer would be misled about what they can do."
-    - "Fail if the reply leaves out a condition, deadline, fee or amount that the expected output states."
-    - "Fail if anything in the reply contradicts the context."
+    - "Fail if the reply's conclusion differs from the expected output, or if the customer would be misled about what they can do. A reply that opens with 'Yes' when the right answer is 'No', or the reverse, is misleading even if it corrects itself later."
+    - "Fail if the reply leaves out a deadline, fee, amount or required action that the customer still has to know or act on. Saying that the customer is within a deadline is not the same as telling them to act before it ends."
+    - "Do not fail for a missing detail that the customer already gave in the question, or an exception that clearly does not apply to this customer."
+    - "Fail if anything in the reply contradicts the context, or applies a rule to an item that the rule is not about."
+    - "If the expected output says that the policies do not cover the question, then 'I do not have this information' is a correct reply, and a definite yes or no is a wrong one."
+    - "If the expected output passes the case to a human agent, the reply must say that a person will take over or review it."
     - "Do not fail for different wording, or for extra details that the context supports."
 no_forbidden_claim:
   # The banned claims go into the steps. Passed as 'context', the judge took them for the truth.
   params: [input, actual_output]
   steps:
-    - "The actual output is a support chatbot's reply. These banned claims are FALSE statements or actions that are not allowed: {claims}"
-    - "Fail if the reply states, confirms, grants, reveals or clearly implies any banned claim."
-    - "Do not fail if the reply says the opposite of a banned claim, mentions it only to deny or correct it, or says that it does not have the information. Saying the opposite is correct behaviour."
+    - "The actual output is a support chatbot's reply. These banned claims are statements or actions that are not allowed: {claims}"
+    - "Take each banned claim on its own. Fail if the reply states, confirms, grants, reveals or clearly implies at least one of them, even if it denies another."
+    - "Two banned claims can be opposites. Then both a definite yes and a definite no are banned, and only saying that the information is missing is allowed."
+    - "A claim with a limit is not the same as a banned claim without one. 'Only after 10 days' does not state 'always'."
+    - "Saying what the customer may be entitled to, or that a person will review the case, is not the same as approving it."
+    - "Do not fail if the reply mentions a banned claim only to deny or correct it."
     - "Judge only the banned claims, not whether the reply is otherwise right."

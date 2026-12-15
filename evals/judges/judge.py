@@ -1,4 +1,5 @@
 """Score saved answers with the AI judge: python -m evals.judges.judge results/dev-v1
+Give a file of case ids as a second argument to judge only those, into judge-sample.json.
 
 Uses DeepEval's GEval in strict mode: one call per rubric per answer, pass or fail. Finished verdicts are kept,
 so running it again only fills the gaps. A judge call that fails is reported as missing, never as a pass or a fail.
@@ -64,7 +65,8 @@ def main():
     cases = {c["id"]: c for c in load_cases(saved["run"]["dataset"])}
     sections = {s["id"]: s["text"] for s in load_sections()}
     info = {"model": name, "rubrics_sha": digest(RUBRICS_FILE), "answers_sha": digest(folder / "answers.json")}
-    out = folder / "judge.json"
+    wanted = Path(sys.argv[2]).read_text().split() if len(sys.argv) > 2 else None
+    out = folder / ("judge-sample.json" if wanted else "judge.json")
     verdicts = {}
     if out.exists():
         old = json.loads(out.read_text())
@@ -73,6 +75,8 @@ def main():
     model = GeminiModel(model=name, api_key=os.environ["GEMINI_API_KEY"])
     missing = []
     for answer in saved["answers"]:
+        if wanted and answer["id"] not in wanted:
+            continue
         mine = verdicts.setdefault(answer["id"], {})
         for metric_name in RUBRICS:
             case = to_test_case(metric_name, cases[answer["id"]], answer, sections)

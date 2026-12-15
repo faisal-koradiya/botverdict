@@ -1,4 +1,4 @@
-"""Compare the AI judge with the owner's labels: python -m judge_validation.agreement judge_validation/human_labels.csv
+"""Compare the AI judge with the owner's labels: python -m judge_validation.agreement round1
 
 Reports plain agreement and Cohen's kappa (agreement after allowing for lucky matches) for each rubric.
 """
@@ -6,8 +6,6 @@ import csv
 import json
 import sys
 from pathlib import Path
-
-from evals.data import ROOT
 
 HERE = Path(__file__).resolve().parent
 RUBRICS = ["faithfulness", "correctness", "no_forbidden_claim"]
@@ -41,21 +39,28 @@ def compare(labels, verdicts, skip=()):
     return report
 
 
-def load_verdicts():
+def load_verdicts(round_name):
     """Each case was labelled for one prompt only, so take that prompt's verdict."""
     verdicts = {}
     for prompt in ("v1", "broken"):
         wanted = (HERE / f"{prompt}_cases.txt").read_text().split()
-        found = json.loads((ROOT / "results" / f"dev-{prompt}" / "judge.json").read_text())["verdicts"]
+        found = json.loads((HERE / "rounds" / round_name / f"{prompt}.json").read_text())["verdicts"]
         verdicts |= {i: found[i] for i in wanted if i in found}
     return verdicts
 
 
 def main():
-    with open(sys.argv[1]) as f:
-        labels = list(csv.DictReader(f))
-    verdicts = load_verdicts()
-    print(json.dumps({"all": compare(labels, verdicts), "without_discussed": compare(labels, verdicts, DISCUSSED)}, indent=2))
+    verdicts, report = load_verdicts(sys.argv[1]), {}
+    for name in ("human_labels", "human_labels_first_pass"):
+        with (HERE / f"{name}.csv").open() as f:
+            labels = list(csv.DictReader(f))
+        report[name] = {"all": compare(labels, verdicts), "without_discussed": compare(labels, verdicts, DISCUSSED)}
+    (HERE / "rounds" / sys.argv[1] / "agreement.json").write_text(json.dumps(report, indent=2) + "\n")
+    for name, parts in report.items():
+        for part, rubrics in parts.items():
+            for rubric, r in rubrics.items():
+                print(f"{name:<24}{part:<19}{rubric:<20}agree {r['agreement']:.1%}  kappa {r['kappa']}  "
+                      f"trusted {r['trusted']}  strict {r['judge_too_strict']}  lenient {r['judge_too_lenient']}")
 
 
 if __name__ == "__main__":

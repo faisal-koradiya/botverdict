@@ -41,7 +41,7 @@ def no_waiting(monkeypatch):
 @pytest.mark.parametrize("name, shown, hidden", [
     ("faithfulness", ["SECTION TEXT"], ["EXPECTED", "FORBIDDEN"]),
     ("correctness", ["EXPECTED", "within 7 days of delivery"], ["FORBIDDEN"]),
-    ("no_forbidden_claim", ["FALSE statements", "(1) FORBIDDEN"], ["EXPECTED", "SECTION TEXT", "{claims}"]),
+    ("no_forbidden_claim", ["not allowed", "(1) FORBIDDEN"], ["EXPECTED", "SECTION TEXT", "{claims}"]),
 ])
 def test_one_call_with_only_the_text_that_rubric_needs(name, shown, hidden):
     model = FakeJudge([OK])

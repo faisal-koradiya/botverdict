@@ -8,3 +8,11 @@ The owner labelled 40 bot answers: 22 from prompt v1 and 18 from a deliberately 
 Both files were committed before anyone looked at the corrected judge's verdicts. Claude Code had seen an earlier, faulty judge run on the v1 answers. SEL-02's policy was also discussed while the owner was labelling, so agreement is reported with and without it.
 
 Targets for using a rubric in the gate: at least 85% agreement and a kappa of at least 0.7.
+
+## Rounds
+
+Each folder in `rounds/` keeps the rubrics, the judge's verdicts and the agreement report.
+
+- **Round 0**: the forbidden-claim rubric was set up wrongly. The judge took the banned claims for the truth. No agreement was measured.
+- **Round 1**: that mistake fixed. No rubric reached both targets.
+- **Round 2**: clearer general rules, written after reading the round 1 disagreements. It is tested on the same 40 answers, so its score is likely to look better than it would on new ones.
