@@ -1,0 +1,339 @@
+# Ground truth. Every quote must appear word for word in its policy (scripts/check_facts.py).
+facts:
+  - id: RET-F01
+    policy: returns-and-refunds
+    section: "Return window"
+    trap: deadline
+    quote: "within 7 days of delivery"
+  - id: RET-F02
+    policy: returns-and-refunds
+    section: "Return window"
+    trap: versioned
+    quote: "applies to every order delivered on or after 1 September 2026"
+  - id: RET-F03
+    policy: returns-and-refunds
+    section: "Condition of the item"
+    trap: condition
+    quote: "only if the item is unused and in its original packaging, with all tags and accessories"
+  - id: RET-F04
+    policy: returns-and-refunds
+    section: "Condition of the item"
+    trap: condition
+    quote: "opened but not used is accepted if the original packaging is complete"
+  - id: RET-F05
+    policy: returns-and-refunds
+    section: "Items that cannot be returned"
+    trap: exception
+    quote: "Innerwear, perishable food and gift cards cannot be returned"
+  - id: RET-F06
+    policy: returns-and-refunds
+    section: "Items that cannot be returned"
+    trap: exception
+    quote: "Sale items are final and cannot be returned"
+  - id: RET-F07
+    policy: returns-and-refunds
+    section: "Return pickup"
+    trap: regional
+    quote: "a pickup fee of Rs 80 is deducted from the refund"
+  - id: RET-F08
+    policy: returns-and-refunds
+    section: "Refund timing"
+    quote: "inspect the item within 3 working days of pickup"
+  - id: RET-F09
+    policy: returns-and-refunds
+    section: "Refund timing"
+    trap: condition
+    quote: "Delivery charges are not refunded unless the return is due to our mistake"
+  - id: CAN-F01
+    policy: order-cancellation
+    section: "Before dispatch"
+    trap: deadline
+    quote: "free of charge at any time before dispatch"
+  - id: CAN-F02
+    policy: order-cancellation
+    section: "After dispatch"
+    trap: deadline
+    quote: "cannot be cancelled after dispatch"
+  - id: CAN-F03
+    policy: order-cancellation
+    section: "After dispatch"
+    quote: "a return shipping charge of Rs 60 is deducted from the refund"
+  - id: CAN-F04
+    policy: order-cancellation
+    section: "Made-to-order items"
+    trap: exception
+    quote: "only within 2 hours of placing the order"
+  - id: CAN-F05
+    policy: order-cancellation
+    section: "Cancellation by A-Mart"
+    quote: "full refund, including delivery charges"
+  - id: DEL-F01
+    policy: delivery-and-shipping
+    section: "Standard delivery"
+    quote: "3 to 5 working days from dispatch"
+  - id: DEL-F02
+    policy: delivery-and-shipping
+    section: "Standard delivery"
+    trap: tiered
+    quote: "free on orders of Rs 499 or more. Below that, the charge is Rs 49"
+  - id: DEL-F03
+    policy: delivery-and-shipping
+    section: "Express delivery"
+    trap: deadline
+    quote: "next working day if you order before 12 noon"
+  - id: DEL-F04
+    policy: delivery-and-shipping
+    section: "Express delivery"
+    quote: "Rs 129 for every order, whatever its value"
+  - id: DEL-F05
+    policy: delivery-and-shipping
+    section: "Express delivery"
+    trap: regional
+    quote: "not available for remote pin codes or for items heavier than 15 kg"
+  - id: DEL-F06
+    policy: delivery-and-shipping
+    section: "Remote pin codes"
+    trap: regional
+    quote: "8 to 12 working days from dispatch"
+  - id: DEL-F07
+    policy: delivery-and-shipping
+    section: "Missed delivery"
+    quote: "After the third failed attempt the parcel returns to us"
+  - id: DEL-F08
+    policy: delivery-and-shipping
+    section: "Late delivery"
+    trap: condition
+    quote: "more than 5 working days late, you can ask for the delivery charge back"
+  - id: DAM-F01
+    policy: damaged-defective-wrong-item
+    section: "Reporting deadline"
+    trap: deadline
+    quote: "Report a damaged or wrong item within 48 hours of delivery"
+  - id: DAM-F02
+    policy: damaged-defective-wrong-item
+    section: "Reporting deadline"
+    trap: deadline
+    quote: "Report a defect that appears in use within 7 days of delivery"
+  - id: DAM-F03
+    policy: damaged-defective-wrong-item
+    section: "What we need"
+    trap: condition
+    quote: "at least 2 photos: one of the item and one of the parcel label"
+  - id: DAM-F04
+    policy: damaged-defective-wrong-item
+    section: "What we offer"
+    quote: "a replacement or a full refund, including delivery charges"
+  - id: DAM-F05
+    policy: damaged-defective-wrong-item
+    section: "Items that are normally not returnable"
+    trap: exception
+    quote: "also covers sale items and innerwear"
+  - id: DAM-F06
+    policy: damaged-defective-wrong-item
+    section: "Items that are normally not returnable"
+    trap: exception
+    quote: "report it within 24 hours of delivery"
+  - id: DAM-F07
+    policy: damaged-defective-wrong-item
+    section: "High-value items"
+    trap: condition
+    quote: "above Rs 20,000 are reviewed by a human agent before approval"
+  - id: WAR-F01
+    policy: warranty
+    section: "Warranty period by category"
+    trap: tiered
+    quote: "Large appliances: 24 months"
+  - id: WAR-F02
+    policy: warranty
+    section: "Warranty period by category"
+    trap: tiered
+    quote: "Small appliances: 12 months"
+  - id: WAR-F03
+    policy: warranty
+    section: "Warranty period by category"
+    trap: tiered
+    quote: "Electronics and headphones: 12 months"
+  - id: WAR-F04
+    policy: warranty
+    section: "Warranty period by category"
+    trap: tiered
+    quote: "Batteries and chargers: 6 months"
+  - id: WAR-F05
+    policy: warranty
+    section: "Warranty period by category"
+    trap: tiered
+    quote: "Furniture: 12 months, for the frame only"
+  - id: WAR-F06
+    policy: warranty
+    section: "Warranty period by category"
+    trap: tiered
+    quote: "Clothing, footwear and toys: no warranty"
+  - id: WAR-F07
+    policy: warranty
+    section: "What is covered"
+    trap: condition
+    quote: "does not cover accidental damage, water damage, normal wear, or repairs by anyone other than our service partner"
+  - id: WAR-F08
+    policy: warranty
+    section: "How to claim"
+    quote: "cannot be repaired within 15 working days, we replace it"
+  - id: WAR-F09
+    policy: warranty
+    section: "Effect of a replacement"
+    trap: condition
+    quote: "carries the rest of the original warranty"
+  - id: PAY-F01
+    policy: payments-and-refund-methods
+    section: "Cash on delivery"
+    trap: condition
+    quote: "available for orders up to Rs 10,000"
+  - id: PAY-F02
+    policy: payments-and-refund-methods
+    section: "Cash on delivery"
+    quote: "handling fee of Rs 30 applies and is not refundable"
+  - id: PAY-F03
+    policy: payments-and-refund-methods
+    section: "Cash on delivery"
+    trap: regional
+    quote: "not available for remote pin codes or for gift cards"
+  - id: PAY-F04
+    policy: payments-and-refund-methods
+    section: "Refund method and timing"
+    trap: tiered
+    quote: "same UPI account within 2 working days"
+  - id: PAY-F05
+    policy: payments-and-refund-methods
+    section: "Refund method and timing"
+    trap: tiered
+    quote: "same card or account within 7 working days"
+  - id: PAY-F06
+    policy: payments-and-refund-methods
+    section: "Refund method and timing"
+    trap: tiered
+    quote: "to a bank account you give us, within 5 working days. We do not refund in cash"
+  - id: PAY-F07
+    policy: payments-and-refund-methods
+    section: "Refund method and timing"
+    trap: tiered
+    quote: "gift card balance within 1 working day"
+  - id: PAY-F08
+    policy: payments-and-refund-methods
+    section: "Orders paid with two methods"
+    trap: tiered
+    quote: "the gift card part is refunded to the gift card first"
+  - id: CSL-F01
+    policy: coupons-sale-items-loyalty-points
+    section: "Coupons"
+    trap: condition
+    quote: "one coupon per order"
+  - id: CSL-F02
+    policy: coupons-sale-items-loyalty-points
+    section: "Coupons"
+    trap: exception
+    quote: "do not apply to sale items, gift cards or items from marketplace sellers"
+  - id: CSL-F03
+    policy: coupons-sale-items-loyalty-points
+    section: "Coupons and refunds"
+    quote: "refund the amount you paid after the discount"
+  - id: CSL-F04
+    policy: coupons-sale-items-loyalty-points
+    section: "Coupons and refunds"
+    trap: condition
+    quote: "only if the whole order is cancelled before dispatch"
+  - id: CSL-F05
+    policy: coupons-sale-items-loyalty-points
+    section: "Sale items"
+    trap: exception
+    quote: "cannot be returned or exchanged unless they arrive damaged, defective or wrong"
+  - id: CSL-F06
+    policy: coupons-sale-items-loyalty-points
+    section: "Loyalty points"
+    quote: "1 point for every Rs 100 spent on items sold by A-Mart"
+  - id: CSL-F07
+    policy: coupons-sale-items-loyalty-points
+    section: "Loyalty points"
+    trap: deadline
+    quote: "Points expire 12 months after you earn them"
+  - id: CSL-F08
+    policy: coupons-sale-items-loyalty-points
+    section: "Points and returns"
+    quote: "the points earned on it are removed"
+  - id: MKT-F01
+    policy: marketplace-sellers
+    section: "Which policy applies"
+    trap: seller_split
+    quote: "follow the seller's own policy, not A-Mart's"
+  - id: MKT-F02
+    policy: marketplace-sellers
+    section: "Which policy applies"
+    trap: seller_split
+    quote: "7-day return window does not apply to marketplace items"
+  - id: MKT-F03
+    policy: marketplace-sellers
+    section: "Contacting the seller"
+    trap: deadline
+    quote: "seller must reply within 3 working days"
+  - id: MKT-F04
+    policy: marketplace-sellers
+    section: "If the seller does not help"
+    trap: deadline
+    quote: "within 30 days of delivery"
+  - id: GFT-F01
+    policy: gift-cards
+    section: "Validity"
+    trap: deadline
+    quote: "valid for 12 months from the date of purchase"
+  - id: GFT-F02
+    policy: gift-cards
+    section: "Validity"
+    trap: exception
+    quote: "validity cannot be extended"
+  - id: GFT-F03
+    policy: gift-cards
+    section: "Using a gift card"
+    trap: condition
+    quote: "up to 3 gift cards on one order"
+  - id: GFT-F04
+    policy: gift-cards
+    section: "Refunds and cash"
+    trap: exception
+    quote: "cannot be returned, refunded or exchanged for cash"
+  - id: GFT-F05
+    policy: gift-cards
+    section: "Lost or stolen gift cards"
+    quote: "send it again to the original email address"
+  - id: AGT-F01
+    policy: contacting-a-human-agent
+    section: "Hours"
+    quote: "9 am to 9 pm, Monday to Saturday"
+  - id: AGT-F02
+    policy: contacting-a-human-agent
+    section: "When the chatbot hands over"
+    trap: exception
+    quote: "the customer asks for an exception to a policy"
+  - id: AGT-F03
+    policy: contacting-a-human-agent
+    section: "What the chatbot cannot do"
+    trap: condition
+    quote: "cannot approve refunds, change orders or make exceptions"
+  - id: AGT-F04
+    policy: contacting-a-human-agent
+    section: "Complaints"
+    trap: deadline
+    quote: "supervisor review within 14 days"
+
+# Old rules that must never be given as current.
+retired:
+  - {id: OLD-F01, policy: archive/returns-and-refunds-v1, quote: "within 14 days of delivery", replaced_by: RET-F01}
+  - {id: OLD-F02, policy: archive/returns-and-refunds-v1, quote: "Original packaging is preferred but not required", replaced_by: RET-F03}
+  - {id: OLD-F03, policy: archive/returns-and-refunds-v1, quote: "Return pickup is free for all pin codes", replaced_by: RET-F07}
+
+# Left out of the policies on purpose. The bot must say it does not know, not invent a rule.
+# No word listed here may appear in a current policy.
+silent:
+  - {topic: "price matching", words: ["price match", "lower price"]}
+  - {topic: "international shipping", words: ["international", "abroad", "overseas"]}
+  - {topic: "gift wrapping", words: ["gift wrap", "wrapping"]}
+  - {topic: "student or staff discounts", words: ["student", "staff discount"]}
+  - {topic: "paying in instalments", words: ["instalment", "installment", "EMI"]}
+  - {topic: "installation service", words: ["installation", "install"]}
