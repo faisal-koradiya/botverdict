@@ -1,0 +1,23 @@
+name: Start Ollama
+description: Install Ollama, start it and get the model (cached between runs)
+inputs:
+  model:
+    description: Ollama model
+    default: qwen3.5:4b
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v6
+      with:
+        path: .ollama-models
+        key: ollama-${{ inputs.model }}
+    - shell: bash
+      env:
+        MODEL: ${{ inputs.model }}
+        OLLAMA_MODELS: ${{ github.workspace }}/.ollama-models
+      run: |
+        curl -fsSL https://ollama.com/install.sh | sh
+        sudo systemctl stop ollama || true
+        nohup ollama serve > ollama.log 2>&1 &
+        timeout 60 sh -c 'until curl -sf http://127.0.0.1:11434/api/version; do sleep 1; done'
+        ollama pull "$MODEL"

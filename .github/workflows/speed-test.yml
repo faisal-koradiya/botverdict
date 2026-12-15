@@ -13,25 +13,14 @@ jobs:
     timeout-minutes: 60
     env:
       MODEL: ${{ inputs.model }}
-      OLLAMA_MODELS: ${{ github.workspace }}/.ollama-models
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/cache@v4
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/ollama
         with:
-          path: .ollama-models
-          key: ollama-${{ inputs.model }}
-      - name: Install Ollama
-        run: |
-          curl -fsSL https://ollama.com/install.sh | sh
-          sudo systemctl stop ollama || true
-      - name: Start Ollama and get the model
-        run: |
-          nohup ollama serve > ollama.log 2>&1 &
-          timeout 60 sh -c 'until curl -sf http://127.0.0.1:11434/api/version; do sleep 1; done'
-          ollama pull "$MODEL"
+          model: ${{ inputs.model }}
       - run: python3 smoke/speed_test.py
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: speed-test
           path: |

@@ -2,7 +2,6 @@
 import json
 
 import yaml
-
 from check_cases import ROOT, load
 
 PAGE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">

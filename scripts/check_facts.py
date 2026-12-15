@@ -10,7 +10,7 @@ TRAPS = {"deadline", "condition", "exception", "tiered", "versioned", "regional"
 
 
 def sections(text):
-    parts = re.split(r"^## (.+)$", text, flags=re.M)
+    parts = re.split(r"^## (.+)$", text, flags=re.MULTILINE)
     return {name.strip(): " ".join(body.split()) for name, body in zip(parts[1::2], parts[2::2])}
 
 
@@ -37,7 +37,7 @@ def check():
     for s in data["silent"]:
         for word in s["words"]:
             for name, text in current.items():
-                if re.search(rf"\b{re.escape(word)}", text, re.I):
+                if re.search(rf"\b{re.escape(word)}", text, re.IGNORECASE):
                     errors.append(f"silent topic '{s['topic']}': '{word}' appears in {name}")
     errors += [f"{n}: no facts listed" for n in sorted(set(current) - {f["policy"] for f in data["facts"]})]
     return errors, len(data["facts"]), len(current)

@@ -6,7 +6,13 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - run: pip install --quiet pyyaml
-      - run: python3 scripts/check_facts.py
-      - run: python3 scripts/check_cases.py
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/chroma
+          key: chroma-embedding-model
+      - run: uv run ruff check .
+      - run: uv run python scripts/check_facts.py
+      - run: uv run python scripts/check_cases.py
+      - run: uv run pytest -q
