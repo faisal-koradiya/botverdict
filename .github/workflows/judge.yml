@@ -23,6 +23,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           JUDGE_MODEL: ${{ inputs.judge }}
           FOLDERS: ${{ inputs.folders }}
           SAMPLE: ${{ inputs.sample_only }}

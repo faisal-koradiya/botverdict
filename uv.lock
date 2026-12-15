@@ -224,6 +224,7 @@ dependencies = [
     { name = "deepeval" },
     { name = "google-genai" },
     { name = "langgraph" },
+    { name = "openai" },
     { name = "pyyaml" },
 ]
 
@@ -239,6 +240,7 @@ requires-dist = [
     { name = "deepeval", specifier = ">=4.3.7" },
     { name = "google-genai", specifier = ">=3.9.0" },
     { name = "langgraph", specifier = ">=1.3" },
+    { name = "openai", specifier = ">=3" },
     { name = "pyyaml", specifier = ">=6.0" },
 ]
 

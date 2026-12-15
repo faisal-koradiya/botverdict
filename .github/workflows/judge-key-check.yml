@@ -12,3 +12,9 @@ jobs:
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/check_judge_key.py
+      - if: always()
+        uses: astral-sh/setup-uv@v10.4.2
+      - if: always()
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: uv run python -m scripts.check_groq_key

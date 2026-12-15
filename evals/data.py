@@ -18,8 +18,10 @@ def section_of(fact_id):
     return f"{fact['policy']}#{fact['section']}"
 
 
-def current_policies():
-    return "\n\n".join(p.read_text().strip() for p in sorted((ROOT / "policies").glob("*.md")))
+def current_policies(names=None):
+    """The text of all current policies, or only of the named ones."""
+    return "\n\n".join(p.read_text().strip() for p in sorted((ROOT / "policies").glob("*.md"))
+                       if names is None or p.stem in names)
 
 
 def digest(*paths):

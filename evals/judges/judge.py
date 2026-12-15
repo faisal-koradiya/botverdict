@@ -21,7 +21,8 @@ from deepeval.models import GeminiModel
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 
 from bot.retriever import load_sections
-from evals.data import current_policies, digest, load_cases
+from evals.data import current_policies, digest, load_cases, section_of
+from evals.judges.groq import GroqModel
 from evals.score import publish, row
 from evals.stats import rate
 
@@ -43,11 +44,16 @@ def build_metric(name, case, model):
                  evaluation_params=[SingleTurnParams(p) for p in RUBRICS[name]["params"]])
 
 
-def to_test_case(name, case, answer, sections):
+def related_policies(case, answer):
+    """The policies behind the approved answer and those the bot was shown. Keeps Groq inside its daily token limit."""
+    return {s.split("#")[0] for s in [*map(section_of, case["required_facts"]), *answer["retrieved"]]}
+
+
+def to_test_case(name, case, answer, sections, only_related=False):
     if name == "no_forbidden_claim" and not case["forbidden_claims"]:
         return None
     return LLMTestCase(input=case["question"], actual_output=answer["answer"], expected_output=case["expected_answer"],
-                       retrieval_context=[f"{s}\n{sections[s]}" for s in answer["retrieved"]], context=[current_policies()])
+                       retrieval_context=[f"{s}\n{sections[s]}" for s in answer["retrieved"]], context=[current_policies(related_policies(case, answer) if only_related else None)])
 
 
 def ask(metric, case):
@@ -70,23 +76,24 @@ def main():
     saved = json.loads((folder / "answers.json").read_text())
     cases = {c["id"]: c for c in load_cases(saved["run"]["dataset"])}
     sections = {s["id"]: s["text"] for s in load_sections()}
-    info = {"model": name, "answers_sha": digest(folder / "answers.json")}
+    on_groq = name.startswith("groq/")
+    info = {"model": name, "policies_shown": "related" if on_groq else "all", "answers_sha": digest(folder / "answers.json")}
     wanted = Path(sys.argv[2]).read_text().split() if len(sys.argv) > 2 else None
     out = folder / ("judge-sample.json" if wanted else "judge.json")
     verdicts = {}
     if out.exists():
         old = json.loads(out.read_text())
-        if old["judge"] == info:
+        if {"policies_shown": "all"} | old["judge"] == info:
             verdicts = {i: {m: v for m, v in mine.items() if v["rubric"] == rubric_sha(m)}
                         for i, mine in old["verdicts"].items()}
-    model = GeminiModel(model=name, api_key=os.environ["GEMINI_API_KEY"])
+    model = GroqModel(name.removeprefix("groq/")) if on_groq else GeminiModel(model=name, api_key=os.environ["GEMINI_API_KEY"])
     missing, in_a_row = [], 0
     for answer in saved["answers"]:
         if wanted and answer["id"] not in wanted:
             continue
         mine = verdicts.setdefault(answer["id"], {})
         for metric_name in RUBRICS:
-            case = to_test_case(metric_name, cases[answer["id"]], answer, sections)
+            case = to_test_case(metric_name, cases[answer["id"]], answer, sections, on_groq)
             if case is None or metric_name in mine:
                 continue
             verdict = ask(build_metric(metric_name, cases[answer["id"]], model), case)

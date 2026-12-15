@@ -52,6 +52,7 @@ jobs:
           path: results/dev-${{ inputs.prompt }}
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           JUDGE_MODEL: ${{ inputs.judge }}
         run: uv run python -m evals.judges.judge "results/dev-$PROMPT"
       - if: always()
