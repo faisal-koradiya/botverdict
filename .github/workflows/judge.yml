@@ -1,0 +1,32 @@
+name: Judge saved answers
+on:
+  workflow_dispatch:
+    inputs:
+      folders:
+        description: Result folders to judge, separated by spaces
+        default: results/dev-v1
+      judge:
+        description: Judge model
+        default: gemini-3.5-flash-lite
+permissions:
+  contents: read
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          JUDGE_MODEL: ${{ inputs.judge }}
+          FOLDERS: ${{ inputs.folders }}
+        run: |
+          failed=0
+          for folder in $FOLDERS; do uv run python -m evals.judges.judge "$folder" || failed=1; done
+          exit $failed
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: judge
+          path: results/**/judge.json
