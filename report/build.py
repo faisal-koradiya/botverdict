@@ -79,8 +79,8 @@ def build(weekly=None):
     spread = sorted(r["passed"] for r in setups["v3-k4"]["runs"])
     technique = {a["id"]: a["technique"] for a in attacks["attacks"]}
     parts = [
-        (f"<header><p class=brand>BotVerdict, an AI testing project by Faisal Koradiya, QA Technical Lead, built with Claude Code</p><h1>Testing a support chatbot before customers see its mistakes</h1>"
-        f"<p class=lead><b>The bot passed {score['passed']} of {score['total']} final tests. Reading every reply showed that {len(wrong)} of those passes were wrong. Release decision: no-go.</b></p>"
+        (f"<header><p class=brand>BotVerdict, by Faisal Koradiya, built with Claude Code</p><h1>Testing a support chatbot before customers see its mistakes</h1>"
+        f"<p class=lead><b>The bot passed {score['passed']} of {score['total']} final tests. Reading every reply showed that {len(wrong)} of those passes were wrong.</b></p>"
         f"<p class=lead>BotVerdict tests a support chatbot for a fictional store. It checks whether the bot gives the store's real rules, "
         f"hands over to a person when it should, and refuses to be tricked. The final questions were kept aside "
         f"until the end and asked once. With so few questions, the rate of passing these checks could be anywhere from {percent(score['ci95'][0])} to "
@@ -118,11 +118,11 @@ def build(weekly=None):
         table(SCORE_HEAD, [scored(NAMES[k], setups[k]["usual"]) for k in NAMES], "Setups compared"),
         f"<p><a href='{REPO}/blob/main/experiments/README.md'>Method and case-by-case comparison</a></p></section>",
 
-        ("<section><h2>Scores over time</h2><p>All on the 50 development questions, which were used to improve the bot. "
-        f"These scores are likely to be higher than on new questions, and at least one of these passes is misleading. Prompt v2 gave the bot longer, stricter instructions. It then cited the right source in only {cites['passed']} of {cites['total']} answers, so it was dropped.</p>"),
+        ("<section id=scores-over-time><h2>Scores over time</h2><p>All on the 50 development questions, which were used to improve the bot. "
+        f"These scores are likely to be higher than on new questions, and at least one of these passes is misleading. Prompt v2 gave the bot longer, stricter instructions. It then cited the right source in only {cites['passed']} of {cites['total']} answers, so it was dropped. The same questions run again every Monday, and each score is added here.</p>"),
         table(SCORE_HEAD, [scored(name, r) for name, r, _ in runs], "Scores over time"), "</section>",
 
-        (f"<section><h2>Who did what</h2><p>Faisal Koradiya planned and directed the project: a chatbot for a fictional store, no paid services, 20 questions kept aside for the final test, and traps in the policies. Faisal also reviewed and approved the policies, every question and every attack, labelled the answers used to test the AI judges, and made the release decision. Claude Code wrote the code and the first drafts, and read the final replies after the score was fixed.</p></section>"
+        (f"<section><h2>Who did what</h2><p>Faisal Koradiya planned the project: a chatbot for a fictional store, no paid services, 20 questions kept aside for the final test, and traps in the policies. Faisal also reviewed and approved the policies, every question and every attack, and labelled the answers used to test the AI judges. Claude Code wrote the code and the first drafts, and read the final replies after the score was fixed.</p></section>"
         f"<footer><p>A - Mart is fictional. The bot runs {escape(final['run']['model'])}, an open model, on GitHub Actions. "
         f"Final run {final['run']['started'][:10]}, commit {final['run']['commit'][:7]}.</p></footer>")]
     style = (Path(__file__).with_name("style.css")).read_text()
