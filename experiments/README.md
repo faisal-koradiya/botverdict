@@ -26,8 +26,10 @@ With four comparisons, p must be below 0.0125. The first version of `compare.py`
 ## What this shows
 
 - **No difference here is proven.** v3 scored above v1, but 50 cases cannot rule out chance.
+- **The 44 for v3 rests on one set of answers.** Its runs with seeds 7 and 23 are identical, so the majority simply repeats them. Against the run that scored 40, v3 is better than v1 on 4 cases and worse on 3. "40 to 44" describes v3 better than 44.
 - **Two sections is probably too few.** It lost 7 cases and gained none, and the search missed a needed section in 8 of 36 cases, against 2 of 36 with four sections. It comes close to the limit but does not pass it.
 - **Retrieval has not been shown to improve answers.** Giving the bot every policy found every section, but scored no better and took longer per answer.
+- **A pass is not always a good answer.** Claude Code read the passing replies with required facts in the run of v3 with seed 7. EXC-01 is misleading: it says that innerwear cannot be returned, then offers to treat it as a wrong item. CON-07 opens with "Yes" and then gives the right "no".
 - **The comparison favours four sections.** Prompt v3 was written while using four sections on these same cases.
 - **The bot is not fully repeatable, and the seed is not the reason.** At temperature 0, several runs with different seeds gave identical answers, while others differed in 15 to 21 of 50 answers or citations. The likely cause is the type of machine GitHub assigns, which was not recorded. With v3 and four sections the score moved between 40 and 44, so a gate must allow for a few cases changing without any change to the bot.
 

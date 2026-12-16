@@ -19,7 +19,7 @@ jobs:
           key: chroma-embedding-model
       - uses: ./.github/actions/ollama
       - run: uv run python -m evals.gate --cases > gate-cases.txt
-      - run: uv run python -m evals.run dev --prompt v3 --k 4 --cases gate-cases.txt --out results/gate
+      - run: uv run python -m evals.run dev --cases gate-cases.txt --out results/gate
       - run: uv run python -m evals.score results/gate
       - run: uv run python -m evals.gate results/gate
       - if: always()

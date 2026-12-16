@@ -20,8 +20,9 @@ jobs:
           key: chroma-embedding-model
       - uses: ./.github/actions/ollama
       - run: echo "OUT=results/weekly/$(date -u +%F)" >> "$GITHUB_ENV"
-      - run: uv run python -m evals.run dev --prompt v3 --k 4 --out "$OUT"
+      - run: uv run python -m evals.run dev --out "$OUT"
       - run: uv run python -m evals.score "$OUT"
+      - run: uv run python -m evals.gate "$OUT" || echo "::warning::The quality gate failed this week, or could not run. See this step's output."
       # Only the rubric that passed validation, and only for information. A used-up free quota must not fail the run.
       - continue-on-error: true
         env:

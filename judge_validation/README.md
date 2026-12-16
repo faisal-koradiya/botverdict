@@ -51,6 +51,19 @@ What the disagreements look like:
 
 The labels and rubrics stay as they are. Changing either now would turn this check into another tuning round.
 
+## The fixed checks against the same labels
+
+Added on 16 December 2026, after a review asked for it. The fixed checks were compared with the owner's correctness labels on the same 20 answers (`python -m judge_validation.fixed_checks`).
+
+| | Agreement | Kappa | Too strict | Too lenient |
+|---|---|---|---|---|
+| Fixed checks | 75% (15 of 20) | 0.52 | 5 | 0 |
+| Groq, correctness | 85% (17 of 20) | 0.70 | 2 | 1 |
+
+**The fixed checks do not reach the target set for the judges.** The comparison is not quite even: half of these answers were picked because they fail the fixed checks, and the checks also grade the action label and the source. They passed nothing that the owner failed here, but in the final test they passed three wrong answers (`results/holdout-v3/README.md`).
+
+They still decide the gate because they give the same verdict every time, cost nothing and have no daily limit. They are not more accurate.
+
 ## Decision: how the judge is used
 
 Decided by the owner on 16 December 2026: only the fixed checks can block a change. AI judge scores are shown as information and never decide the gate.

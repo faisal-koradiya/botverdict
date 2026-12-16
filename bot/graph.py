@@ -9,6 +9,7 @@ from bot.model import ACTIONS, ask_ollama
 from bot.retriever import retrieve
 
 PROMPTS = Path(__file__).resolve().parent / "prompts"
+DEFAULT_PROMPT = "v3"  # the version that the gate and the weekly run test
 HANDOVER = "I am passing this conversation to a human agent."
 
 
@@ -35,7 +36,7 @@ def parse(raw, sections):
             "citations": [sections[n - 1]["id"] for n in dict.fromkeys(numbers)], "error": None}
 
 
-def build(prompt="v1", k=4, seed=7, ask=ask_ollama):
+def build(prompt=DEFAULT_PROMPT, k=4, seed=7, ask=ask_ollama):
     """Build the bot. `ask` can be replaced by a fake model in tests."""
     rules = (PROMPTS / f"{prompt}.md").read_text()
 

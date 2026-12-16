@@ -9,7 +9,7 @@ import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
 
-from bot.graph import PROMPTS, build
+from bot.graph import DEFAULT_PROMPT, PROMPTS, build
 from evals.data import ROOT, digest, load_cases
 
 
@@ -29,7 +29,7 @@ def processor():
 def main():
     parser = argparse.ArgumentParser(prog="python -m evals.run")
     parser.add_argument("dataset", choices=["dev", "holdout"])
-    parser.add_argument("--prompt", default="v1")
+    parser.add_argument("--prompt", default=DEFAULT_PROMPT)
     parser.add_argument("--k", type=int, default=4, help="sections to retrieve; 0 gives the bot every current policy")
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--out", type=Path, required=True)
@@ -40,6 +40,10 @@ def main():
         sys.exit("holdout is for the final score only. Add --final if this is that run.")
 
     model = os.environ.get("MODEL", "qwen3.5:4b")
+    try:
+        ollama("version")
+    except OSError as problem:
+        sys.exit(f"Cannot reach Ollama ({problem}). Start it with: ollama serve")
     info = {
         "dataset": args.dataset, "prompt": args.prompt, "k": args.k, "seed": args.seed, "model": model,
         "model_digest": next(m["digest"][:12] for m in ollama("tags")["models"] if m["name"] == model),
