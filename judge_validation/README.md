@@ -24,3 +24,5 @@ Each folder in `rounds/` keeps the rubrics, the judge's verdicts and the agreeme
 ## Final check on new answers
 
 20 new answers from prompts v2 and v3 (`pick_fresh.py`), labelled by the owner without help, will decide whether the judge may be used in the gate. Half were picked from answers that fail the fixed rules, so that there are enough bad ones. The rubrics do not change between round 3 and this check.
+
+The owner labelled 19 of the 20 (`human_labels_fresh.csv`, committed before any judge ran on these answers). CON-07 was left unanswered (`?`) and is not counted. The owner failed 7 answers on faithfulness and 8 on correctness, but only 1 of 17 on forbidden claims. With a single failure, kappa for that rubric depends almost entirely on one answer, so this check can say little about it.

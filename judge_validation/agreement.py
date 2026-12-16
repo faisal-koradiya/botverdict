@@ -32,7 +32,7 @@ def compare(labels, verdicts, skip=()):
     report = {}
     for rubric in RUBRICS:
         rows = [(r["id"], r[rubric] == "pass", verdicts[r["id"]][rubric]["pass"])
-                for r in labels if r[rubric] and r["id"] not in skip and rubric in verdicts.get(r["id"], {})]
+                for r in labels if r[rubric] in ("pass", "fail") and r["id"] not in skip and rubric in verdicts.get(r["id"], {})]
         pairs = [(h, j) for _, h, j in rows]
         agree, k = (sum(h == j for h, j in pairs) / len(pairs) if pairs else 0), kappa(pairs)
         report[rubric] = {

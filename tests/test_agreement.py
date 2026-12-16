@@ -22,3 +22,8 @@ def test_compare_names_the_disagreements_and_skips_blanks():
     assert (result["judge_too_strict"], result["judge_too_lenient"]) == (["C"], ["D"])
     assert compare(labels, verdicts)["correctness"]["answers"] == 0
     assert compare(labels, verdicts, {"C", "D"})["faithfulness"]["trusted"]
+
+
+def test_compare_does_not_count_an_unanswered_label_as_a_fail():
+    labels = [{"id": "A", "faithfulness": "?", "correctness": "?", "no_forbidden_claim": "?"}]
+    assert compare(labels, {"A": {"faithfulness": {"pass": True}}})["faithfulness"]["answers"] == 0
