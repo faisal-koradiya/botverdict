@@ -6,9 +6,6 @@
 ![Red teaming](https://img.shields.io/badge/red-teaming-0969da)
 ![LangGraph](https://img.shields.io/badge/built_with-LangGraph-0969da)
 ![DeepEval](https://img.shields.io/badge/judges-DeepEval-0969da)
-![Promptfoo](https://img.shields.io/badge/attacks-Promptfoo-0969da)
-![LangSmith](https://img.shields.io/badge/traces-LangSmith-0969da)
-![GitHub Actions](https://img.shields.io/badge/runs_on-GitHub_Actions-0969da)
 
 BotVerdict tests a customer-support chatbot. It checks whether the bot gives the store's real rules, hands over to a person when it should, and refuses to be tricked. The store is fictional.
 
