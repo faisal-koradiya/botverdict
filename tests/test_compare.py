@@ -23,6 +23,12 @@ def test_repeats_must_cover_the_same_cases_and_not_tie():
         summarise([{"A": True}, {"A": False}])
 
 
+def test_more_comparisons_need_stronger_evidence():
+    base, other = dict.fromkeys("ABCDEFG", True), dict.fromkeys("ABCDEFG", False)
+    assert compare(base, other)["supported"]
+    assert not compare(base, other, comparisons=4)["supported"]
+
+
 def test_small_difference_is_not_supported():
     base = {"A": True, "B": False, "C": True}
     result = compare(base, {"A": True, "B": True, "C": False})

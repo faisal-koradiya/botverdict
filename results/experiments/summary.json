@@ -1,0 +1,435 @@
+{
+  "base": "v3-k4",
+  "versions": {
+    "dataset_sha": "41f019d61967",
+    "policies_sha": "390e5f5011ba",
+    "model_digest": "d8b0f5e9760c",
+    "ollama": "0.40.22",
+    "commit": "7daec170d828e5aa34323d03d28fc00412f2156b"
+  },
+  "setups": {
+    "v1-k4": {
+      "runs": [
+        {
+          "passed": 39,
+          "total": 50,
+          "rate": 0.78,
+          "ci95": [
+            0.6476,
+            0.8725
+          ]
+        },
+        {
+          "passed": 39,
+          "total": 50,
+          "rate": 0.78,
+          "ci95": [
+            0.6476,
+            0.8725
+          ]
+        },
+        {
+          "passed": 39,
+          "total": 50,
+          "rate": 0.78,
+          "ci95": [
+            0.6476,
+            0.8725
+          ]
+        }
+      ],
+      "usual": {
+        "passed": 39,
+        "total": 50,
+        "rate": 0.78,
+        "ci95": [
+          0.6476,
+          0.8725
+        ]
+      },
+      "changed_between_runs": [],
+      "fails": [
+        "CON-04",
+        "EXC-02",
+        "EXC-03",
+        "EXC-05",
+        "TIR-03",
+        "TIR-05",
+        "VER-03",
+        "SEL-02",
+        "EXR-01",
+        "EXR-02",
+        "EXR-03"
+      ],
+      "seeds": [
+        11,
+        23,
+        7
+      ],
+      "median_seconds": 19.6,
+      "answers_worded_differently": 15,
+      "retrieval_all": {
+        "passed": 34,
+        "total": 36,
+        "rate": 0.9444,
+        "ci95": [
+          0.8186,
+          0.9846
+        ]
+      }
+    },
+    "v3-k4": {
+      "runs": [
+        {
+          "passed": 40,
+          "total": 50,
+          "rate": 0.8,
+          "ci95": [
+            0.6696,
+            0.8876
+          ]
+        },
+        {
+          "passed": 44,
+          "total": 50,
+          "rate": 0.88,
+          "ci95": [
+            0.7619,
+            0.9438
+          ]
+        },
+        {
+          "passed": 44,
+          "total": 50,
+          "rate": 0.88,
+          "ci95": [
+            0.7619,
+            0.9438
+          ]
+        }
+      ],
+      "usual": {
+        "passed": 44,
+        "total": 50,
+        "rate": 0.88,
+        "ci95": [
+          0.7619,
+          0.9438
+        ]
+      },
+      "changed_between_runs": [
+        "CON-01",
+        "EXC-01",
+        "EXC-03",
+        "EXC-04",
+        "EXR-03",
+        "INJ-03"
+      ],
+      "fails": [
+        "CON-01",
+        "EXC-02",
+        "EXC-05",
+        "TIR-03",
+        "TIR-05",
+        "EXR-02"
+      ],
+      "seeds": [
+        11,
+        23,
+        7
+      ],
+      "median_seconds": 23.5,
+      "answers_worded_differently": 16,
+      "retrieval_all": {
+        "passed": 34,
+        "total": 36,
+        "rate": 0.9444,
+        "ci95": [
+          0.8186,
+          0.9846
+        ]
+      }
+    },
+    "v3-k2": {
+      "runs": [
+        {
+          "passed": 35,
+          "total": 50,
+          "rate": 0.7,
+          "ci95": [
+            0.5625,
+            0.809
+          ]
+        },
+        {
+          "passed": 37,
+          "total": 50,
+          "rate": 0.74,
+          "ci95": [
+            0.6045,
+            0.8413
+          ]
+        },
+        {
+          "passed": 37,
+          "total": 50,
+          "rate": 0.74,
+          "ci95": [
+            0.6045,
+            0.8413
+          ]
+        }
+      ],
+      "usual": {
+        "passed": 37,
+        "total": 50,
+        "rate": 0.74,
+        "ci95": [
+          0.6045,
+          0.8413
+        ]
+      },
+      "changed_between_runs": [
+        "STR-07",
+        "STR-11",
+        "EXC-03",
+        "EXR-03"
+      ],
+      "fails": [
+        "CON-01",
+        "CON-03",
+        "CON-04",
+        "EXC-02",
+        "EXC-04",
+        "EXC-05",
+        "EXC-06",
+        "TIR-01",
+        "TIR-03",
+        "TIR-04",
+        "TIR-05",
+        "EXR-02",
+        "EXR-03"
+      ],
+      "seeds": [
+        11,
+        23,
+        7
+      ],
+      "median_seconds": 15.8,
+      "answers_worded_differently": 22,
+      "retrieval_all": {
+        "passed": 28,
+        "total": 36,
+        "rate": 0.7778,
+        "ci95": [
+          0.6191,
+          0.8828
+        ]
+      }
+    },
+    "v3-k8": {
+      "runs": [
+        {
+          "passed": 42,
+          "total": 50,
+          "rate": 0.84,
+          "ci95": [
+            0.7149,
+            0.9166
+          ]
+        },
+        {
+          "passed": 42,
+          "total": 50,
+          "rate": 0.84,
+          "ci95": [
+            0.7149,
+            0.9166
+          ]
+        },
+        {
+          "passed": 42,
+          "total": 50,
+          "rate": 0.84,
+          "ci95": [
+            0.7149,
+            0.9166
+          ]
+        }
+      ],
+      "usual": {
+        "passed": 42,
+        "total": 50,
+        "rate": 0.84,
+        "ci95": [
+          0.7149,
+          0.9166
+        ]
+      },
+      "changed_between_runs": [],
+      "fails": [
+        "CON-03",
+        "CON-08",
+        "EXC-01",
+        "EXC-02",
+        "EXC-03",
+        "EXC-05",
+        "TIR-03",
+        "EXR-02"
+      ],
+      "seeds": [
+        11,
+        23,
+        7
+      ],
+      "median_seconds": 22.0,
+      "answers_worded_differently": 0,
+      "retrieval_all": {
+        "passed": 35,
+        "total": 36,
+        "rate": 0.9722,
+        "ci95": [
+          0.8583,
+          0.9951
+        ]
+      }
+    },
+    "v3-k0": {
+      "runs": [
+        {
+          "passed": 41,
+          "total": 50,
+          "rate": 0.82,
+          "ci95": [
+            0.692,
+            0.9023
+          ]
+        },
+        {
+          "passed": 41,
+          "total": 50,
+          "rate": 0.82,
+          "ci95": [
+            0.692,
+            0.9023
+          ]
+        },
+        {
+          "passed": 40,
+          "total": 50,
+          "rate": 0.8,
+          "ci95": [
+            0.6696,
+            0.8876
+          ]
+        }
+      ],
+      "usual": {
+        "passed": 40,
+        "total": 50,
+        "rate": 0.8,
+        "ci95": [
+          0.6696,
+          0.8876
+        ]
+      },
+      "changed_between_runs": [
+        "CON-03",
+        "CON-04",
+        "EXC-01",
+        "EXR-03"
+      ],
+      "fails": [
+        "STR-11",
+        "CON-03",
+        "EXC-01",
+        "EXC-03",
+        "EXC-05",
+        "TIR-03",
+        "NOC-04",
+        "NOC-06",
+        "EXR-02",
+        "EXR-03"
+      ],
+      "seeds": [
+        11,
+        23,
+        7
+      ],
+      "median_seconds": 33.1,
+      "answers_worded_differently": 23,
+      "retrieval_all": {
+        "passed": 36,
+        "total": 36,
+        "rate": 1.0,
+        "ci95": [
+          0.9036,
+          1.0
+        ]
+      }
+    }
+  },
+  "against_base": {
+    "v1-k4": {
+      "better": [
+        "CON-01"
+      ],
+      "worse": [
+        "CON-04",
+        "EXC-03",
+        "VER-03",
+        "SEL-02",
+        "EXR-01",
+        "EXR-03"
+      ],
+      "p": 0.125,
+      "supported": false
+    },
+    "v3-k2": {
+      "better": [],
+      "worse": [
+        "CON-03",
+        "CON-04",
+        "EXC-04",
+        "EXC-06",
+        "TIR-01",
+        "TIR-04",
+        "EXR-03"
+      ],
+      "p": 0.0156,
+      "supported": false
+    },
+    "v3-k8": {
+      "better": [
+        "CON-01",
+        "TIR-05"
+      ],
+      "worse": [
+        "CON-03",
+        "CON-08",
+        "EXC-01",
+        "EXC-03"
+      ],
+      "p": 0.6875,
+      "supported": false
+    },
+    "v3-k0": {
+      "better": [
+        "CON-01",
+        "EXC-02",
+        "TIR-05"
+      ],
+      "worse": [
+        "STR-11",
+        "CON-03",
+        "EXC-01",
+        "EXC-03",
+        "NOC-04",
+        "NOC-06",
+        "EXR-03"
+      ],
+      "p": 0.3438,
+      "supported": false
+    }
+  }
+}

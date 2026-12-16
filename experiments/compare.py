@@ -36,11 +36,12 @@ def summarise(runs):
             "fails": [i for i in ids if not usual[i]]}, usual
 
 
-def compare(base, other):
+def compare(base, other, comparisons=1):
+    """Testing several setups gives chance more tries, so the 5% limit is shared between the comparisons."""
     better = [i for i in base if other[i] and not base[i]]
     worse = [i for i in base if base[i] and not other[i]]
     p = sign_test(len(better), len(worse))
-    return {"better": better, "worse": worse, "p": round(p, 4), "supported": p < 0.05}
+    return {"better": better, "worse": worse, "p": round(p, 4), "supported": p < 0.05 / comparisons}
 
 
 def main():
@@ -62,7 +63,7 @@ def main():
     if len(stamps) != 1:
         raise SystemExit(f"the runs used different versions of {SAME}: {stamps}")
     result = {"base": BASE, "versions": dict(zip(SAME, stamps.pop(), strict=True)), "setups": {n: s for n, (s, _) in setups.items()},
-              "against_base": {n: compare(setups[BASE][1], u) for n, (_, u) in setups.items() if n != BASE}}
+              "against_base": {n: compare(setups[BASE][1], u, len(NAMES) - 1) for n, (_, u) in setups.items() if n != BASE}}
     (FOLDER / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
     print("| Setup | Usual result | 95% range |\n|---|---|---|")
     for n, s in result["setups"].items():
