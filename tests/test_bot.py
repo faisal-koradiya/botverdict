@@ -55,6 +55,12 @@ def test_old_policy_is_never_retrieved_by_default():
     assert all(s["current"] for s in retrieve(question, k=10))
 
 
+def test_k_zero_gives_every_current_section_in_the_same_order_for_any_question():
+    everything = retrieve("gift card", k=0)
+    assert everything == retrieve("warranty", k=0)
+    assert [s["id"] for s in everything] == [s["id"] for s in load_sections() if s["current"]]
+
+
 def test_every_section_has_text_and_a_unique_id():
     sections = load_sections()
     assert all(s["text"] for s in sections)

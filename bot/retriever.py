@@ -37,6 +37,9 @@ def _index():
 
 
 def retrieve(question, k=4, current_only=True):
+    """The k closest sections. k=0 skips the search and gives every current section, in policy order."""
+    if k == 0:
+        return [s for s in load_sections() if s["current"]]
     collection, by_id = _index()
     found = collection.query(query_texts=[question], n_results=k, where={"current": True} if current_only else None)
     return [by_id[i] for i in found["ids"][0]]

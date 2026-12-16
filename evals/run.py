@@ -23,7 +23,7 @@ def main():
     parser = argparse.ArgumentParser(prog="python -m evals.run")
     parser.add_argument("dataset", choices=["dev", "holdout"])
     parser.add_argument("--prompt", default="v1")
-    parser.add_argument("--k", type=int, default=4)
+    parser.add_argument("--k", type=int, default=4, help="sections to retrieve; 0 gives the bot every current policy")
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--cases", help="file with the case ids to run, one per line (default: all)")

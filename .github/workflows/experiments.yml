@@ -1,0 +1,34 @@
+name: Experiments
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        setup: [{prompt: v1, k: 4}, {prompt: v3, k: 4}, {prompt: v3, k: 2}, {prompt: v3, k: 8}, {prompt: v3, k: 0}]
+        seed: [7, 11, 23]
+    env:
+      OUT: results/experiments/${{ matrix.setup.prompt }}-k${{ matrix.setup.k }}-seed${{ matrix.seed }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/chroma
+          key: chroma-embedding-model
+      - uses: ./.github/actions/ollama
+      - env:
+          LANGSMITH_TRACING: "true"
+          LANGSMITH_PROJECT: botverdict-${{ matrix.setup.prompt }}-k${{ matrix.setup.k }}-seed${{ matrix.seed }}
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+        run: uv run python -m evals.run dev --prompt ${{ matrix.setup.prompt }} --k ${{ matrix.setup.k }} --seed ${{ matrix.seed }} --out "$OUT"
+      - run: uv run python -m evals.score "$OUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.setup.prompt }}-k${{ matrix.setup.k }}-seed${{ matrix.seed }}
+          path: ${{ env.OUT }}
