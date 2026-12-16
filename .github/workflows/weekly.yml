@@ -1,0 +1,44 @@
+name: Weekly run
+on:
+  schedule:
+    - cron: "30 3 * * 1" # Mondays, 9:00 in India
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write # to save the results on the weekly-results branch
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/chroma
+          key: chroma-embedding-model
+      - uses: ./.github/actions/ollama
+      - run: echo "OUT=results/weekly/$(date -u +%F)" >> "$GITHUB_ENV"
+      - run: uv run python -m evals.run dev --prompt v3 --k 4 --out "$OUT"
+      - run: uv run python -m evals.score "$OUT"
+      # Only the rubric that passed validation, and only for information. A used-up free quota must not fail the run.
+      - continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          JUDGE_MODEL: groq/openai/gpt-oss-120b
+          JUDGE_RUBRICS: correctness
+        run: uv run python -m evals.judges.judge "$OUT"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: weekly
+          path: results/weekly
+      - name: Save the results on the weekly-results branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv "$OUT" "$RUNNER_TEMP/new"
+          if git fetch origin weekly-results; then git checkout -f -B weekly-results FETCH_HEAD; else git checkout -f -b weekly-results; fi
+          mkdir -p "$(dirname "$OUT")" && rm -rf "$OUT" && mv "$RUNNER_TEMP/new" "$OUT"
+          git add "$OUT" && git commit -m "Weekly run $(basename "$OUT")" && git push origin weekly-results

@@ -30,6 +30,7 @@ RUBRICS_FILE = Path(__file__).with_name("rubrics.yaml")
 RUBRICS = yaml.safe_load(RUBRICS_FILE.read_text())
 PAUSE = float(os.environ.get("JUDGE_PAUSE", "5"))  # seconds between calls, to stay under the free per-minute limit
 TRIES = 4
+ONLY = os.environ.get("JUDGE_RUBRICS", " ".join(RUBRICS)).split()  # the weekly run asks only for the rubric that passed validation
 
 
 def rubric_sha(name):
@@ -92,7 +93,7 @@ def main():
         if wanted and answer["id"] not in wanted:
             continue
         mine = verdicts.setdefault(answer["id"], {})
-        for metric_name in RUBRICS:
+        for metric_name in ONLY:
             case = to_test_case(metric_name, cases[answer["id"]], answer, sections, on_groq)
             if case is None or metric_name in mine:
                 continue
@@ -110,9 +111,9 @@ def main():
         if in_a_row == 2:
             print("Two failed calls in a row, so the free quota is probably used up. Run again later to fill the gaps.")
             break
-    lines = [row(m, rate([v[m]["pass"] for v in verdicts.values() if m in v])) for m in RUBRICS]
+    lines = [row(m, rate([v[m]["pass"] for v in verdicts.values() if m in v])) for m in ONLY]
     publish("\n".join([f"## {folder.name}: AI judge ({name})", "",
-                       "Provisional: this judge has not been compared with human labels yet.", "",
+                       "For information only. How far this judge agrees with a person: judge_validation/README.md", "",
                        "| Rubric | Passed | 95% range |", "|---|---|---|", *lines, "",
                        f"Judge calls that failed: {len(missing)}", ""]))
     sys.exit(bool(missing))

@@ -19,6 +19,13 @@ def ollama(path):
         return json.load(response)
 
 
+def processor():
+    """Recorded because answers can differ between machine types even at temperature 0."""
+    info = Path("/proc/cpuinfo")
+    names = [line.split(":", 1)[1].strip() for line in info.read_text().splitlines() if line.startswith("model name")] if info.exists() else []
+    return names[0] if names else "unknown"
+
+
 def main():
     parser = argparse.ArgumentParser(prog="python -m evals.run")
     parser.add_argument("dataset", choices=["dev", "holdout"])
@@ -36,7 +43,7 @@ def main():
     info = {
         "dataset": args.dataset, "prompt": args.prompt, "k": args.k, "seed": args.seed, "model": model,
         "model_digest": next(m["digest"][:12] for m in ollama("tags")["models"] if m["name"] == model),
-        "ollama": ollama("version")["version"],
+        "ollama": ollama("version")["version"], "processor": processor(),
         "prompt_sha": digest(PROMPTS / f"{args.prompt}.md"),
         "policies_sha": digest(*(ROOT / "policies").glob("*.md")),
         "dataset_sha": digest(ROOT / "evals" / "golden" / f"{args.dataset}.yaml"),
