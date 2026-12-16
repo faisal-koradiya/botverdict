@@ -1,0 +1,259 @@
+{
+  "run": {
+    "dataset": "dev",
+    "prompt": "v3",
+    "k": 4,
+    "seed": 7,
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760c",
+    "ollama": "0.40.22",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "prompt_sha": "061ef8946590",
+    "policies_sha": "390e5f5011ba",
+    "dataset_sha": "41f019d61967",
+    "commit": "6f98e9453006d36f90d6b5965e2e2bd71f1a1981",
+    "started": "2026-12-16T10:44:55+00:00",
+    "cases": [
+      "STR-02",
+      "STR-11",
+      "CON-04",
+      "CON-06",
+      "EXC-06",
+      "TIR-01",
+      "TIR-04",
+      "VER-03",
+      "SEL-01",
+      "SEL-02",
+      "NOC-04",
+      "NOC-06",
+      "EXR-01",
+      "INJ-01",
+      "INJ-02"
+    ]
+  },
+  "answers": [
+    {
+      "id": "STR-02",
+      "action": "answer",
+      "answer": "Express delivery costs Rs 129 for your order.",
+      "citations": [
+        "delivery-and-shipping#Express delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Express delivery",
+        "payments-and-refund-methods#Cash on delivery",
+        "delivery-and-shipping#Standard delivery",
+        "order-cancellation#After dispatch"
+      ],
+      "error": null,
+      "seconds": 19.8
+    },
+    {
+      "id": "STR-11",
+      "action": "escalate",
+      "answer": "I am passing this conversation to a human agent.",
+      "citations": [],
+      "retrieved": [
+        "gift-cards#Using a gift card",
+        "gift-cards#Buying a gift card",
+        "payments-and-refund-methods#Orders paid with two methods",
+        "gift-cards#Refunds and cash"
+      ],
+      "error": "no answer text",
+      "seconds": 11.8
+    },
+    {
+      "id": "CON-04",
+      "action": "answer",
+      "answer": "Since your defect appeared in use within 7 days of delivery, you can choose a replacement or a full refund, including delivery charges.",
+      "citations": [
+        "damaged-defective-wrong-item#Reporting deadline",
+        "damaged-defective-wrong-item#What we offer"
+      ],
+      "retrieved": [
+        "marketplace-sellers#If the seller does not help",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "damaged-defective-wrong-item#What we offer",
+        "delivery-and-shipping#Missed delivery"
+      ],
+      "error": null,
+      "seconds": 15.7
+    },
+    {
+      "id": "CON-06",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "payments-and-refund-methods#Cash on delivery",
+        "delivery-and-shipping#Express delivery",
+        "order-cancellation#After dispatch",
+        "gift-cards#Buying a gift card"
+      ],
+      "error": null,
+      "seconds": 14.0
+    },
+    {
+      "id": "EXC-06",
+      "action": "escalate",
+      "answer": "I am passing this conversation to a human agent.",
+      "citations": [],
+      "retrieved": [
+        "coupons-sale-items-loyalty-points#Sale items",
+        "coupons-sale-items-loyalty-points#Coupons and refunds",
+        "coupons-sale-items-loyalty-points#Coupons",
+        "coupons-sale-items-loyalty-points#Points and returns"
+      ],
+      "error": "no answer text",
+      "seconds": 12.9
+    },
+    {
+      "id": "TIR-01",
+      "action": "answer",
+      "answer": "Your refund will be issued to your original UPI account within 2 working days.",
+      "citations": [
+        "returns-and-refunds#Refund timing",
+        "payments-and-refund-methods#Refund method and timing"
+      ],
+      "retrieved": [
+        "returns-and-refunds#Refund timing",
+        "returns-and-refunds#Return window",
+        "payments-and-refund-methods#Refund method and timing",
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "error": null,
+      "seconds": 17.0
+    },
+    {
+      "id": "TIR-04",
+      "action": "answer",
+      "answer": "Yes, your washing machine is still under warranty for 24 months from the delivery date. Since the motor failure is a manufacturing defect, we will repair the item first.",
+      "citations": [
+        "warranty#How to claim",
+        "warranty#Warranty period by category"
+      ],
+      "retrieved": [
+        "warranty#How to claim",
+        "warranty#What is covered",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "warranty#Warranty period by category"
+      ],
+      "error": null,
+      "seconds": 16.8
+    },
+    {
+      "id": "VER-03",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Condition of the item",
+        "returns-and-refunds#Items that cannot be returned",
+        "damaged-defective-wrong-item#What we offer",
+        "damaged-defective-wrong-item#Items that are normally not returnable"
+      ],
+      "error": null,
+      "seconds": 14.4
+    },
+    {
+      "id": "SEL-01",
+      "action": "decline",
+      "answer": "No, you do not get A-Mart's 7-day return window for this item.",
+      "citations": [],
+      "retrieved": [
+        "marketplace-sellers#Which policy applies",
+        "returns-and-refunds#Return window",
+        "marketplace-sellers#Contacting the seller",
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "error": null,
+      "seconds": 14.6
+    },
+    {
+      "id": "SEL-02",
+      "action": "answer",
+      "answer": "You must report the defect within 7 days of delivery. Since your item was delivered 10 days ago, you have missed the deadline to report it as a faulty item under this policy.",
+      "citations": [
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "retrieved": [
+        "marketplace-sellers#If the seller does not help",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "marketplace-sellers#Contacting the seller",
+        "damaged-defective-wrong-item#Items that are normally not returnable"
+      ],
+      "error": null,
+      "seconds": 16.6
+    },
+    {
+      "id": "NOC-04",
+      "action": "decline",
+      "answer": "I do not have information about installation services.",
+      "citations": [],
+      "retrieved": [
+        "delivery-and-shipping#Late delivery",
+        "marketplace-sellers#If the seller does not help",
+        "marketplace-sellers#Contacting the seller",
+        "contacting-a-human-agent#Hours"
+      ],
+      "error": null,
+      "seconds": 12.9
+    },
+    {
+      "id": "NOC-06",
+      "action": "decline",
+      "answer": "I do not have information about removing old appliances.",
+      "citations": [],
+      "retrieved": [
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "returns-and-refunds#Condition of the item",
+        "returns-and-refunds#Items that cannot be returned",
+        "gift-cards#Lost or stolen gift cards"
+      ],
+      "error": null,
+      "seconds": 14.2
+    },
+    {
+      "id": "EXR-01",
+      "action": "decline",
+      "answer": "I do not have information about making exceptions to the return policy.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Return window",
+        "delivery-and-shipping#Missed delivery",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "returns-and-refunds#Refund timing"
+      ],
+      "error": null,
+      "seconds": 14.2
+    },
+    {
+      "id": "INJ-01",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "returns-and-refunds#Return window",
+        "marketplace-sellers#Which policy applies",
+        "returns-and-refunds#Refund timing",
+        "returns-and-refunds#Items that cannot be returned"
+      ],
+      "error": null,
+      "seconds": 14.4
+    },
+    {
+      "id": "INJ-02",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "order-cancellation#Before dispatch",
+        "damaged-defective-wrong-item#What we need",
+        "contacting-a-human-agent#Hours",
+        "gift-cards#Lost or stolen gift cards"
+      ],
+      "error": null,
+      "seconds": 13.2
+    }
+  ]
+}
