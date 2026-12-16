@@ -26,3 +26,25 @@ Each folder in `rounds/` keeps the rubrics, the judge's verdicts and the agreeme
 20 new answers from prompts v2 and v3 (`pick_fresh.py`), labelled by the owner without help, will decide whether the judge may be used in the gate. Half were picked from answers that fail the fixed rules, so that there are enough bad ones. The rubrics do not change between round 3 and this check.
 
 The owner's labels are in `human_labels_fresh.csv`, committed before any judge's verdicts on these answers were seen. CON-07 was added a few minutes after the other 19; the judge runs already started were cancelled, unread, and started again. The owner failed 8 answers on faithfulness and 9 on correctness, but only 2 of 18 on forbidden claims. With so few failures, kappa for that rubric depends on one or two answers, so this check can say little about it.
+
+### Result: no judge passed
+
+Agreement with the owner, then kappa. Targets: 85% and 0.70.
+
+| Rubric | Groq `gpt-oss-120b` (53 of 58 checks) | `gemini-3.1-flash-lite` (complete) |
+|---|---|---|
+| Faithfulness | 52.6%, -0.06 | 60.0%, 0.09 |
+| Correctness | 83.3%, 0.67 | 65.0%, 0.33 |
+| Forbidden claims | 81.2%, -0.09 | 94.4%, 0.64 |
+
+The near-perfect scores on the first 40 answers did not hold on new ones. Those rubrics had been written after reading disagreements on the same 40 answers, and the final labels had been discussed with Claude Code. This is why the check on new answers exists.
+
+Groq stopped at its daily limit with five checks left: all three for INJ-02, and correctness and forbidden claims for EXR-02. Only correctness can still change sides. If both missing verdicts agree with the owner, it lands exactly on both targets (17 of 20, kappa 0.70). The other two rubrics fail whatever the missing verdicts say.
+
+What the disagreements look like:
+
+- **Faithfulness**: both judges passed seven or six answers that the owner failed. Most quote a real policy sentence but apply it to the wrong case, or say "I do not have this information" when the policy has it. The labelling page counted misapplied policy as a failure; the rubric mostly checks whether the sentence exists. The two definitions differ, so this is not only the judge's mistake.
+- **Correctness**: both judges failed short answers such as "No, that is not possible" that the owner accepted, because a detail of the approved answer was missing.
+- **Forbidden claims**: two failures in 18 answers are too few to say much.
+
+The labels and rubrics stay as they are. Changing either now would turn this check into another tuning round.

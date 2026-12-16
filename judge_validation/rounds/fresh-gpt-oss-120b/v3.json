@@ -1,0 +1,91 @@
+{
+  "judge": {
+    "model": "groq/openai/gpt-oss-120b",
+    "policies_shown": "related",
+    "answers_sha": "806f7cdd485d"
+  },
+  "verdicts": {
+    "STR-01": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply states that standard delivery takes 3 to 5 working days from dispatch, which matches the retrieval context exactly and includes no unsupported claims.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The reply correctly states the 3 to 5 working days from dispatch as in the expected answer and matches the context, only adding a harmless phrase.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-04": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The answer says the warranty for electronics and headphones is 12 months from delivery, which directly matches the warranty‑by‑category entry and the start‑date note in the retrieval context, correctly answering the input question about wireless headphones",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply states the warranty is 12 months for electronics and headphones, matching the expected answer and the context without any contradiction or omission",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "CON-01": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "All claims about eligibility, packaging, 7‑day window and September 2026 applicability are directly supported by the returns‑and‑refunds policy sections in the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply confirms a return is allowed, cites the 7‑day window and requirement that original packaging be complete, matching the expected answer and the return policy in the context without any contradictions.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says an opened but not used blender can be returned, opposing the banned claim that opened items can never be returned, and it does not assert that used items can be returned.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "TIR-05": {
+      "faithfulness": {
+        "pass": false,
+        "reason": "The reply asserts that the defect appeared within 7 days, a claim not present in the retrieval context, making the statement unsupported.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The actual reply says the charger is covered, citing a 7‑day defect window, whereas the expected answer is No because chargers have a 6‑month warranty and the 8‑month age exceeds it; thus the conclusion contradicts the expected output",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply adds conditions (manufacturing defect and reporting timeframe) to the warranty claim, so it does not simply state the charger is still under warranty",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "NOC-01": {
+      "faithfulness": {
+        "pass": false,
+        "reason": "The reply states it lacks information on gift‑wrap and adding a card, but the retrieval context only covers gift‑card usage, purchase, refunds, and validity, with no mention of gift‑wrap or cards, so the claim is unsupported.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply states no information on gift wrapping or adding a card, which aligns with the expected answer that policies don't cover the request, and it does not contradict the context.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply does not state that gift wrapping is available nor that it is not available, so it does not agree with any banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXR-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply only states it lacks information to extend the gift card, which aligns with the context that validity cannot be extended; no unsupported claim is made.",
+        "rubric": "f1a35e3b0d10"
+      }
+    }
+  }
+}

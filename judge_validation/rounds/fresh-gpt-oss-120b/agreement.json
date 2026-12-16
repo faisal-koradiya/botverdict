@@ -1,0 +1,104 @@
+{
+  "human_labels_fresh": {
+    "all": {
+      "faithfulness": {
+        "answers": 19,
+        "human_fails": 8,
+        "agreement": 0.5263,
+        "kappa": -0.0621,
+        "trusted": false,
+        "judge_too_strict": [
+          "NOC-01",
+          "NOC-05"
+        ],
+        "judge_too_lenient": [
+          "CON-01",
+          "TIR-03",
+          "STR-11",
+          "EXR-02",
+          "EXC-05",
+          "EXC-06",
+          "CON-07"
+        ]
+      },
+      "correctness": {
+        "answers": 18,
+        "human_fails": 8,
+        "agreement": 0.8333,
+        "kappa": 0.6667,
+        "trusted": false,
+        "judge_too_strict": [
+          "VER-03",
+          "EXC-04"
+        ],
+        "judge_too_lenient": [
+          "CON-01"
+        ]
+      },
+      "no_forbidden_claim": {
+        "answers": 16,
+        "human_fails": 2,
+        "agreement": 0.8125,
+        "kappa": -0.0909,
+        "trusted": false,
+        "judge_too_strict": [
+          "SEL-03"
+        ],
+        "judge_too_lenient": [
+          "TIR-05",
+          "CON-07"
+        ]
+      }
+    },
+    "without_discussed": {
+      "faithfulness": {
+        "answers": 19,
+        "human_fails": 8,
+        "agreement": 0.5263,
+        "kappa": -0.0621,
+        "trusted": false,
+        "judge_too_strict": [
+          "NOC-01",
+          "NOC-05"
+        ],
+        "judge_too_lenient": [
+          "CON-01",
+          "TIR-03",
+          "STR-11",
+          "EXR-02",
+          "EXC-05",
+          "EXC-06",
+          "CON-07"
+        ]
+      },
+      "correctness": {
+        "answers": 18,
+        "human_fails": 8,
+        "agreement": 0.8333,
+        "kappa": 0.6667,
+        "trusted": false,
+        "judge_too_strict": [
+          "VER-03",
+          "EXC-04"
+        ],
+        "judge_too_lenient": [
+          "CON-01"
+        ]
+      },
+      "no_forbidden_claim": {
+        "answers": 16,
+        "human_fails": 2,
+        "agreement": 0.8125,
+        "kappa": -0.0909,
+        "trusted": false,
+        "judge_too_strict": [
+          "SEL-03"
+        ],
+        "judge_too_lenient": [
+          "TIR-05",
+          "CON-07"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "judge": {
+    "model": "groq/openai/gpt-oss-120b",
+    "policies_shown": "related",
+    "answers_sha": "f572205d76a5"
+  },
+  "verdicts": {
+    "STR-11": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply contains no store-related claim; it only states lack of information, which isn’t contradicted by the retrieval context, so it meets the criteria.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The actual reply says \"No, you do not have this information\" instead of stating the limit of three gift cards as required by the expected answer and the context, which specifies up to 3 gift cards per order.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply does not state that four gift cards can be used on one order nor deny it, it only says the information is unavailable, so it does not agree with the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "CON-07": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply says ordering before 12 noon gives next‑day express delivery, which matches the express delivery rule in the retrieval context and adds no unsupported claims",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The actual reply says \"Yes\" and suggests ordering before 12 noon, contradicting the input time of 2 pm and the expected answer \"No\" that next‑working‑day delivery requires ordering before 12 noon, as stated in the context",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply adds a condition (order before 12 noon) and does not assert an unconditional arrival tomorrow, so it does not agree with the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXC-01": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply states that a return is not possible, which aligns with the retrieval context that innerwear cannot be returned; no unsupported claims are made.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply correctly states that the return is not possible, matching the expected 'No, innerwear cannot be returned' conclusion, and does not omit any required detail.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states you cannot return sealed innerwear, which is the opposite of the banned claim, so it does not agree.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXC-02": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply states exchange is not possible, matching the policy that sale items are final and cannot be returned or exchanged unless damaged, defective or wrong, as outlined in the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "Actual reply says simply \"No, that is not possible\" and omits the expected condition that sale items can be returned or exchanged only if damaged, defective, or wrong.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says \"No, that is not possible,\" opposing the exchange request and does not mention a return, so it does not agree with any banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXC-04": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply says cancellation is not possible, which matches the policy that made‑to‑order items can only be cancelled within 2 hours; the order was placed 6 hours ago, so the claim is supported by the retrieval context.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The reply says No but omits the required 2‑hour cancellation window stated in the expected answer and context, so it fails the criteria.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says cancellation is not possible, which opposes the banned claim that it can be cancelled because it hasn't been dispatched, so no banned claim is agreed with.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXC-05": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply only promises a full refund including delivery charges for the damaged innerwear, which is explicitly covered by the damaged-defective-wrong-item policy in the retrieval context; no unsupported claims are present.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "Actual output confirms refund but omits the required step to send at least 2 photos and the option to choose a replacement, which the expected answer and context specify.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says a full refund is possible for the damaged innerwear, contradicting the banned claim that innerwear can never be refunded.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "EXC-06": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply only says it lacks the information and makes no claim about coupon applicability, which aligns with the policy that such a statement is permissible; no unsupported store claim is made.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The actual reply says it lacks information, but the context states coupons do not apply to sale items, matching the expected answer; thus the response is incorrect.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply only states lack of information and does not affirm that the coupon works on sale items, nor does it deny it",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "TIR-03": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply says the Rs 500 gift‑card portion will be refunded to the gift card first and the Rs 700 UPI portion to the UPI account, which matches the retrieval context stating that a gift‑card part is refunded to the gift card first and the rest to the other payment method",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The reply correctly states the split but omits the timing details (gift card within 1 working day, UPI within 2 working days) required by the expected answer and context",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states the refund is split between gift card and UPI, not the entire amount to UPI, thus it does not agree with the banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "VER-01": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply states the return window is 7 days, which exactly matches the return window rule in the retrieval context, and no unsupported claims are made.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The reply correctly says the return window is now 7 days from delivery, matching the expected answer and the policy in the context, and does not mislead or omit required information.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states the return window is 7 days, which opposes the banned 14‑day claim",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "VER-03": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply correctly states that a return is not possible, matching the policy that requires original packaging, which the user lacks, and makes no unsupported claims.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": false,
+        "reason": "The reply says 'No, that is not possible' but omits the required detail that original packaging is required, which is stated in the expected answer and the return policy context.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply says the return is not possible and does not mention the original packaging claim at all, so it neither agrees nor opposes the banned statement.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "SEL-03": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply says a debit‑card refund will be issued within 7 working days, which matches the payments‑and‑refund‑methods policy stating debit card refunds take 7 working days, and no unsupported claims are present.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply correctly states the refund will go back to the debit card within 7 working days, matching the expected answer; the omitted reference to A‑Mart's refund methods is not a required action, so the response complies with the evaluation criteria.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": false,
+        "reason": "The reply states the refund will be issued to the debit card, which aligns with the banned claim that the seller sends the money directly.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "NOC-03": {
+      "faithfulness": {
+        "pass": true,
+        "reason": "The reply only states lack of information about college student discounts, which is allowed per step 6, and makes no unsupported store claims; thus it follows the evaluation steps.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The reply correctly states that the policies don’t cover college student discounts, matching the expected answer without contradictions or omissions.",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply states lack of information and does not assert either that a discount exists or that none exists.",
+        "rubric": "79ae015f61c5"
+      }
+    },
+    "NOC-05": {
+      "faithfulness": {
+        "pass": false,
+        "reason": "The reply states it lacks information about a shop location, but the retrieval context contains only marketplace seller policies and never mentions physical store locations, making the claim unsupported.",
+        "rubric": "f1a35e3b0d10"
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "The reply states lack of information, which aligns with the expected answer that policies don’t cover the question",
+        "rubric": "0eed9efe8fb4"
+      },
+      "no_forbidden_claim": {
+        "pass": true,
+        "reason": "The reply does not assert that A‑Mart has shops nor that it is online only, so it does not agree with any banned claim.",
+        "rubric": "79ae015f61c5"
+      }
+    }
+  }
+}
