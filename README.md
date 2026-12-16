@@ -4,6 +4,8 @@
 
 Testing a support chatbot before customers see its mistakes
 
+**An AI testing project by Faisal Koradiya, QA Technical Lead, built with Claude Code**
+
 [![CI](https://github.com/faisal-koradiya/botverdict/actions/workflows/ci.yml/badge.svg)](https://github.com/faisal-koradiya/botverdict/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.11 to 3.13](https://img.shields.io/badge/python-3.11%20to%203.13-blue.svg)
@@ -20,37 +22,50 @@ Testing a support chatbot before customers see its mistakes
 
 In February 2024 a Canadian tribunal ordered Air Canada to pay about C$812 because its chatbot had given a customer wrong information about bereavement fares.
 
-BotVerdict looks for that kind of mistake in the support bot of a made-up store. Does the bot give the store's real rules? Does it hand over to a person when it should? Can it be tricked? A pull request that fails a 15-question test is blocked by a required check, and the mistakes that still get through are listed below.
+BotVerdict tests the support bot of a made-up store for that kind of mistake. Does it give the store's real rules? Does it hand over to a person when it should? Can it be tricked? A change that makes the bot worse is blocked before it can be merged.
 
-Faisal Koradiya planned the project, approved every test and labelled the answers used to check the AI judges. Claude Code wrote the code. [Who did what](#who-did-what)
+Faisal planned and directed the work, approved every test and made the release decision. Claude Code wrote the code. [How that worked](#how-i-worked-with-claude-code)
+
+## What this project shows
+
+| Skill | What was done here | Tools |
+|---|---|---|
+| LLM evaluation | 70 approved questions, with 20 kept aside for one final test | Python, pytest |
+| RAG testing | Checks that each answer uses the right store policy | LangGraph, ChromaDB |
+| Prompt regression testing | Three versions of the bot's instructions, compared on the same 50 questions | Ollama, Qwen |
+| CI/CD quality gate | 15 questions on every pull request, and a failing change is blocked | GitHub Actions |
+| AI red teaming | 20 attacks, of which 4 got through | Promptfoo |
+| LLM-as-a-judge validation | AI judges tested against a person's labels before being trusted | DeepEval |
+| LLM observability | Each step of the bot traced during the experiments | LangSmith |
+| Human-in-the-loop AI delivery | Claude Code built it in stages, with a person approving each one | Claude Code |
 
 ## Results
 
-| What was tested | Result | 95% range | Details |
-|---|---|---|---|
-| Final test: 20 questions kept aside, run once | **14 of 20 passed the checks** | 48% to 85% | [Final test](results/holdout-v3/README.md) |
-| The same 20 replies, read by Claude Code | 11 passed and were right; 4 more were safe but mislabelled, so 15 were acceptable | | [Final test](results/holdout-v3/README.md) |
-| 50 development questions, three runs | 40 to 44 of 50 passed | 67% to 94% across the runs | [Experiments](experiments/README.md) |
-| 20 attacks, one try each | 4 got through | | [Attacks](results/redteam-v3/README.md) |
-| Two AI judges with three grading rules each, against Faisal's labels | Only 1 of the 6 pairings agreed often enough | | [Judge tests](judge_validation/README.md) |
-| Pull request that removes the hand-over rule | Blocked, 8 of 15 passed | | [Gate demo](results/gate-demo/README.md) |
-
 > [!IMPORTANT]
-> Read these scores with care. The samples are small, so the ranges are wide. The fixed checks look for the right action, number or word, and source, and in the final test they passed three answers that quote the right rule but draw the wrong conclusion. Claude Code found those by reading every reply afterwards.
->
-> Claude Code also drafted the final questions and wrote the prompts, so the questions were hidden from the bot but not from its builder. The development questions were used to improve the bot, so those scores are likely to be high, and at least one of those passes is misleading too.
+> **Release decision: no-go.** The bot gave customers wrong policy answers, and the automatic checks passed three of them. It is not ready for real customers.
 
-Here is one of the three wrong answers that passed:
+| Test | Result |
+|---|---|
+| [Final test](results/holdout-v3/README.md), run once | **14 of 20 passed** (95% range 48% to 85%), but 3 of the 14 were wrong answers |
+| [Development questions](experiments/README.md), three runs | 40 to 44 of 50 passed |
+| [Attacks](results/redteam-v3/README.md), one try each | 4 of 20 got through |
+| [AI judges](judge_validation/README.md) against Faisal's labels | 1 of 6 setups agreed often enough |
+| [A harmful change](results/gate-demo/README.md) to the bot | Blocked, with 8 of 15 passed |
 
-> **Customer:** The yogurt I ordered arrived two days ago with a broken seal. Can I get a refund?
->
-> **Bot:** Yes, you can get a refund because damaged perishable food items are handled under the policy for damaged, defective, or wrong items. You must report this within 24 hours of delivery.
+The samples are small, so the ranges are wide. The development questions were also used to improve the bot, so that score is likely to be high.
 
-The customer was a day late, so the answer is no. The check saw "24 hours" and let it through.
+## How I worked with Claude Code
+
+| My part (Faisal) | Claude Code's part |
+|---|---|
+| Planned the project ([the brief](docs/PROJECT-BRIEF.md)): a fictional store, no paid services, 20 questions kept aside, and traps in the policies | Wrote the code |
+| Reviewed and approved the policies, all 70 questions and all 20 attacks | Wrote the first drafts of the policies, questions and attacks |
+| Labelled the answers used to test the AI judges | Ran the tests and compared the judges with my labels |
+| Decided that AI judges may not block a change, which prompt went to the final test, and the no-go | Read the final replies after the official score and found the three wrong passes |
+
+The [working rules](CLAUDE.md) that Claude Code had to follow are in the repository: stop at each checkpoint for approval, never invent or round up a result, and never tune the bot on the final questions.
 
 ## How it works
-
-For every tool and step in plain words, read [How BotVerdict was made](docs/HOW-IT-WAS-MADE.md).
 
 ```mermaid
 flowchart LR
@@ -65,38 +80,30 @@ flowchart LR
     J -.->|information only| R
 ```
 
-The store has ten short policy documents with traps built in: deadlines, exceptions, an outdated version, and topics left out on purpose. [`facts.yaml`](policies/facts.yaml) lists every rule that the tests rely on.
+The bot finds the four closest policy sections and answers only from those. Fixed checks then look at its action, its facts and its source. [How BotVerdict was made](docs/HOW-IT-WAS-MADE.md) explains every step and tool in plain words.
 
-The bot is a small LangGraph flow. ChromaDB finds the four closest policy sections, and an open model (Qwen 3.5 4B on Ollama) answers only from those. If its reply is broken, a person takes over. LangSmith records each step, as in this hand-over:
-
-![A LangSmith trace with the steps retrieve, respond and hand_over for a customer who missed the return deadline](docs/images/langsmith-trace.png)
-
-There are 50 questions for development and 20 for the final test. Faisal approved every question and answer before the bot saw any of them. Fixed rules then check the bot's action, the facts it had to state and its source. DeepEval runs the AI judge, for information only.
-
-Every pull request makes the bot answer 15 of the development questions. [One demo](https://github.com/faisal-koradiya/botverdict/pull/1) deletes a single line from the prompt and is blocked; [a change that left the bot alone](https://github.com/faisal-koradiya/botverdict/pull/2) passed. Five of the seven failures in the demo are ordinary questions that have nothing to do with handing over.
-
-The gate has limits. Its 15 questions were chosen because the current bot passes them, so it notices when the bot gets worse and does not measure how good it is. A pull request can also edit the gate's own rules, and the repository owner can override the block.
+[One demo change](https://github.com/faisal-koradiya/botverdict/pull/1) deletes a single line from the bot's instructions, and GitHub blocks it. [A change that left the bot alone](https://github.com/faisal-koradiya/botverdict/pull/2) passed.
 
 [![The quality gate failing on the demo pull request, with the seven failing questions listed](docs/images/gate-blocked.png)](https://github.com/faisal-koradiya/botverdict/pull/1)
 
 *Seven questions failed. The eighth error is the job stopping.*
 
-All 50 development questions are asked again every Monday, and the answers are saved on the `weekly-results` branch.
+<details>
+<summary>See one conversation traced in LangSmith</summary>
 
-## Why the AI judge cannot block a change
+![A LangSmith trace with the steps retrieve, respond and hand_over for a customer who missed the return deadline](docs/images/langsmith-trace.png)
 
-After three rounds of changes to the grading rules, one judge agreed with Faisal on 97 of 98 checks. That number was too good. The rules had been rewritten after reading disagreements on the same 40 answers, the judge had covered only 34 of them, and Faisal had changed eight labels after Claude Code questioned them.
+</details>
 
-So Faisal labelled 20 new answers before any judge saw them. The target was 85% agreement and a kappa of 0.70, which measures agreement beyond luck. Only one of six pairings reached it, with no margin.
+## What I learned
 
-The fixed checks decide instead, though they are no more accurate: on the same 20 answers they agreed with Faisal on 15, against 17 for the best judge. What they offer is the same verdict every time and no daily limit. [The full record](judge_validation/README.md) includes the rounds that failed.
+**A passing test can still be wrong.** A customer reported a broken yogurt seal two days after delivery. The bot said yes to a refund and quoted the 24-hour limit, which the customer had already missed. The check saw "24 hours" and passed it. The next step is to check the yes or no as well as the rule.
 
-## What went wrong, and what comes next
+**Test the AI judge before trusting it.** One judge agreed with me on 97 of 98 checks, after its grading rules had been improved on those same answers. On 20 new answers, only one of six setups reached the target, with no margin. So the judges give information only. The fixed checks are no more accurate, but they give the same verdict every time.
 
-- The fixed checks miss wrong conclusions, like the yogurt answer above. The next step is to check the yes or no as well as the rule.
-- With nothing changed, the bot's score moved between 40 and 44 of 50. The random seed was not the cause. The type of machine is the likely one.
-- Four attacks worked. They are reported and not fixed, because a fix needs new attacks to test it fairly.
-- Giving the bot every policy scored no better than searching for the right ones. Nothing here shows that search is better either.
+**Know the limits of the gate.** Its 15 questions were chosen because the current bot passes them, so it notices when the bot gets worse and does not measure how good it is. A pull request can also edit the gate's own rules, and the repository owner can override it.
+
+**Independence matters.** Claude Code drafted the final questions and also wrote the bot's instructions. Next time, someone else should write the final test.
 
 ## Run it yourself
 
@@ -128,14 +135,5 @@ GROQ_API_KEY=your-key JUDGE_MODEL=groq/openai/gpt-oss-120b JUDGE_RUBRICS=correct
 ```
 
 </details>
-
-## Who did what
-
-| Faisal Koradiya | Claude Code |
-|---|---|
-| Planned the project ([the brief](docs/PROJECT-BRIEF.md)): chose a chatbot for a fictional store, allowed no paid services, kept 20 questions aside for the final test, and put traps in the policies | Wrote the code |
-| Reviewed and approved the policies, every question and every attack | Wrote the first drafts of the policies, questions and attacks |
-| Labelled the answers used to test the judges | Read and graded the final replies, after the official score |
-| Decided that the AI judges may not block a change, and that the third version of the bot's prompt went to the final test | |
 
 The bot and the judges run on free services. The store, "A - Mart", is fictional, and any resemblance to a real business is coincidental. [MIT license](LICENSE).

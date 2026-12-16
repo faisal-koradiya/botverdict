@@ -52,7 +52,7 @@ This way of working is called RAG (retrieval-augmented generation): search first
 | gitleaks | Looks for passwords and keys in the whole history | Stops a secret from being published |
 | GitHub Actions | Runs the tests, the gate and the weekly run | Free for public projects |
 | GitHub Pages | Hosts the results page and a [chat page](https://faisal-koradiya.github.io/botverdict/chat.html) that replays saved replies | Free, with no server |
-| Claude Code | Wrote the code and the first drafts | See "Who did what" in the [README](../README.md#who-did-what) |
+| Claude Code | Wrote the code and the first drafts | See ["How I worked with Claude Code"](../README.md#how-i-worked-with-claude-code) |
 
 No paid service is used to run the bot or the tests.
 
@@ -122,6 +122,8 @@ All 50 questions also run again every Monday.
 ### 8. Run the final test once
 
 The 20 saved questions were asked one time. The bot passed 14. Claude Code then read every reply and found that three of those passes were wrong, while four of the failures were safe replies with the wrong action label. The official score stayed at 14.
+
+The owner's release decision is no-go: the bot is not ready for real customers.
 
 [Full record of the final test](../results/holdout-v3/README.md)
 
