@@ -118,8 +118,8 @@ def build(weekly=None):
         table(SCORE_HEAD, [scored(NAMES[k], setups[k]["usual"]) for k in NAMES], "Setups compared"),
         f"<p><a href='{REPO}/blob/main/experiments/README.md'>Method and case-by-case comparison</a></p></section>",
 
-        ("<section><h2>Scores over time</h2><p>All on the 50 development questions, which were used to improve the bot. "
-        f"These scores are likely to be higher than on new questions, and at least one of these passes is misleading. Prompt v2 gave the bot longer, stricter instructions. It then cited the right source in only {cites['passed']} of {cites['total']} answers, so it was dropped.</p>"),
+        ("<section id=scores-over-time><h2>Scores over time</h2><p>All on the 50 development questions, which were used to improve the bot. "
+        f"These scores are likely to be higher than on new questions, and at least one of these passes is misleading. Prompt v2 gave the bot longer, stricter instructions. It then cited the right source in only {cites['passed']} of {cites['total']} answers, so it was dropped. The same questions run again every Monday, and each score is added here.</p>"),
         table(SCORE_HEAD, [scored(name, r) for name, r, _ in runs], "Scores over time"), "</section>",
 
         (f"<section><h2>Who did what</h2><p>Faisal Koradiya planned the project: a chatbot for a fictional store, no paid services, 20 questions kept aside for the final test, and traps in the policies. Faisal also reviewed and approved the policies, every question and every attack, and labelled the answers used to test the AI judges. Claude Code wrote the code and the first drafts, and read the final replies after the score was fixed.</p></section>"

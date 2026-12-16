@@ -117,11 +117,13 @@ Each pull request (a proposed change) makes the bot answer 15 questions. There a
 
 Two demos show it working. Deleting the hand-over rule was [blocked](https://github.com/faisal-koradiya/botverdict/pull/1), with 8 of 15 passed. A change that did not touch the bot [passed](https://github.com/faisal-koradiya/botverdict/pull/2).
 
-All 50 questions also run again every Monday.
+All 50 questions also run again every Monday. Each score is added to [Scores over time](https://faisal-koradiya.github.io/botverdict/#scores-over-time) on the results page.
 
 ### 8. Run the final test once
 
 The 20 saved questions were asked one time. The bot passed 14. Claude Code then read every reply and found that three of those passes were wrong, while four of the failures were safe replies with the wrong action label. The official score stayed at 14.
+
+The owner would not release this bot: it is not ready for real customers.
 
 [Full record of the final test](../results/holdout-v3/README.md)
 
