@@ -1,6 +1,14 @@
 # BotVerdict
 
 [![CI](https://github.com/faisal-koradiya/botverdict/actions/workflows/ci.yml/badge.svg)](https://github.com/faisal-koradiya/botverdict/actions/workflows/ci.yml)
+![LLM evaluation](https://img.shields.io/badge/LLM-evaluation-0969da)
+![RAG](https://img.shields.io/badge/RAG-testing-0969da)
+![Red teaming](https://img.shields.io/badge/red-teaming-0969da)
+![LangGraph](https://img.shields.io/badge/built_with-LangGraph-0969da)
+![DeepEval](https://img.shields.io/badge/judges-DeepEval-0969da)
+![Promptfoo](https://img.shields.io/badge/attacks-Promptfoo-0969da)
+![LangSmith](https://img.shields.io/badge/traces-LangSmith-0969da)
+![GitHub Actions](https://img.shields.io/badge/runs_on-GitHub_Actions-0969da)
 
 BotVerdict tests a customer-support chatbot. It checks whether the bot gives the store's real rules, hands over to a person when it should, and refuses to be tricked. The store is fictional.
 
@@ -22,6 +30,10 @@ By Faisal Koradiya, built with Claude Code.
 | [LLM judges](judge_validation/README.md) | 2 judges with 3 grading rules each, compared with my own labels | 1 of the 6 pairs met the target |
 | [Quality gate](results/gate-demo/README.md) | 15 questions on every pull request | [A harmful change](https://github.com/faisal-koradiya/botverdict/pull/1) was blocked |
 
+[![The quality gate failing on the demo pull request, with the seven failing questions listed](docs/images/gate-blocked.png)](https://github.com/faisal-koradiya/botverdict/pull/1)
+
+*A harmful change, blocked. Seven questions failed; the eighth error is the job stopping.*
+
 I would not release this bot. It gave wrong policy answers that the checks passed, and in one attack it promised a refund it should not have. No pass mark was set before the final test, so this is a judgement based on those failures.
 
 The samples are small: 14 of 20 means the real pass rate could be anywhere from 48% to 85%. The 50 development questions were also used to improve the bot, so that score is likely to be high.
@@ -41,7 +53,9 @@ flowchart LR
     J -.->|information only| R
 ```
 
-The bot is a small RAG app. ChromaDB finds the four policy sections closest to the question, and an open model (Qwen 3.5 4B on Ollama) answers only from those. LangGraph connects the steps, and LangSmith [traces them](docs/images/langsmith-trace.png).
+The bot is a small RAG app. ChromaDB finds the four policy sections closest to the question, and an open model (Qwen 3.5 4B on Ollama) answers only from those. LangGraph connects the steps, and LangSmith traces them, as in this hand-over:
+
+![A LangSmith trace with the steps retrieve, respond and hand_over for a customer who missed the return deadline](docs/images/langsmith-trace.png)
 
 Fixed rules then check the bot's action, the facts it had to state and its source. DeepEval runs the LLM judge, for information only. Everything runs on GitHub Actions with free services.
 
