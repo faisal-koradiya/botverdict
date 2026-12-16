@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=description content="Replies from a support chatbot for a fictional store, with their sources and test results">
+<title>BotVerdict: what the bot said</title>
+<style>
+:root{color-scheme:light;--page:#fff;--ink:#191919;--soft:#5c5c5c;--line:#dcdcdc;--wash:#f5f6f7;--link:#1757ac;--mine:#1757ac;--bad:#a4271b}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#191919;--ink:#efefef;--soft:#a6a6a6;--line:#3a3a3a;--wash:#262626;--link:#84b9f3;--mine:#24528a;--bad:#ff9d92}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:36px 20px 64px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:6px 0 12px;text-wrap:balance}h2{font-size:19px;margin:32px 0 10px}
+p{margin:0 0 12px}a{color:var(--link)}.soft{color:var(--soft);font-size:15px}
+.me,.bot{border-radius:12px;padding:12px 16px;margin:14px 0;overflow-wrap:anywhere;white-space:pre-line}
+.me{background:var(--mine);color:#fff;margin-left:15%;width:fit-content;max-width:85%;margin-left:auto}
+.bot{background:var(--wash);margin-right:8%}.bot>*{white-space:normal}.bot>.text{white-space:pre-line}
+.bot p:last-child{margin-bottom:0}.action{font-weight:600}.bad{color:var(--bad)}
+.test{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:15px}
+details{margin:8px 0;font-size:15px}summary{cursor:pointer;color:var(--link)}details p{margin:8px 0;white-space:pre-line}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%}
+input,button{font:inherit;color:inherit;background:var(--page);border:1px solid var(--soft);border-radius:8px;padding:10px 14px}
+button{cursor:pointer}button:hover{background:var(--wash)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+ul{list-style:none;margin:12px 0;padding:0}li{margin:8px 0}li button{width:100%;text-align:left;border-color:var(--line)}
+</style>
+</head>
+<body>
+<main>
+<p class=soft><a href="./">BotVerdict results</a></p>
+<h1>See how the support bot replied</h1>
+<p id=intro></p>
+<div id=log role=log aria-live=polite></div>
+<section id=ask>
+<label for=q>Search the questions, or pick one</label>
+<input id=q autocomplete=off>
+<p id=none class=soft role=status hidden style="margin-top:12px">No saved question matches. To ask your own, <a href="https://github.com/faisal-koradiya/botverdict#run-it-yourself">run the bot on your computer</a>.</p>
+<ul id=list></ul>
+<button id=all hidden></button>
+</section>
+</main>
+<script id=data type=application/json>__DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
+const ACTIONS = {answer: "The bot answered", decline: "The bot declined to answer", escalate: "The bot passed the customer to a person"};
+let showAll = false;
+
+function add(parent, tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  parent.append(e);
+  return e;
+}
+
+function reply(box, r) {
+  box.replaceChildren();
+  add(box, "p", ACTIONS[r.action], "action");
+  add(box, "p", r.answer, "text");
+  for (const s of r.sources) {
+    const d = add(box, "details");
+    add(d, "summary", `Source: ${s.title}, ${s.section}`);
+    add(d, "p", s.text);
+  }
+  if (!r.sources.length) add(box, "p", "No source given.", "soft");
+  const t = add(box, "div", "", "test");
+  add(t, "p", r.result, r.good ? "action" : "action bad");
+  if (r.note) add(t, "p", r.note);
+  add(t, "p", `Approved answer: ${r.expected}`);
+  add(t, "p", r.group, "soft");
+}
+
+function bubbles(question) {
+  const mine = add($("log"), "div", question, "me");
+  const box = add($("log"), "div", "", "bot");
+  mine.scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  return box;
+}
+
+function list() {
+  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = data.cases.filter(c => words.length ? words.every(w => c.question.toLowerCase().includes(w)) : showAll || c.first);
+  $("list").replaceChildren();
+  for (const c of found) add(add($("list"), "li"), "button", c.question).onclick = () => reply(bubbles(c.question), c);
+  $("none").hidden = found.length > 0;
+  $("all").hidden = words.length > 0 || showAll;
+}
+
+$("intro").textContent = `The store is fictional, and these are saved replies, not a live chat. Each of the ${data.cases.length} questions was asked in a test run, and you see exactly what the bot said, where it looked and whether it passed.`;
+$("all").textContent = `Show all ${data.cases.length} questions`;
+$("all").onclick = () => { showAll = true; list(); $("list").querySelector("button").focus(); };
+$("q").oninput = list;
+list();
+</script>
+</body>
+</html>
