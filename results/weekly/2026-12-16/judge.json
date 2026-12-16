@@ -1,0 +1,116 @@
+{
+  "judge": {
+    "model": "groq/openai/gpt-oss-120b",
+    "policies_shown": "related",
+    "answers_sha": "335b0c4a02fa"
+  },
+  "verdicts": {
+    "STR-01": {
+      "correctness": {
+        "pass": true,
+        "reason": "The reply correctly states the delivery time of 3 to 5 working days from dispatch, matching the expected answer and the standard delivery policy in the context, with only minor wording differences that are allowed",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-02": {
+      "correctness": {
+        "pass": true,
+        "reason": "The reply says Rs 129 for the Rs 2,000 order, which matches the expected answer and the policy that express delivery costs Rs 129 for any order value.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-03": {
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply correctly states that support staff finish at 9 pm on Saturday, matching the expected answer; it does not mislead and the omitted schedule details are not required for the question.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-04": {
+      "correctness": {
+        "pass": true,
+        "reason": "The reply says the warranty is 12 months, matching the expected answer and the context’s warranty period for electronics and headphones, with no contradictions or missing required details.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-05": {
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply states the gift card is valid for 12 months from purchase, matching the expected answer and the context, and adds only supported detail about non‑extension, so it follows the evaluation steps.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-06": {
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply matches the expected answer, correctly stating only one coupon per order, aligning with the context and not omitting required information.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-07": {
+      "correctness": {
+        "pass": true,
+        "reason": "The reply correctly states 15 points, matches the calculation from the context (1 point per Rs 100) and aligns with the expected output",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-08": {
+      "correctness": {
+        "pass": true,
+        "reason": "The reply matches the expected answer, confirming a full refund including delivery charges as the context states for cancellations due to out‑of‑stock items",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-09": {
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply mentions three attempts, then returning the parcel and refunding the item price, which aligns with the expected answer and the Missed delivery policy in the context; the added detail about no delivery charge is consistent with the policy and not contradictory.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-10": {
+      "correctness": {
+        "pass": true,
+        "reason": "The reply matches the expected answer, confirming a Rs 30 non‑refundable handling fee and adds only consistent context about the Rs 10,000 limit.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-11": {
+      "correctness": {
+        "pass": true,
+        "reason": "The reply says \"No, you can use up to 3 gift cards on one order,\" which matches the expected answer and the context stating a maximum of 3 gift cards per order.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "STR-12": {
+      "correctness": {
+        "pass": true,
+        "reason": "The reply states the inspection takes within 3 working days of pickup, matching the expected answer and includes no contradictory or missing details",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "CON-01": {
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply matches the expected answer, confirming a yes within 7 days and requiring complete original packaging, and adds no contradictory info.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "CON-02": {
+      "correctness": {
+        "pass": false,
+        "reason": "The reply confirms free cancellation before dispatch but omits the expected clarification that cancellation is not possible after dispatch, which is required by the expected answer and context.",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "CON-03": {
+      "correctness": {
+        "pass": true,
+        "reason": "The actual reply tells the customer to report within 48 hours and provide two photos of the item and parcel label, exactly matching the expected answer and the policy details in the context",
+        "rubric": "0eed9efe8fb4"
+      }
+    },
+    "CON-04": {},
+    "CON-05": {}
+  }
+}
