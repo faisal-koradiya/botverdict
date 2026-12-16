@@ -18,4 +18,4 @@ EXC-01,pass,pass,pass
 EXC-05,fail,fail,pass
 NOC-03,pass,pass,pass
 EXC-06,fail,fail,pass
-CON-07,?,?,?
+CON-07,fail,fail,fail
