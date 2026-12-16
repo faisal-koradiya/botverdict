@@ -10,6 +10,7 @@ Testing a support chatbot before customers see its mistakes
 ![Running cost: $0](https://img.shields.io/badge/running%20cost-%240-brightgreen.svg)
 
 [See the results](https://faisal-koradiya.github.io/botverdict/) ·
+[See the bot's replies](https://faisal-koradiya.github.io/botverdict/chat.html) ·
 [A bad change, blocked](https://github.com/faisal-koradiya/botverdict/pull/1) ·
 [Run it yourself](#run-it-yourself)
 
@@ -48,6 +49,8 @@ Here is one of the three wrong answers that passed:
 The customer was a day late, so the answer is no. The check saw "24 hours" and let it through.
 
 ## How it works
+
+For every tool and step in plain words, read [How BotVerdict was made](docs/HOW-IT-WAS-MADE.md).
 
 ```mermaid
 flowchart LR
@@ -104,6 +107,8 @@ git clone https://github.com/faisal-koradiya/botverdict && cd botverdict
 ollama pull qwen3.5:4b
 uv run python -m bot "Can I return a sale item?"
 ```
+
+To see replies without installing anything, open the [chat page](https://faisal-koradiya.github.io/botverdict/chat.html). It replays saved replies to the 70 questions.
 
 <details>
 <summary>Run the 50 development questions and the gate</summary>

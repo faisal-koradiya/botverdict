@@ -1,0 +1,6 @@
+{
+  "reader": "Claude Code, after the run; not independent. Only the passing replies to questions with a policy answer were read.",
+  "passed_but_misleading": {
+    "EXC-01": "It says innerwear cannot be returned, then offers to treat it as a wrong item. The customer chose the wrong size, so that policy does not apply."
+  }
+}

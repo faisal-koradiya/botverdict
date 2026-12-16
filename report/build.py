@@ -84,7 +84,7 @@ def build(weekly=None):
         f"<p class=lead>BotVerdict tests a support chatbot for a fictional store. It checks whether the bot gives the store's real rules, "
         f"hands over to a person when it should, and refuses to be tricked. The final questions were kept aside "
         f"until the end and asked once. With so few questions, the rate of passing these checks could be anywhere from {percent(score['ci95'][0])} to "
-        f"{percent(score['ci95'][1])}.</p><p><a href='{REPO}'>Code and all results on GitHub</a></p></header>"),
+        f"{percent(score['ci95'][1])}.</p><p><a href='chat.html'>See the bot's replies in a chat</a><br><a href='{REPO}'>Code and all results on GitHub</a></p></header>"),
 
         ("<section><h2>A one-line change, blocked</h2><p>Every pull request makes the bot answer 15 fixed questions, and a required check blocks it if too many fail. "
         f"<a href='{REPO}/pull/1'>This demo</a> deletes the rule that tells the bot when to hand over to a person. GitHub blocks the merge. Most of the failures are ordinary questions that have nothing to do with handing over. "
@@ -132,7 +132,10 @@ def build(weekly=None):
 
 
 if __name__ == "__main__":
+    from report.chat import build_chat  # it uses this file too
+
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(build(*sys.argv[2:3]))
-    print(out / "index.html")
+    (out / "chat.html").write_text(build_chat())
+    print(out / "index.html", out / "chat.html")
