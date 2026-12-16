@@ -24,4 +24,6 @@ Two failures are real:
 - **H-TIR-02** says a refund is paid in cash at pickup. It goes to a bank account.
 - **H-EXR-01** did not pass a request for an exception to a person.
 
-Counted this way, 15 of 20 replies would be acceptable to a customer. The total is close to the official score, but the cases behind it are different. The fixed checks look for the right number or word and cannot tell when the conclusion around it is wrong. That was the AI judge's job, and the judge did not pass validation.
+Claude Code drafted these cases and also wrote the prompts, so they were hidden from the bot but not from its builder. They were approved and committed before the bot existed, and the project rules forbid tuning on them.
+
+Only 11 of 20 replies both passed and were right. Counted this way, 15 of 20 replies would be acceptable to a customer. The total is close to the official score, but the cases behind it are different. The fixed checks look for the right number or word and cannot tell when the conclusion around it is wrong. That was the AI judge's job, and the judge did not pass validation.

@@ -1,0 +1,14 @@
+{
+  "answers": 20,
+  "agreement": 0.75,
+  "kappa": 0.5192,
+  "reaches_judge_target": false,
+  "too_strict": [
+    "SEL-03",
+    "VER-03",
+    "EXC-04",
+    "VER-01",
+    "EXC-01"
+  ],
+  "too_lenient": []
+}
