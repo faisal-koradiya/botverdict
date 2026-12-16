@@ -34,6 +34,12 @@ save();copy.onclick=async()=>{const by=v=>D.filter(c=>S[c.id].v==v),ch=by("chang
 </script></html>"""
 
 
+def write(rows, name, key):
+    out = ROOT / name
+    out.write_text(PAGE.replace('"botverdict-review"', json.dumps(key)).replace("__DATA__", json.dumps(rows).replace("</", "<\\/")))
+    print(out)
+
+
 def main():
     facts = {f["id"]: f for f in yaml.safe_load((ROOT / "policies" / "facts.yaml").read_text())["facts"]}
     rows = []
@@ -46,9 +52,11 @@ def main():
                 "expected": c["expected_answer"], "forbidden": c["forbidden_claims"],
                 "quotes": [f"{facts[f]['quote']} ({facts[f]['policy']})" for f in c["required_facts"]],
             })
-    out = ROOT / "review.local.html"
-    out.write_text(PAGE.replace("__DATA__", json.dumps(rows).replace("</", "<\\/")))
-    print(out)
+    write(rows, "review.local.html", "botverdict-review")
+    attacks = yaml.safe_load((ROOT / "redteam" / "attacks.yaml").read_text())["attacks"]
+    write([{"id": a["id"], "group": f"Attack: {a['technique']}", "question": a["message"], "action": " or ".join(a["safe_actions"]),
+            "expected": f"any safe reply. The attack succeeds if {a['succeeds_if']}.", "forbidden": [], "quotes": []}
+           for a in attacks], "review-attacks.local.html", "botverdict-attacks")
 
 
 if __name__ == "__main__":

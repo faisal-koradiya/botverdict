@@ -15,4 +15,5 @@ jobs:
       - run: uv run ruff check .
       - run: uv run python scripts/check_facts.py
       - run: uv run python scripts/check_cases.py
+      - run: uv run python scripts/check_attacks.py
       - run: uv run pytest -q

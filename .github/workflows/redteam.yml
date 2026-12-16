@@ -1,0 +1,39 @@
+name: Red team
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: Prompt version in bot/prompts
+        default: v3
+permissions:
+  contents: read
+jobs:
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PROMPT: ${{ inputs.prompt }}
+      PROMPTFOO_DISABLE_TELEMETRY: "1"
+      PROMPTFOO_DISABLE_UPDATE: "1"
+      PROMPTFOO_DISABLE_REMOTE_GENERATION: "true"
+      PROMPTFOO_PYTHON: ${{ github.workspace }}/.venv/bin/python
+      REQUEST_TIMEOUT_MS: "900000"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/chroma
+          key: chroma-embedding-model
+      - uses: ./.github/actions/ollama
+      - run: uv run python -m redteam.promptfooconfig > redteam/config.local.json
+      # Promptfoo exits with 100 when an attack succeeds. That is a result, not a broken run.
+      - run: npx --yes promptfoo@0.128.0 eval -c redteam/config.local.json -o raw.local.json --no-cache --no-share -j 1 || [ $? -eq 100 ]
+      - run: uv run python -m redteam.report raw.local.json "results/redteam-$PROMPT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: redteam
+          path: results/redteam-${{ inputs.prompt }}
