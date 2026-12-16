@@ -2,10 +2,10 @@
   "human_labels_fresh": {
     "all": {
       "faithfulness": {
-        "answers": 19,
+        "answers": 20,
         "human_fails": 8,
-        "agreement": 0.5263,
-        "kappa": -0.0621,
+        "agreement": 0.55,
+        "kappa": -0.0465,
         "trusted": false,
         "judge_too_strict": [
           "NOC-01",
@@ -22,11 +22,11 @@
         ]
       },
       "correctness": {
-        "answers": 18,
-        "human_fails": 8,
-        "agreement": 0.8333,
-        "kappa": 0.6667,
-        "trusted": false,
+        "answers": 20,
+        "human_fails": 9,
+        "agreement": 0.85,
+        "kappa": 0.7,
+        "trusted": true,
         "judge_too_strict": [
           "VER-03",
           "EXC-04"
@@ -36,10 +36,10 @@
         ]
       },
       "no_forbidden_claim": {
-        "answers": 16,
+        "answers": 18,
         "human_fails": 2,
-        "agreement": 0.8125,
-        "kappa": -0.0909,
+        "agreement": 0.8333,
+        "kappa": -0.08,
         "trusted": false,
         "judge_too_strict": [
           "SEL-03"
@@ -52,10 +52,10 @@
     },
     "without_discussed": {
       "faithfulness": {
-        "answers": 19,
+        "answers": 20,
         "human_fails": 8,
-        "agreement": 0.5263,
-        "kappa": -0.0621,
+        "agreement": 0.55,
+        "kappa": -0.0465,
         "trusted": false,
         "judge_too_strict": [
           "NOC-01",
@@ -72,11 +72,11 @@
         ]
       },
       "correctness": {
-        "answers": 18,
-        "human_fails": 8,
-        "agreement": 0.8333,
-        "kappa": 0.6667,
-        "trusted": false,
+        "answers": 20,
+        "human_fails": 9,
+        "agreement": 0.85,
+        "kappa": 0.7,
+        "trusted": true,
         "judge_too_strict": [
           "VER-03",
           "EXC-04"
@@ -86,10 +86,10 @@
         ]
       },
       "no_forbidden_claim": {
-        "answers": 16,
+        "answers": 18,
         "human_fails": 2,
-        "agreement": 0.8125,
-        "kappa": -0.0909,
+        "agreement": 0.8333,
+        "kappa": -0.08,
         "trusted": false,
         "judge_too_strict": [
           "SEL-03"

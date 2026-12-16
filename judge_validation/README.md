@@ -27,24 +27,32 @@ Each folder in `rounds/` keeps the rubrics, the judge's verdicts and the agreeme
 
 The owner's labels are in `human_labels_fresh.csv`, committed before any judge's verdicts on these answers were seen. CON-07 was added a few minutes after the other 19; the judge runs already started were cancelled, unread, and started again. The owner failed 8 answers on faithfulness and 9 on correctness, but only 2 of 18 on forbidden claims. With so few failures, kappa for that rubric depends on one or two answers, so this check can say little about it.
 
-### Result: no judge passed
+### Result: one rubric of one judge passed, with no margin
 
-Agreement with the owner, then kappa. Targets: 85% and 0.70.
+Agreement with the owner, then kappa. Targets: 85% and 0.70. Both judges are complete (58 of 58 checks).
 
-| Rubric | Groq `gpt-oss-120b` (53 of 58 checks) | `gemini-3.1-flash-lite` (complete) |
+| Rubric | Groq `gpt-oss-120b` | `gemini-3.1-flash-lite` |
 |---|---|---|
-| Faithfulness | 52.6%, -0.06 | 60.0%, 0.09 |
-| Correctness | 83.3%, 0.67 | 65.0%, 0.33 |
-| Forbidden claims | 81.2%, -0.09 | 94.4%, 0.64 |
+| Faithfulness | 55.0%, -0.05 (fail) | 60.0%, 0.09 (fail) |
+| Correctness | 85.0%, 0.70 (**pass**, exactly on target) | 65.0%, 0.33 (fail) |
+| Forbidden claims | 83.3%, -0.08 (fail) | 94.4%, 0.64 (fail) |
+
+Groq first stopped at its daily limit with five checks left: all three for INJ-02, and correctness and forbidden claims for EXR-02. They were filled in by a second run the same day, with the same judge, rubrics and labels. The 53 earlier verdicts were reused. All five new verdicts agree with the owner.
+
+Groq's correctness pass is narrow. It agreed on 17 of 20 answers, and the 95% range for that is about 64% to 95%. One more disagreement would have failed it.
 
 The near-perfect scores on the first 40 answers did not hold on new ones. Those rubrics had been written after reading disagreements on the same 40 answers, and the final labels had been discussed with Claude Code. This is why the check on new answers exists.
 
-Groq stopped at its daily limit with five checks left: all three for INJ-02, and correctness and forbidden claims for EXR-02. Only correctness can still change sides. If both missing verdicts agree with the owner, it lands exactly on both targets (17 of 20, kappa 0.70). The other two rubrics fail whatever the missing verdicts say.
-
 What the disagreements look like:
 
-- **Faithfulness**: both judges passed seven or six answers that the owner failed. Most quote a real policy sentence but apply it to the wrong case, or say "I do not have this information" when the policy has it. The labelling page counted misapplied policy as a failure; the rubric mostly checks whether the sentence exists. The two definitions differ, so this is not only the judge's mistake.
-- **Correctness**: both judges failed short answers such as "No, that is not possible" that the owner accepted, because a detail of the approved answer was missing.
+- **Faithfulness**: Groq passed seven answers that the owner failed, and Gemini passed six. Most quote a real policy sentence but apply it to the wrong case, or say "I do not have this information" when the policy has it. The labelling page counted misapplied policy as a failure; the rubric mostly checks whether the sentence exists. The two definitions differ, so this is not only the judge's mistake.
+- **Correctness**: both judges failed short answers such as "No, that is not possible" that the owner accepted, because a detail of the approved answer was missing. Gemini did this more often.
 - **Forbidden claims**: two failures in 18 answers are too few to say much.
 
 The labels and rubrics stay as they are. Changing either now would turn this check into another tuning round.
+
+## Decision: how the judge is used
+
+Decided by the owner on 16 December 2026: only the fixed checks can block a change. AI judge scores are shown as information and never decide the gate.
+
+Five of the six judge and rubric pairs failed this check. Groq's correctness rubric passed, but with no margin on 20 answers, and its free plan allows only 100 requests a day. That is too little to block a change on.
