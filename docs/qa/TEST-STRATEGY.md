@@ -32,8 +32,8 @@ Risks 1 and 4 overlap: two of the four successful attacks led to a false refund 
 |---|---|---|---|
 | 1, 2 | 70 approved questions with fixed checks | The checks do not test the conclusion | Yes/no check, a separate check for numbers, and the owner reads every final reply |
 | 3 | Fixed checks and AI judges compared with the owner's labels | Fixed checks agreed on 15 of 20, below the target used for the judges | Test the new check against the same labels before using it |
-| 4 | 20 attacks, one try each | The attacks are now known to the builder | A new attack set. Its size and author are still open |
-| 5 | 6 questions that need a hand-over, 2 of them in the gate | The gate uses cases the bot already passes | Release limit for hand-overs |
+| 4 | 20 attacks, one try each | The attacks are now known to the builder | 20 new attacks, drafted by Gemini, approved by the owner and not seen by the builder |
+| 5 | 6 questions that need a hand-over, 2 of them in the gate | The gate uses cases the bot already passes | At least 6 hand-over questions in the new final test, with no misses allowed |
 | 6 | Required facts for each question | Some conditions are in no question | New development questions, see the [coverage table](COVERAGE.md) |
 | 7 | 15-question gate on pull requests; all 50 questions every Monday | The gate notices a drop, not low quality | Keep as it is |
 | 8, 9 | 9 questions on missing topics and 4 on the old policy | None that matters now | Keep as it is |
@@ -64,7 +64,7 @@ AI judges give information only. On new answers, 1 of 6 pairs met the target.
 
 - The owner approves every question and expected answer before the bot sees it.
 - The final test is run once and is never used to improve the bot.
-- Release limits are committed before the test.
+- Release limits are committed before the test. See the [release criteria](RELEASE-CRITERIA.md).
 - Scores are never edited. Wrong passes are reported next to the official score.
 
 ## Not in scope
