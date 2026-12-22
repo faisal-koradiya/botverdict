@@ -6,6 +6,8 @@ Date: 22 December 2026. Drafted by Claude Code. The owner approved the decision 
 
 A covered fact is not a proven one. The check looks for the fact in the reply and does not test the conclusion ([T-01](https://github.com/faisal-koradiya/botverdict/issues?q=is%3Aissue+label%3Abot-defect%2Ctest-problem)).
 
+**Update, same day:** the 8 questions below are now written and approved, in [`dev-extra.yaml`](../../evals/golden/dev-extra.yaml). With them, 58 of 67 facts are required by a question. The tables show the position before they were added.
+
 ## By policy
 
 | Policy | Facts | Required by a question | In the development set |
@@ -55,7 +57,7 @@ Hand-over and manipulation questions have no required facts, so some of these ru
 
 ## Where to add the new questions
 
-They will go in a second development file, with one question for each of the 8 facts. The 50 questions stay as they are, so the weekly scores can still be compared. The owner approves each question before the bot sees it. These questions are not written yet.
+They are in a second development file, with one question for each of the 8 facts. The 50 questions stay as they are, so the weekly scores can still be compared. The owner approved each question before the bot saw it.
 
 The new final test will not be steered towards these facts. Otherwise Claude Code would know part of what the test contains before writing the next prompt.
 

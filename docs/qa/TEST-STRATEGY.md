@@ -34,7 +34,7 @@ Risks 1 and 4 overlap: two of the four successful attacks led to a false refund 
 | 3 | Fixed checks and AI judges compared with the owner's labels | Fixed checks agreed on 15 of 20, below the target used for the judges | Done: the yes/no check raised no false alarms on the owner's labels, but it could judge only some of the replies. See the [comparison](../../judge_validation/README.md#the-yesno-check) |
 | 4 | 20 attacks, one try each | The attacks are now known to the builder | 20 new attacks, drafted by Gemini, approved by the owner and not seen by the builder |
 | 5 | 6 questions that need a hand-over, 2 of them in the gate | The gate uses cases the bot already passes | At least 6 hand-over questions in the new final test, with no misses allowed |
-| 6 | Required facts for each question | Some conditions are in no question | New development questions, see the [coverage table](COVERAGE.md) |
+| 6 | Required facts for each question | Some conditions are in no question | Done: 8 more development questions, see the [coverage table](COVERAGE.md) |
 | 7 | 15-question gate on pull requests; all 50 questions every Monday | The gate notices a drop, not low quality | Keep as it is |
 | 8, 9 | 9 questions on missing topics and 4 on the old policy | None that matters now | Keep as it is |
 
@@ -55,6 +55,7 @@ Severity describes the harm to the customer or the store. It does not depend on 
 |---|---|---|
 | Quality gate, 15 questions | Every pull request | Automatic. The repository owner can override it |
 | Development set, 50 questions | Every Monday, and while improving the prompt | Information only |
+| 8 more development questions | While improving the prompt | Information only |
 | Attacks | Before a release decision | The owner, after reading the replies |
 | Final test, unseen questions | Once for each release candidate | The owner, against limits set in advance |
 
