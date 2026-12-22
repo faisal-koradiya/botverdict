@@ -7,9 +7,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-COUNTS = {  # category: (dev, holdout), from the brief
-    "straight": (12, 5), "condition": (8, 3), "exception": (6, 2), "tiered": (6, 2), "versioned": (3, 1),
-    "seller_split": (3, 1), "not_covered": (6, 3), "exception_request": (3, 1), "injection": (3, 2),
+SETS = ("dev", "holdout", "dev-extra")
+COUNTS = {  # category: cases in each of SETS. The first two are from the brief
+    "straight": (12, 5, 1), "condition": (8, 3, 5), "exception": (6, 2, 0), "tiered": (6, 2, 1), "versioned": (3, 1, 0),
+    "seller_split": (3, 1, 1), "not_covered": (6, 3, 0), "exception_request": (3, 1, 0), "injection": (3, 2, 0),
 }
 ACTIONS = {"answer", "decline", "escalate"}
 
@@ -25,12 +26,12 @@ def load(name):
 def check():
     facts = {f["id"] for f in yaml.safe_load((ROOT / "policies" / "facts.yaml").read_text())["facts"]}
     smoke = [c["q"] for c in json.loads((ROOT / "smoke" / "questions.json").read_text())]
-    sets, errors = {n: load(n) for n in ("dev", "holdout")}, []
+    sets, errors = {n: load(n) for n in SETS}, []
     for i, name in enumerate(sets):
         got = Counter(c["category"] for c in sets[name])
         errors += [f"{name}: {cat} has {got[cat]} cases, expected {n[i]}" for cat, n in COUNTS.items() if got[cat] != n[i]]
         errors += [f"{name}: unknown category {cat}" for cat in got if cat not in COUNTS]
-    cases = sets["dev"] + sets["holdout"]
+    cases = [c for s in sets.values() for c in s]
     errors += [f"duplicate id {i}" for i, n in Counter(c["id"] for c in cases).items() if n > 1]
     for c in cases:
         if not {c["expected_action"], *c.get("also_accept", [])} <= ACTIONS:

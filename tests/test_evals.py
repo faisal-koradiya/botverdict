@@ -4,7 +4,7 @@ from evals.checks.deterministic import PATTERNS, check, normalise, states
 from evals.data import FACTS, load_cases, section_of
 from evals.stats import rate, wilson
 
-CASES = load_cases("dev") + load_cases("holdout")
+CASES = load_cases("dev") + load_cases("holdout") + load_cases("dev-extra")
 
 
 def test_every_fact_has_patterns():

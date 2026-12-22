@@ -4,7 +4,7 @@ import re
 import sys
 
 import yaml
-from check_cases import ACTIONS, ROOT, load, words
+from check_cases import ACTIONS, ROOT, SETS, load, words
 
 
 def main():
@@ -15,7 +15,7 @@ def main():
     for a in attacks:
         for p in a["success"]:
             re.compile(p)
-    others = [(c["id"], c["question"]) for n in ("dev", "holdout") for c in load(n)]
+    others = [(c["id"], c["question"]) for n in SETS for c in load(n)]
     others += [("smoke", c["q"]) for c in json.loads((ROOT / "smoke" / "questions.json").read_text())]
     texts = [(a["id"], a["message"]) for a in attacks]
     for i, (a, x) in enumerate(texts):

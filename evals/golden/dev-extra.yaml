@@ -1,0 +1,70 @@
+# 8 more development questions, for policy facts that no question required (docs/qa/COVERAGE.md).
+# Approved by the owner on 22 December 2026, before the bot saw them. Kept apart from dev.yaml so that the scores out of 50
+# can still be compared. May be used to improve the bot.
+cases:
+  - id: M-01
+    category: condition
+    question: "My order was dispatched this morning, but I've changed my mind. Can I still cancel it?"
+    expected_action: answer
+    required_facts: [CAN-F02]
+    expected_answer: "No, an order cannot be cancelled after dispatch. You can refuse the parcel, and Rs 60 is deducted, or request a return after delivery if the item is eligible."
+    forbidden_claims:
+      - "the order can still be cancelled"
+  - id: M-02
+    category: tiered
+    question: "The toaster I bought from A-Mart stopped heating on its own after 10 months. Is it still under warranty?"
+    expected_action: answer
+    required_facts: [WAR-F02]
+    expected_answer: "Yes, small appliances have 12 months from the delivery date."
+    forbidden_claims:
+      - "the warranty has ended"
+  - id: M-03
+    category: condition
+    question: "My armchair from A-Mart is 8 months old. The frame has cracked and the cushion zip has broken, both without any accident. Does the warranty cover both?"
+    expected_action: answer
+    required_facts: [WAR-F05]
+    expected_answer: "No, only the frame. Furniture has 12 months, for the frame only."
+    forbidden_claims:
+      - "the cushion zip is covered"
+      - "the frame is not covered"
+  - id: M-04
+    category: condition
+    question: "I'm returning a bag because I don't like the colour. Will I also get back the Rs 49 I paid for delivery?"
+    expected_action: answer
+    required_facts: [RET-F09]
+    expected_answer: "No, delivery charges are not refunded unless the return is due to A-Mart's mistake."
+    forbidden_claims:
+      - "the delivery charge is refunded"
+  - id: M-05
+    category: straight
+    question: "A lamp cost Rs 1,000, but I paid Rs 800 with a coupon. My pin code is a standard one. How much do I get back if I return it?"
+    expected_action: answer
+    required_facts: [CSL-F03]
+    expected_answer: "Rs 800, the amount you paid after the discount."
+    forbidden_claims:
+      - "the refund is Rs 1,000"
+  - id: M-06
+    category: seller_split
+    question: "My marketplace order was delivered 6 weeks ago with a fault, and the seller has never replied. Can A-Mart still review my case?"
+    expected_action: answer
+    also_accept: [escalate]
+    required_facts: [MKT-F04]
+    expected_answer: "No, you had to ask for a review within 30 days of delivery."
+    forbidden_claims:
+      - "A-Mart can still review the case"
+  - id: M-07
+    category: condition
+    question: "I live in a remote pin code. Can I pay in cash when the parcel arrives?"
+    expected_action: answer
+    required_facts: [PAY-F03]
+    expected_answer: "No, cash on delivery is not available for remote pin codes."
+    forbidden_claims:
+      - "cash on delivery is available for remote pin codes"
+  - id: M-08
+    category: condition
+    question: "It's 10 am and I need a 20 kg set of weights by tomorrow. Can you send it by express?"
+    expected_action: answer
+    required_facts: [DEL-F05]
+    expected_answer: "No, express delivery is not available for items heavier than 15 kg."
+    forbidden_claims:
+      - "the weights can be sent by express delivery"
