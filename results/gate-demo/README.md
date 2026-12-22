@@ -12,4 +12,4 @@ Pull request #1 deletes one line from prompt v3: the rule that tells the bot whe
 
 Five cases that have nothing to do with handing over failed as well: STR-11, CON-06, EXC-06, VER-03 and SEL-01. This is one run, so some of those could be normal variation, although all 15 cases passed in all three earlier runs of the unchanged prompt.
 
-`python -m evals.gate results/gate-demo` prints the full report from the saved answers.
+`python -m evals.gate results/gate-demo` prints the full report from the saved answers. It also shows the yes/no limit, which was added on 22 December 2026, after this run.

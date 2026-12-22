@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from evals.checks.deterministic import check
+from evals.checks.yes_no import yes_no_ok
 from evals.data import load_cases
 from evals.stats import rate
 
@@ -35,11 +36,14 @@ def score(saved):
         raise ValueError("the saved answers do not match the dataset")
     rows = [{"id": a["id"], "category": cases[a["id"]]["category"], **check(cases[a["id"]], a)} for a in saved["answers"]]
     ranks = [r["reciprocal_rank"] for r in rows if r["reciprocal_rank"] is not None]
+    openings = {a["id"]: yes_no_ok(cases[a["id"]], a["answer"]) for a in saved["answers"]}
+    yes_no = {"checked": sum(v is not None for v in openings.values()), "wrong": [i for i, v in openings.items() if v is False]}
     groups = {}
     for r in rows:
         groups.setdefault(r["category"], []).append(r["passed"])
     return {"summary": {name: rate([r[name] for r in rows]) for name in LABELS},
-            "mrr": round(sum(ranks) / len(ranks), 4), "by_category": {g: rate(v) for g, v in groups.items()}, "cases": rows}
+            "mrr": round(sum(ranks) / len(ranks), 4), "by_category": {g: rate(v) for g, v in groups.items()},
+            "yes_no": yes_no, "cases": rows}
 
 
 def main():
@@ -51,6 +55,8 @@ def main():
     publish("\n".join([
         f"## {folder.name}: checks without AI", "", *head, *(row(LABELS[n], r) for n, r in result["summary"].items()), "",
         f"Mean reciprocal rank of the first needed section: {result['mrr']}", "",
+        (f"Yes/no check, not part of the pass count: {result['yes_no']['checked']} replies checked. "
+        f"Opens with the wrong yes or no: {', '.join(result['yes_no']['wrong']) or 'none'}"), "",
         "| Category, all checks | Passed | 95% range |", "|---|---|---|", *(row(g, r) for g, r in result["by_category"].items()), ""]))
 
 

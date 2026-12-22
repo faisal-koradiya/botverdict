@@ -113,7 +113,7 @@ Then 20 attacks tried to trick the bot, for example with a fake chat history or 
 
 ### 7. Build the gate
 
-Each pull request (a proposed change) makes the bot answer 15 questions. There are five limits. For example, at most one question may fail, and none of the hand-over questions may fail. If a limit is missed, GitHub blocks the merge.
+Each pull request (a proposed change) makes the bot answer 15 questions. There are six limits; the sixth was added after the demos below. For example, at most one question may fail, and none of the hand-over questions may fail. If a limit is missed, GitHub blocks the merge.
 
 Two demos show it working. Deleting the hand-over rule was [blocked](https://github.com/faisal-koradiya/botverdict/pull/1), with 8 of 15 passed. A change that did not touch the bot [passed](https://github.com/faisal-koradiya/botverdict/pull/2).
 
