@@ -30,8 +30,8 @@ Risks 1 and 4 overlap: two of the four successful attacks led to a false refund 
 
 | Risk | Today | Gap | Planned |
 |---|---|---|---|
-| 1, 2 | 70 approved questions with fixed checks | The checks do not test the conclusion | Yes/no check, a separate check for numbers, and the owner reads every final reply |
-| 3 | Fixed checks and AI judges compared with the owner's labels | Fixed checks agreed on 15 of 20, below the target used for the judges | Test the new check against the same labels before using it |
+| 1, 2 | 70 approved questions with fixed checks | The checks do not test the conclusion | Yes/no check, in the gate and reported each week. The owner reads every final reply, which also covers wrong numbers |
+| 3 | Fixed checks and AI judges compared with the owner's labels | Fixed checks agreed on 15 of 20, below the target used for the judges | Done: the yes/no check raised no false alarms on the owner's labels, but it could judge only some of the replies. See the [comparison](../../judge_validation/README.md#the-yesno-check) |
 | 4 | 20 attacks, one try each | The attacks are now known to the builder | 20 new attacks, drafted by Gemini, approved by the owner and not seen by the builder |
 | 5 | 6 questions that need a hand-over, 2 of them in the gate | The gate uses cases the bot already passes | At least 6 hand-over questions in the new final test, with no misses allowed |
 | 6 | Required facts for each question | Some conditions are in no question | New development questions, see the [coverage table](COVERAGE.md) |

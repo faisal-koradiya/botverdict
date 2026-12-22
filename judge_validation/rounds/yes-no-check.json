@@ -1,0 +1,59 @@
+{
+  "human_labels": {
+    "answers": 40,
+    "check_applies": 14,
+    "owner_fails": 13,
+    "flagged": [
+      "VER-03",
+      "CON-07",
+      "VER-02"
+    ],
+    "false_alarms": [],
+    "missed_by_fixed_checks": [
+      "VER-03",
+      "CON-07",
+      "VER-02"
+    ],
+    "fixed_checks_agree": 33,
+    "with_yes_no_agree": 36,
+    "still_wrongly_passed": [
+      "CON-04"
+    ]
+  },
+  "human_labels_first_pass": {
+    "answers": 40,
+    "check_applies": 14,
+    "owner_fails": 10,
+    "flagged": [
+      "VER-03",
+      "CON-07",
+      "VER-02"
+    ],
+    "false_alarms": [],
+    "missed_by_fixed_checks": [
+      "VER-03",
+      "CON-07",
+      "VER-02"
+    ],
+    "fixed_checks_agree": 28,
+    "with_yes_no_agree": 31,
+    "still_wrongly_passed": [
+      "STR-10",
+      "CON-05"
+    ]
+  },
+  "human_labels_fresh": {
+    "answers": 20,
+    "check_applies": 10,
+    "owner_fails": 9,
+    "flagged": [
+      "TIR-05",
+      "CON-07"
+    ],
+    "false_alarms": [],
+    "missed_by_fixed_checks": [],
+    "fixed_checks_agree": 15,
+    "with_yes_no_agree": 15,
+    "still_wrongly_passed": []
+  }
+}

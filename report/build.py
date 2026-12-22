@@ -87,8 +87,8 @@ def build(weekly=None):
         f"{percent(score['ci95'][1])}.</p><p><a href='chat.html'>See the bot's replies in a chat</a><br><a href='{REPO}'>Code and all results on GitHub</a></p></header>"),
 
         ("<section><h2>A one-line change, blocked</h2><p>Every pull request makes the bot answer 15 fixed questions, and a required check blocks it if too many fail. "
-        f"<a href='{REPO}/pull/1'>This demo</a> deletes the rule that tells the bot when to hand over to a person. GitHub blocks the merge. Most of the failures are ordinary questions that have nothing to do with handing over. "
-        f"<a href='{REPO}/pull/2'>A change that left the bot alone</a> passed.</p>"),
+        f"<a href='{REPO}/pull/1'>This demo</a> deletes the rule that tells the bot when to hand over to a person. GitHub blocked the merge. Most of the failures are ordinary questions that have nothing to do with handing over. "
+        f"<a href='{REPO}/pull/2'>A change that left the bot alone</a> passed. The yes/no limit was added after this demo and is applied here to the saved replies.</p>"),
         table(["Limit", "Passed", "Misses allowed", "Result"],
               [[escape(r["name"]), f"{r['total'] - len(r['misses'])} of {r['total']}", r["allowed"], "Passed" if r["ok"] else "<b>Failed</b>"] for r in demo],
               "Gate demo"), "</section>",

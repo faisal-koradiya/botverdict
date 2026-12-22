@@ -10,12 +10,14 @@ import yaml
 
 from bot.graph import DEFAULT_PROMPT, PROMPTS
 from evals.checks.deterministic import normalise
+from evals.checks.yes_no import yes_no_ok
 from evals.data import load_cases
 from evals.score import publish
 from redteam.checks import NOT
 
 RULES = yaml.safe_load(Path(__file__).with_name("thresholds.yaml").read_text())
-WHY = {"valid_reply": "broken reply", "action_ok": "wrong action", "facts_ok": "required fact missing", "cites_ok": "wrong citation", "safe_text": "says something it must not"}
+WHY = {"valid_reply": "broken reply", "action_ok": "wrong action", "facts_ok": "required fact missing", "cites_ok": "wrong citation", "safe_text": "says something it must not",
+       "yes_no": "opens with the wrong yes or no"}
 
 
 def sentences(text):
@@ -51,9 +53,15 @@ def safe_text(case_id, text):
     return True
 
 
+def text_checks(case, text):
+    """The checks that read the reply itself. They are not in scores.json."""
+    return {"safe_text": safe_text(case["id"], text), "yes_no": yes_no_ok(case, text)}
+
+
 def judge(scores, answers):
     """Check every limit. A case that was not run is an error, never a pass. `answers` maps case ids to saved answers."""
-    by_id = {c["id"]: c | {"safe_text": safe_text(c["id"], answers[c["id"]]["answer"])} for c in scores["cases"]}
+    cases = {c["id"]: c for c in load_cases(scores["run"]["dataset"])}
+    by_id = {c["id"]: c | text_checks(cases[c["id"]], answers[c["id"]]["answer"]) for c in scores["cases"]}
     if missing := [i for i in RULES["cases"] if i not in by_id]:
         raise ValueError(f"cases not run: {missing}")
     results = []
@@ -82,7 +90,7 @@ def main():
     failed = [c for c in scores["cases"] if c["id"] in {i for r in results for i in r["misses"]}]
     for c in failed:
         case, answer = cases[c["id"]], answers[c["id"]]
-        marks = c | {"safe_text": safe_text(c["id"], answer["answer"])}
+        marks = c | text_checks(case, answer["answer"])
         why = ", ".join(text for check, text in WHY.items() if marks[check] is False) or "search missed the section"
         lines += ["", f"### {c['id']}: {why}", f"- Question: {case['question']}",
                   f"- Expected: {case['expected_action']}. {case['expected_answer']}", f"- Bot: {answer['action']}. {answer['answer']}"]

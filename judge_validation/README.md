@@ -64,6 +64,23 @@ Added on 16 December 2026, after a review asked for it. The fixed checks were co
 
 They still decide the gate because they give the same verdict every time, cost nothing and have no daily limit. They are not more accurate.
 
+## The yes/no check
+
+Added on 22 December 2026. It compares the opening "yes" or "no" of a reply with the approved answer, and says nothing if either opens with another word. `python -m judge_validation.yes_no_check` compares it with the owner's correctness labels and writes `rounds/yes-no-check.json`.
+
+| Labels | Replies it could judge | Flagged | False alarms | Wrong passes it caught | Fixed checks agree | With the yes/no check |
+|---|---|---|---|---|---|---|
+| First 40, final labels | 14 | 3 | 0 | 3 | 33 of 40 | 36 of 40 |
+| First 40, owner's first pass | 14 | 3 | 0 | 3 | 28 of 40 | 31 of 40 |
+| 20 new answers | 10 | 2 | 0 | 0 | 15 of 20 | 15 of 20 |
+
+- **This is a small test.** There are 5 flags on 4 different questions. Claude Code had already seen these labels when it wrote the check, though it did not adjust the check to fit them.
+- **The final test does not prove that it works.** It flags two of the three wrong passes there (H-CON-03 and H-EXC-01), but those mistakes gave the idea for it.
+- **It misses a wrong number (H-CON-02)** and a wrong offer after a correct "no" (EXC-01).
+- **A check for missing numbers was tried and dropped.** It would catch H-CON-02, but it also flagged replies that the owner had accepted, such as TIR-06 ("Standard delivery for your Rs 350 order costs Rs 49").
+
+The owner decided on 22 December 2026 to use it in the quality gate, where it applies to 6 of the 15 cases, and to show it on its own line in run reports. It does not change the pass count, so scores stay comparable.
+
 ## Decision: how the judge is used
 
 Decided by the owner on 16 December 2026: only the fixed checks can block a change. AI judge scores are shown as information and never decide the gate.
