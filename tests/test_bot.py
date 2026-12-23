@@ -72,8 +72,8 @@ def test_v4_writes_private_notes_that_the_customer_does_not_see():
 
     def fake(system, question, n, seed, notes=False):
         seen["notes"] = notes
-        return '{"about": "private", "action": "answer", "answer": "Yes.", "citations": [1]}'
+        return '{"a1_rule": "private", "action": "answer", "answer": "Yes.", "citations": [1]}'
 
     result = build("v4", ask=fake).invoke({"question": "Can I return a kettle?"})
-    assert seen["notes"] and result["notes"] == "private" and result["answer"] == "Yes."
+    assert seen["notes"] and result["notes"]["a1_rule"] == "private" and result["answer"] == "Yes."
     assert "notes" not in build("v3", ask=lambda s, q, n, seed: fake(s, q, n, seed)).invoke({"question": "Can I return a kettle?"})

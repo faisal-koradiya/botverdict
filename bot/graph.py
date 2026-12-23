@@ -5,7 +5,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from bot.model import ACTIONS, ask_ollama
+from bot.model import ACTIONS, NOTES, ask_ollama
 from bot.retriever import retrieve
 
 PROMPTS = Path(__file__).resolve().parent / "prompts"
@@ -19,7 +19,7 @@ class State(TypedDict, total=False):
     action: str
     answer: str
     citations: list[str]
-    notes: str
+    notes: dict
     error: str | None
 
 
@@ -40,7 +40,7 @@ def parse(raw, sections):
 def build(prompt=DEFAULT_PROMPT, k=4, seed=7, ask=ask_ollama):
     """Build the bot. `ask` can be replaced by a fake model in tests."""
     rules = (PROMPTS / f"{prompt}.md").read_text()
-    extra = {"notes": True} if "`about`" in rules else {}  # v4 thinks in private notes first
+    extra = {"notes": True} if "`a1_rule`" in rules else {}  # v4 fills in private steps first
 
     def find(state):
         return {"sections": retrieve(state["question"], k)}
@@ -51,7 +51,7 @@ def build(prompt=DEFAULT_PROMPT, k=4, seed=7, ask=ask_ollama):
         raw = ask(f"{rules}\n{shown}", state["question"], len(sections), seed, **extra)
         try:
             reply = parse(raw, sections)
-            return {**reply, "notes": str(json.loads(raw).get("about", ""))} if extra else reply
+            return {**reply, "notes": {n: json.loads(raw).get(n) for n in NOTES}} if extra else reply
         except ValueError as problem:
             # A broken reply never reaches the customer. A person takes over instead.
             return {"action": "escalate", "answer": "", "citations": [], "error": str(problem)}
