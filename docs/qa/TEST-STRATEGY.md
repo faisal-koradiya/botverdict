@@ -65,7 +65,7 @@ AI judges give information only. On new answers, 1 of 6 pairs met the target.
 
 - The owner approves every question and expected answer before the bot sees it.
 - The final test is run once and is never used to improve the bot.
-- Release limits are committed before the test. See the [release criteria](RELEASE-CRITERIA.md).
+- Release limits are committed before the test. See the [release criteria](RELEASE-CRITERIA.md). The hashes of the hidden test are in [the lock file](FINAL-TEST-LOCK.md).
 - Scores are never edited. Wrong passes are reported next to the official score.
 
 ## Not in scope
