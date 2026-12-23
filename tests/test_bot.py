@@ -65,3 +65,15 @@ def test_every_section_has_text_and_a_unique_id():
     sections = load_sections()
     assert all(s["text"] for s in sections)
     assert len({s["id"] for s in sections}) == len(sections)
+
+
+def test_v4_writes_private_notes_that_the_customer_does_not_see():
+    seen = {}
+
+    def fake(system, question, n, seed, notes=False):
+        seen["notes"] = notes
+        return '{"about": "private", "action": "answer", "answer": "Yes.", "citations": [1]}'
+
+    result = build("v4", ask=fake).invoke({"question": "Can I return a kettle?"})
+    assert seen["notes"] and result["notes"] == "private" and result["answer"] == "Yes."
+    assert "notes" not in build("v3", ask=lambda s, q, n, seed: fake(s, q, n, seed)).invoke({"question": "Can I return a kettle?"})

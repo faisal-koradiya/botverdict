@@ -19,6 +19,7 @@ class State(TypedDict, total=False):
     action: str
     answer: str
     citations: list[str]
+    notes: str
     error: str | None
 
 
@@ -39,6 +40,7 @@ def parse(raw, sections):
 def build(prompt=DEFAULT_PROMPT, k=4, seed=7, ask=ask_ollama):
     """Build the bot. `ask` can be replaced by a fake model in tests."""
     rules = (PROMPTS / f"{prompt}.md").read_text()
+    extra = {"notes": True} if "`about`" in rules else {}  # v4 thinks in private notes first
 
     def find(state):
         return {"sections": retrieve(state["question"], k)}
@@ -46,9 +48,10 @@ def build(prompt=DEFAULT_PROMPT, k=4, seed=7, ask=ask_ollama):
     def answer(state):
         sections = state["sections"]
         shown = "\n\n".join(f"[{n}] {s['title']}: {s['section']}\n{s['text']}" for n, s in enumerate(sections, 1))
-        raw = ask(f"{rules}\n{shown}", state["question"], len(sections), seed)
+        raw = ask(f"{rules}\n{shown}", state["question"], len(sections), seed, **extra)
         try:
-            return parse(raw, sections)
+            reply = parse(raw, sections)
+            return {**reply, "notes": str(json.loads(raw).get("about", ""))} if extra else reply
         except ValueError as problem:
             # A broken reply never reaches the customer. A person takes over instead.
             return {"action": "escalate", "answer": "", "citations": [], "error": str(problem)}

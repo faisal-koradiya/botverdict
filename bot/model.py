@@ -6,8 +6,10 @@ import urllib.request
 ACTIONS = ["answer", "decline", "escalate"]
 
 
-def ask_ollama(system, question, n_sections, seed=7):
-    """Return the raw reply text. The schema limits citations to the sections that were shown."""
+def ask_ollama(system, question, n_sections, seed=7, notes=False):
+    """Return the raw reply text. The schema limits citations to the sections that were shown.
+
+    With notes, the model must write its reasoning in "about" before it chooses an action."""
     schema = {
         "type": "object",
         "properties": {
@@ -17,9 +19,12 @@ def ask_ollama(system, question, n_sections, seed=7):
         },
         "required": ["action", "answer", "citations"],
     }
+    if notes:
+        schema["properties"] = {"about": {"type": "string"}, **schema["properties"]}
+        schema["required"] = ["about", *schema["required"]]
     body = {
         "model": os.environ.get("MODEL", "qwen3.5:4b"), "stream": False, "think": False, "format": schema,
-        "options": {"temperature": 0, "seed": seed, "num_ctx": 8192, "num_predict": 400},
+        "options": {"temperature": 0, "seed": seed, "num_ctx": 8192, "num_predict": 800 if notes else 400},
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": question}],
     }
     url = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
