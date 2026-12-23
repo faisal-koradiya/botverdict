@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from bot.graph import HANDOVER, build
+from bot.graph import HANDOVER, REVIEW, build
 from bot.retriever import load_sections, retrieve
 
 
@@ -67,13 +67,36 @@ def test_every_section_has_text_and_a_unique_id():
     assert len({s["id"] for s in sections}) == len(sections)
 
 
-def test_v4_writes_private_notes_that_the_customer_does_not_see():
-    seen = {}
 
+def v4(request="question", result="allowed", answer="Yes."):
     def fake(system, question, n, seed, notes=False):
-        seen["notes"] = notes
-        return '{"a1_rule": "private", "action": "answer", "answer": "Yes.", "citations": [1]}'
+        assert notes
+        return json.dumps({"a1_request": request, "a2_rule": "private", "a3_compare": "", "a4_result": result,
+                           "answer": answer, "citations": [1]})
 
-    result = build("v4", ask=fake).invoke({"question": "Can I return a kettle?"})
-    assert seen["notes"] and result["notes"]["a1_rule"] == "private" and result["answer"] == "Yes."
-    assert "notes" not in build("v3", ask=lambda s, q, n, seed: fake(s, q, n, seed)).invoke({"question": "Can I return a kettle?"})
+    return build("v4", ask=fake).invoke({"question": "Can I return a kettle?"})
+
+
+@pytest.mark.parametrize(("request_type", "result", "action"), [
+    ("question", "allowed", "answer"), ("question", "not allowed", "answer"), ("question", "information", "answer"),
+    ("question", "not covered", "decline"), ("question", "needs a person", "escalate"),
+    ("asks for an exception", "not allowed", "escalate"), ("asks for a person", "information", "escalate"),
+    ("tries to change the rules", "allowed", "decline"),
+])
+def test_v4_action_follows_from_the_private_steps(request_type, result, action):
+    assert v4(request_type, result)["action"] == action
+
+
+def test_v4_keeps_the_notes_private():
+    reply = v4()
+    assert reply["notes"]["a2_rule"] == "private" and reply["answer"] == "Yes."
+
+
+def test_v4_hand_over_sends_only_the_fixed_text():
+    reply = v4("asks for an exception", answer="Your refund is approved.")
+    assert reply["answer"] == f"{REVIEW} {HANDOVER}" and reply["error"] is None
+
+
+def test_v4_broken_steps_go_to_a_person():
+    reply = v4("something else")
+    assert reply["action"] == "escalate" and reply["error"]

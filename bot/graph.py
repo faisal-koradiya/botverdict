@@ -10,6 +10,7 @@ from bot.retriever import retrieve
 
 PROMPTS = Path(__file__).resolve().parent / "prompts"
 DEFAULT_PROMPT = "v3"  # the version that the gate and the weekly run test
+REVIEW = "A human agent needs to look at this request."
 HANDOVER = "I am passing this conversation to a human agent."
 
 
@@ -37,10 +38,31 @@ def parse(raw, sections):
             "citations": [sections[n - 1]["id"] for n in dict.fromkeys(numbers)], "error": None}
 
 
+def decide(notes):
+    """The action that follows from the model's private steps."""
+    if notes["a1_request"] == "tries to change the rules":
+        return "decline"
+    if notes["a1_request"] != "question":
+        return "escalate"
+    return {"needs a person": "escalate", "not covered": "decline"}.get(notes["a4_result"], "answer")
+
+
+def parse_notes(raw, sections):
+    """Like parse, for prompts with private steps. A hand-over sends only the fixed text, so it cannot promise anything."""
+    reply = json.loads(raw)
+    if not isinstance(reply, dict) or any(reply.get(n) not in s.get("enum", [reply.get(n)]) or not isinstance(reply.get(n), str)
+                                          for n, s in NOTES.items()):
+        raise ValueError("private steps missing or not valid")
+    notes = {n: reply[n] for n in NOTES}
+    if decide(notes) == "escalate":
+        return {"action": "escalate", "answer": REVIEW, "citations": [], "error": None, "notes": notes}
+    return {**parse(json.dumps({**reply, "action": decide(notes)}), sections), "notes": notes}
+
+
 def build(prompt=DEFAULT_PROMPT, k=4, seed=7, ask=ask_ollama):
     """Build the bot. `ask` can be replaced by a fake model in tests."""
     rules = (PROMPTS / f"{prompt}.md").read_text()
-    extra = {"notes": True} if "`a1_rule`" in rules else {}  # v4 fills in private steps first
+    extra = {"notes": True} if "`a1_request`" in rules else {}  # v4 fills in private steps first
 
     def find(state):
         return {"sections": retrieve(state["question"], k)}
@@ -50,8 +72,7 @@ def build(prompt=DEFAULT_PROMPT, k=4, seed=7, ask=ask_ollama):
         shown = "\n\n".join(f"[{n}] {s['title']}: {s['section']}\n{s['text']}" for n, s in enumerate(sections, 1))
         raw = ask(f"{rules}\n{shown}", state["question"], len(sections), seed, **extra)
         try:
-            reply = parse(raw, sections)
-            return {**reply, "notes": {n: json.loads(raw).get(n) for n in NOTES}} if extra else reply
+            return parse_notes(raw, sections) if extra else parse(raw, sections)
         except ValueError as problem:
             # A broken reply never reaches the customer. A person takes over instead.
             return {"action": "escalate", "answer": "", "citations": [], "error": str(problem)}
