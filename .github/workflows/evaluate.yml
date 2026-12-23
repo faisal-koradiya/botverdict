@@ -10,6 +10,9 @@ on:
       prompt:
         description: Prompt version in bot/prompts
         default: v1
+      k:
+        description: Policy sections the bot sees
+        default: "4"
       cases:
         description: File with case ids (empty means all)
         default: ""
@@ -25,6 +28,7 @@ permissions:
 env:
   DATASET: ${{ inputs.dataset }}
   PROMPT: ${{ inputs.prompt }}
+  K: ${{ inputs.k }}
   CASES: ${{ inputs.cases }}
 jobs:
   bot:
@@ -38,7 +42,7 @@ jobs:
           path: ~/.cache/chroma
           key: chroma-embedding-model
       - uses: ./.github/actions/ollama
-      - run: uv run python -m evals.run "$DATASET" --prompt "$PROMPT" --out "results/$DATASET-$PROMPT" ${CASES:+--cases "$CASES"}
+      - run: uv run python -m evals.run "$DATASET" --prompt "$PROMPT" --k "$K" --out "results/$DATASET-$PROMPT" ${CASES:+--cases "$CASES"}
       - run: uv run python -m evals.score "results/$DATASET-$PROMPT"
       - uses: actions/upload-artifact@v7
         with:
