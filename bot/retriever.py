@@ -1,6 +1,7 @@
 """Split the policies into sections and find the ones closest to a question."""
 import logging
 import re
+from collections import Counter
 from functools import cache
 from pathlib import Path
 
@@ -43,3 +44,10 @@ def retrieve(question, k=4, current_only=True):
     collection, by_id = _index()
     found = collection.query(query_texts=[question], n_results=k, where={"current": True} if current_only else None)
     return [by_id[i] for i in found["ids"][0]]
+
+
+def add_same_policy(sections, at_least=2):
+    """When several sections come from one policy, add the rest of that policy, so its limits are not missed."""
+    count = Counter(s["policy"] for s in sections)
+    found = {s["id"] for s in sections}
+    return sections + [s for s in load_sections() if s["current"] and count[s["policy"]] >= at_least and s["id"] not in found]

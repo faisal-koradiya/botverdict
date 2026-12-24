@@ -6,7 +6,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from bot.model import ACTIONS, NOTES, ask_ollama
-from bot.retriever import retrieve
+from bot.retriever import add_same_policy, retrieve
 
 PROMPTS = Path(__file__).resolve().parent / "prompts"
 DEFAULT_PROMPT = "v3"  # the version that the gate and the weekly run test
@@ -44,7 +44,10 @@ def decide(notes):
         return "decline"
     if notes["a1_request"] != "question":
         return "escalate"
-    return {"needs a person": "escalate", "not covered": "decline"}.get(notes["a4_result"], "answer")
+    if notes["a4_result"] == "needs a person":
+        return "escalate"
+    no_rule = notes["a2_rule"].strip().strip(".").lower() in ("", "none")
+    return "decline" if no_rule or notes["a4_result"] == "not covered" else "answer"
 
 
 def parse_notes(raw, sections):
@@ -65,7 +68,8 @@ def build(prompt=DEFAULT_PROMPT, k=4, seed=7, ask=ask_ollama):
     extra = {"notes": True} if "`a1_request`" in rules else {}  # v4 fills in private steps first
 
     def find(state):
-        return {"sections": retrieve(state["question"], k)}
+        sections = retrieve(state["question"], k)
+        return {"sections": add_same_policy(sections) if extra else sections}
 
     def answer(state):
         sections = state["sections"]
