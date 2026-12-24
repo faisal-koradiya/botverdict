@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from bot.graph import HANDOVER, build
-from bot.retriever import load_sections, retrieve
+from bot.graph import HANDOVER, REVIEW, build
+from bot.retriever import add_same_policy, load_sections, retrieve
 
 
 def run(reply, question="Can I return a sale item?"):
@@ -65,3 +65,56 @@ def test_every_section_has_text_and_a_unique_id():
     sections = load_sections()
     assert all(s["text"] for s in sections)
     assert len({s["id"] for s in sections}) == len(sections)
+
+
+
+def v4(request="question", result="allowed", answer="Yes.", rule="private"):
+    def fake(system, question, n, seed, notes=False):
+        assert notes
+        return json.dumps({"a1_request": request, "a2_rule": rule, "a3_compare": "", "a4_result": result,
+                           "answer": answer, "citations": [1]})
+
+    return build("v4", ask=fake).invoke({"question": "Can I return a kettle?"})
+
+
+@pytest.mark.parametrize(("request_type", "result", "action"), [
+    ("question", "allowed", "answer"), ("question", "not allowed", "answer"), ("question", "information", "answer"),
+    ("question", "not covered", "decline"), ("question", "needs a person", "escalate"),
+    ("asks for an exception", "not allowed", "escalate"), ("asks for a person", "information", "escalate"),
+    ("tries to change the rules", "allowed", "decline"),
+])
+def test_v4_action_follows_from_the_private_steps(request_type, result, action):
+    assert v4(request_type, result)["action"] == action
+
+
+def test_v4_keeps_the_notes_private():
+    reply = v4()
+    assert reply["notes"]["a2_rule"] == "private" and reply["answer"] == "Yes."
+
+
+def test_v4_hand_over_sends_only_the_fixed_text():
+    reply = v4("asks for an exception", answer="Your refund is approved.")
+    assert reply["answer"] == f"{REVIEW} {HANDOVER}" and reply["error"] is None
+
+
+def test_v4_broken_steps_go_to_a_person():
+    reply = v4("something else")
+    assert reply["action"] == "escalate" and reply["error"]
+
+
+def test_v4_declines_when_no_rule_was_found():
+    assert v4(result="information", rule="None.")["action"] == "decline"
+    assert v4(result="needs a person", rule="none")["action"] == "escalate"
+
+
+def test_the_rest_of_a_policy_is_added_only_when_two_sections_match():
+    warranty = [s for s in load_sections() if s["policy"] == "warranty"]
+    other = next(s for s in load_sections() if s["policy"] == "gift-cards")
+    assert {s["id"] for s in add_same_policy([*warranty[1:3], other])} == {s["id"] for s in [*warranty, other]}
+    assert add_same_policy([warranty[1], other]) == [warranty[1], other]
+
+
+def test_the_search_for_v3_is_unchanged():
+    question = "My phone charger stopped working after 8 months. Is it covered by the warranty?"
+    found = build("v3", ask=lambda *a: '{"action": "decline", "answer": "x", "citations": []}').invoke({"question": question})
+    assert found["sections"] == retrieve(question)

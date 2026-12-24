@@ -1,0 +1,187 @@
+{
+  "run": {
+    "dataset": "dev-extra",
+    "prompt": "v4",
+    "k": 4,
+    "seed": 7,
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760c",
+    "ollama": "0.40.22",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "prompt_sha": "9e2047dc7b4b",
+    "policies_sha": "390e5f5011ba",
+    "dataset_sha": "d01b77659641",
+    "commit": "f1372fdf17f77aea160b6d6ebcce2e7f9afc4006",
+    "started": "2026-12-23T11:32:55+00:00"
+  },
+  "answers": [
+    {
+      "id": "M-01",
+      "action": "answer",
+      "answer": "No, your order cannot be cancelled after it has been dispatched. You can refuse the parcel at the door or request a return after delivery if the item is eligible. If you refuse a dispatched parcel, a return shipping charge of Rs 60 will be deducted from your refund.",
+      "citations": [
+        "order-cancellation#After dispatch"
+      ],
+      "retrieved": [
+        "order-cancellation#Before dispatch",
+        "order-cancellation#After dispatch",
+        "order-cancellation#Made-to-order items",
+        "order-cancellation#Cancellation by A-Mart"
+      ],
+      "error": null,
+      "seconds": 36.1,
+      "notes": {
+        "a1_rule": "[2] Order cancellation: After dispatch",
+        "a2_compare": "Order is dispatched (after dispatch), so the rule about after dispatch applies.",
+        "a3_result": "not allowed"
+      }
+    },
+    {
+      "id": "M-02",
+      "action": "escalate",
+      "answer": "No, the warranty for defects that appear in use expires 7 days after delivery. Since your toaster stopped heating 10 months ago, it is no longer covered under this policy. I am passing this conversation to a human agent.",
+      "citations": [
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "retrieved": [
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "marketplace-sellers#Which policy applies",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "returns-and-refunds#Items that cannot be returned"
+      ],
+      "error": null,
+      "seconds": 31.9,
+      "notes": {
+        "a1_rule": "[3] Damaged, defective or wrong item: Reporting deadline",
+        "a2_compare": "Defect appears in use within 7 days of delivery; customer reports after 10 months (more than 7 days).",
+        "a3_result": "needs a person"
+      }
+    },
+    {
+      "id": "M-03",
+      "action": "answer",
+      "answer": "No. The warranty covers manufacturing defects, but you must report a defect within 7 days of delivery. Since your armchair is 8 months old, the warranty no longer applies to these issues.",
+      "citations": [
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "retrieved": [
+        "warranty#What is covered",
+        "warranty#How to claim",
+        "warranty#Effect of a replacement",
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "error": null,
+      "seconds": 29.6,
+      "notes": {
+        "a1_rule": "[4] Damaged, defective or wrong item: Reporting deadline",
+        "a2_compare": "8 months is more than 7 days, too late for defect reporting.",
+        "a3_result": "not allowed"
+      }
+    },
+    {
+      "id": "M-04",
+      "action": "answer",
+      "answer": "You can request a return after delivery if the item is eligible. Regarding your delivery fee: A-Mart does not state that delivery fees are refunded with returns in the provided policies. You should check your specific return eligibility and contact support for details on any applicable fees.",
+      "citations": [
+        "order-cancellation#After dispatch"
+      ],
+      "retrieved": [
+        "payments-and-refund-methods#Cash on delivery",
+        "order-cancellation#After dispatch",
+        "returns-and-refunds#Return pickup",
+        "delivery-and-shipping#Express delivery"
+      ],
+      "error": null,
+      "seconds": 32.8,
+      "notes": {
+        "a1_rule": "[2] Order cancellation: After dispatch",
+        "a2_compare": "Customer wants to return a bag (kind of item) after purchase; rule states order cannot be cancelled after dispatch, but return is possible if eligible.",
+        "a3_result": "information"
+      }
+    },
+    {
+      "id": "M-05",
+      "action": "answer",
+      "answer": "You will get back Rs 800. This is because you returned an item bought with a coupon and the refund is based on the amount paid after the discount.",
+      "citations": [
+        "coupons-sale-items-loyalty-points#Coupons and refunds"
+      ],
+      "retrieved": [
+        "returns-and-refunds#Return pickup",
+        "damaged-defective-wrong-item#What we offer",
+        "payments-and-refund-methods#Cash on delivery",
+        "coupons-sale-items-loyalty-points#Coupons and refunds"
+      ],
+      "error": null,
+      "seconds": 31.9,
+      "notes": {
+        "a1_rule": "If you return an item bought with a coupon, we refund the amount you paid after the discount.",
+        "a2_compare": "Item: lamp (bought with coupon), Amount paid: Rs 800, Pin code: standard.",
+        "a3_result": "information"
+      }
+    },
+    {
+      "id": "M-06",
+      "action": "decline",
+      "answer": "No. You must ask for a review within 30 days of delivery, and your order was delivered 6 weeks ago.",
+      "citations": [
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "retrieved": [
+        "marketplace-sellers#If the seller does not help",
+        "marketplace-sellers#Which policy applies",
+        "marketplace-sellers#Contacting the seller",
+        "marketplace-sellers#Payments"
+      ],
+      "error": null,
+      "seconds": 30.5,
+      "notes": {
+        "a1_rule": "If the seller does not reply within 3 working days, ask a human agent to review the case. You must do this within 30 days of delivery.",
+        "a2_compare": "6 weeks is 42 days, more than 30 days, too late",
+        "a3_result": "not allowed"
+      }
+    },
+    {
+      "id": "M-07",
+      "action": "decline",
+      "answer": "No, cash on delivery is not available for remote pin codes. You can only pay in cash if your pin code is standard and the order value is up to Rs 10,000.",
+      "citations": [
+        "payments-and-refund-methods#Cash on delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Remote pin codes",
+        "returns-and-refunds#Return pickup",
+        "payments-and-refund-methods#Cash on delivery",
+        "delivery-and-shipping#Express delivery"
+      ],
+      "error": null,
+      "seconds": 35.1,
+      "notes": {
+        "a1_rule": "[3] Payments and refund methods: Cash on delivery\nCash on delivery is available for orders up to Rs 10,000. A handling fee of Rs 30 applies and is not refundable. Cash on delivery is not available for remote pin codes or for gift cards.",
+        "a2_compare": "Item type: general payment method; Time/Amount: N/A; Pin code: remote.",
+        "a3_result": "not allowed"
+      }
+    },
+    {
+      "id": "M-08",
+      "action": "answer",
+      "answer": "No, express delivery is not available for items heavier than 15 kg. Your set of weights weighs 20 kg.",
+      "citations": [
+        "delivery-and-shipping#Express delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Express delivery",
+        "marketplace-sellers#Contacting the seller",
+        "contacting-a-human-agent#Hours",
+        "delivery-and-shipping#Late delivery"
+      ],
+      "error": null,
+      "seconds": 29.7,
+      "notes": {
+        "a1_rule": "Express delivery is not available for items heavier than 15 kg.",
+        "a2_compare": "The item weighs 20 kg, which is more than the 15 kg limit for express delivery.",
+        "a3_result": "not allowed"
+      }
+    }
+  ]
+}

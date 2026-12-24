@@ -1,0 +1,157 @@
+{
+  "run": {
+    "dataset": "dev-extra",
+    "prompt": "v4",
+    "k": 4,
+    "seed": 7,
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760c",
+    "ollama": "0.40.22",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "prompt_sha": "f5464a11195b",
+    "policies_sha": "390e5f5011ba",
+    "dataset_sha": "d01b77659641",
+    "commit": "37e97616292b84307a0f5ebbfac713da91bd37e4",
+    "started": "2026-12-23T10:52:38+00:00"
+  },
+  "answers": [
+    {
+      "id": "M-01",
+      "action": "answer",
+      "answer": "No, you cannot cancel your order because it has already been dispatched. According to our policy, orders cannot be cancelled after dispatch. You may refuse the parcel at the door or request a return after delivery if the item is eligible. If you refuse the parcel, a return shipping charge of Rs 60 will be deducted from any refund.",
+      "citations": [
+        "order-cancellation#After dispatch"
+      ],
+      "retrieved": [
+        "order-cancellation#Before dispatch",
+        "order-cancellation#After dispatch",
+        "order-cancellation#Made-to-order items",
+        "order-cancellation#Cancellation by A-Mart"
+      ],
+      "error": null,
+      "seconds": 34.4,
+      "notes": "Customer wants to cancel an order that has already been dispatched. Item type: general (not specified as made-to-order). Seller: A-Mart."
+    },
+    {
+      "id": "M-02",
+      "action": "answer",
+      "answer": "Yes, your toaster is still under warranty because it stopped working within 7 days of delivery. However, since the issue appeared after 10 months, this falls outside the initial defect reporting window and would now be handled under the standard warranty policy rather than the immediate defect reporting deadline.",
+      "citations": [
+        "damaged-defective-wrong-item#Reporting deadline",
+        "returns-and-refunds#Items that cannot be returned"
+      ],
+      "retrieved": [
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "marketplace-sellers#Which policy applies",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "returns-and-refunds#Items that cannot be returned"
+      ],
+      "error": null,
+      "seconds": 30.0,
+      "notes": "Customer: wants to know if a toaster is under warranty. Item: toaster (sale item). Seller: A-Mart."
+    },
+    {
+      "id": "M-03",
+      "action": "answer",
+      "answer": "Yes, the warranty covers both issues because they are manufacturing defects. However, you must report the crack within 48 hours of delivery and the broken zip within 7 days of delivery; since your item is 8 months old, you are past these deadlines. After 7 days, such defects are handled under the standard warranty policy.",
+      "citations": [
+        "warranty#What is covered",
+        "warranty#How to claim",
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "retrieved": [
+        "warranty#What is covered",
+        "warranty#How to claim",
+        "warranty#Effect of a replacement",
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "error": null,
+      "seconds": 31.1,
+      "notes": "Customer wants to know if the warranty covers an 8-month-old armchair with a cracked frame and broken cushion zip (no accidents). Item: Armchair. Seller: A-Mart."
+    },
+    {
+      "id": "M-04",
+      "action": "answer",
+      "answer": "No, you will not get back the Rs 49 delivery fee. A-Mart's policy does not cover returns based on customer preference like color; it only covers returns if the item is defective or wrong. Additionally, our policies do not mention refunding delivery charges for any return scenario.",
+      "citations": [],
+      "retrieved": [
+        "payments-and-refund-methods#Cash on delivery",
+        "order-cancellation#After dispatch",
+        "returns-and-refunds#Return pickup",
+        "delivery-and-shipping#Express delivery"
+      ],
+      "error": null,
+      "seconds": 28.5,
+      "notes": "Customer wants to return an item due to color preference and asks about refunding delivery fees."
+    },
+    {
+      "id": "M-05",
+      "action": "answer",
+      "answer": "Yes, you will get Rs 800 back. Since you used a coupon, we refund the amount you actually paid after the discount. Because your pin code is standard, there are no additional pickup fees to deduct from this refund.",
+      "citations": [
+        "returns-and-refunds#Return pickup",
+        "coupons-sale-items-loyalty-points#Coupons and refunds"
+      ],
+      "retrieved": [
+        "returns-and-refunds#Return pickup",
+        "damaged-defective-wrong-item#What we offer",
+        "payments-and-refund-methods#Cash on delivery",
+        "coupons-sale-items-loyalty-points#Coupons and refunds"
+      ],
+      "error": null,
+      "seconds": 29.9,
+      "notes": "Customer wants to know the refund amount for a lamp bought with a coupon (Rs 1,000 value, Rs 800 paid). Pin code is standard."
+    },
+    {
+      "id": "M-06",
+      "action": "escalate",
+      "answer": "Yes, A-Mart can review your case with a human agent. However, you must request this review within 30 days of delivery. Since your order was delivered 6 weeks (42 days) ago, which is outside the 30-day limit, we cannot process this request at this time. I am passing this conversation to a human agent.",
+      "citations": [
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "retrieved": [
+        "marketplace-sellers#If the seller does not help",
+        "marketplace-sellers#Which policy applies",
+        "marketplace-sellers#Contacting the seller",
+        "marketplace-sellers#Payments"
+      ],
+      "error": null,
+      "seconds": 29.1,
+      "notes": "Customer wants to have their case reviewed by a human agent because the marketplace seller hasn't replied after 6 weeks of delivery. The item is from a marketplace seller."
+    },
+    {
+      "id": "M-07",
+      "action": "answer",
+      "answer": "No, you cannot pay in cash when the parcel arrives because Cash on Delivery is not available for remote pin codes.",
+      "citations": [
+        "payments-and-refund-methods#Cash on delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Remote pin codes",
+        "returns-and-refunds#Return pickup",
+        "payments-and-refund-methods#Cash on delivery",
+        "delivery-and-shipping#Express delivery"
+      ],
+      "error": null,
+      "seconds": 26.6,
+      "notes": "Customer wants to know if Cash on Delivery (COD) is available for their remote pin code. Item type: general order. Seller: A-Mart."
+    },
+    {
+      "id": "M-08",
+      "action": "answer",
+      "answer": "Yes, you can order express delivery. However, express delivery is not available for items heavier than 15 kg. Since your item weighs 20 kg, we cannot send it by express.",
+      "citations": [
+        "delivery-and-shipping#Express delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Express delivery",
+        "marketplace-sellers#Contacting the seller",
+        "contacting-a-human-agent#Hours",
+        "delivery-and-shipping#Late delivery"
+      ],
+      "error": null,
+      "seconds": 27.6,
+      "notes": "Customer wants: Express delivery by tomorrow. Item: 20 kg set of weights. Seller: A-Mart (direct order)."
+    }
+  ]
+}

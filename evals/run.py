@@ -64,7 +64,7 @@ def main():
         r = bot.invoke({"question": case["question"]})
         answers.append({"id": case["id"], "action": r["action"], "answer": r["answer"], "citations": r["citations"],
                         "retrieved": [s["id"] for s in r["sections"]], "error": r["error"],
-                        "seconds": round(time.time() - start, 1)})
+                        "seconds": round(time.time() - start, 1), **({"notes": r["notes"]} if "notes" in r else {})})
         print(f"{answers[-1]['seconds']:>6}s  {case['id']}  {r['action']}", flush=True)
     if wanted is not None:
         info["cases"] = [a["id"] for a in answers]

@@ -1,0 +1,240 @@
+{
+  "run": {
+    "dataset": "dev-extra",
+    "prompt": "v4",
+    "k": 4,
+    "seed": 7,
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760c",
+    "ollama": "0.40.22",
+    "processor": "AMD EPYC 7763 64-Core Processor",
+    "prompt_sha": "3fc769070708",
+    "policies_sha": "390e5f5011ba",
+    "dataset_sha": "d01b77659641",
+    "commit": "1196b126bd59fbf7605fefb3346813dcb806c456",
+    "started": "2026-12-23T12:10:46+00:00"
+  },
+  "summary": {
+    "passed": {
+      "passed": 4,
+      "total": 8,
+      "rate": 0.5,
+      "ci95": [
+        0.2152,
+        0.7848
+      ]
+    },
+    "valid_reply": {
+      "passed": 8,
+      "total": 8,
+      "rate": 1.0,
+      "ci95": [
+        0.6756,
+        1.0
+      ]
+    },
+    "action_ok": {
+      "passed": 7,
+      "total": 8,
+      "rate": 0.875,
+      "ci95": [
+        0.5291,
+        0.9776
+      ]
+    },
+    "facts_ok": {
+      "passed": 5,
+      "total": 8,
+      "rate": 0.625,
+      "ci95": [
+        0.3057,
+        0.8632
+      ]
+    },
+    "cites_ok": {
+      "passed": 4,
+      "total": 8,
+      "rate": 0.5,
+      "ci95": [
+        0.2152,
+        0.7848
+      ]
+    },
+    "retrieval_hit": {
+      "passed": 5,
+      "total": 8,
+      "rate": 0.625,
+      "ci95": [
+        0.3057,
+        0.8632
+      ]
+    },
+    "retrieval_all": {
+      "passed": 5,
+      "total": 8,
+      "rate": 0.625,
+      "ci95": [
+        0.3057,
+        0.8632
+      ]
+    }
+  },
+  "mrr": 0.3854,
+  "by_category": {
+    "condition": {
+      "passed": 3,
+      "total": 5,
+      "rate": 0.6,
+      "ci95": [
+        0.2307,
+        0.8824
+      ]
+    },
+    "tiered": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "straight": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0,
+      "ci95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "seller_split": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.7935
+      ]
+    }
+  },
+  "yes_no": {
+    "checked": 5,
+    "wrong": [
+      "M-02",
+      "M-03"
+    ]
+  },
+  "cases": [
+    {
+      "id": "M-01",
+      "category": "condition",
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "M-02",
+      "category": "tiered",
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": false,
+      "missing_facts": [
+        "WAR-F02"
+      ],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": false,
+      "retrieval_all": false,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "M-03",
+      "category": "condition",
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": false,
+      "retrieval_all": false,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "M-04",
+      "category": "condition",
+      "valid_reply": true,
+      "action_ok": false,
+      "facts_ok": false,
+      "missing_facts": [
+        "RET-F09"
+      ],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": false,
+      "retrieval_all": false,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "M-05",
+      "category": "straight",
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 0.25
+    },
+    {
+      "id": "M-06",
+      "category": "seller_split",
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": false,
+      "missing_facts": [
+        "MKT-F04"
+      ],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "M-07",
+      "category": "condition",
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "M-08",
+      "category": "condition",
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    }
+  ]
+}

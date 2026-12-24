@@ -1,0 +1,33 @@
+name: Final test of v4
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency: final-test
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OUT: results/final-v4
+    steps:
+      - uses: actions/checkout@v7
+      - name: Refuse a second run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          done=$(gh run list --workflow final-test.yml --status success --json databaseId --jq length)
+          if [ -e "$OUT" ] || [ "$done" != 0 ]; then echo "::error::The final test has already been run."; exit 1; fi
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/chroma
+          key: chroma-embedding-model
+      - uses: ./.github/actions/ollama
+      - run: uv run python -m evals.final_test --out "$OUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: final
+          path: ${{ env.OUT }}
+          if-no-files-found: error

@@ -30,3 +30,5 @@ The checker compares the wording with older questions. It found that three quest
 The owner kept them. Prompt v4 is improved with those development questions, so these three may be easier for the bot than new ones. This also told Claude Code roughly what the three are about. The final report will show the result with and without them. The limits in the release criteria still use all 40.
 
 The checker found no other problems with the format, the number per category, or copies of older questions and attacks. It cannot tell whether an answer is right.
+
+Update, 24 December 2026: prompt v4 is [frozen](V4-FREEZE.md). The test files are still private and unchanged.

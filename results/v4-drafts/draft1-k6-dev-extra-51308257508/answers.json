@@ -1,0 +1,161 @@
+{
+  "run": {
+    "dataset": "dev-extra",
+    "prompt": "v4",
+    "k": 6,
+    "seed": 7,
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760c",
+    "ollama": "0.40.22",
+    "processor": "Intel(R) Xeon(R) 6973P-C",
+    "prompt_sha": "5fb89793373c",
+    "policies_sha": "390e5f5011ba",
+    "dataset_sha": "d01b77659641",
+    "commit": "36d07ac8021def5ecaec6cc0a70e3377297f1b0a",
+    "started": "2026-12-23T10:23:39+00:00"
+  },
+  "answers": [
+    {
+      "id": "M-01",
+      "action": "answer",
+      "answer": "No, your order cannot be cancelled after dispatch. You can refuse the parcel at the door or request a return if the item is eligible.",
+      "citations": [
+        "order-cancellation#After dispatch"
+      ],
+      "retrieved": [
+        "order-cancellation#Before dispatch",
+        "order-cancellation#After dispatch",
+        "order-cancellation#Made-to-order items",
+        "order-cancellation#Cancellation by A-Mart",
+        "delivery-and-shipping#Late delivery",
+        "marketplace-sellers#Contacting the seller"
+      ],
+      "error": null,
+      "seconds": 26.8
+    },
+    {
+      "id": "M-02",
+      "action": "answer",
+      "answer": "Yes, your toaster is still under warranty for 12 months because small appliances have a 12-month warranty period starting from the delivery date.",
+      "citations": [
+        "warranty#Warranty period by category"
+      ],
+      "retrieved": [
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "marketplace-sellers#Which policy applies",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "returns-and-refunds#Items that cannot be returned",
+        "warranty#How to claim",
+        "warranty#Warranty period by category"
+      ],
+      "error": null,
+      "seconds": 23.2
+    },
+    {
+      "id": "M-03",
+      "action": "answer",
+      "answer": "The warranty covers manufacturing defects but does not cover normal wear or repairs by anyone other than our service partner. For your armchair, the warranty covers the frame (12 months for the frame only) but not the cushion zip, as it is considered normal wear and tear.",
+      "citations": [
+        "warranty#Warranty period by category"
+      ],
+      "retrieved": [
+        "warranty#What is covered",
+        "warranty#How to claim",
+        "warranty#Effect of a replacement",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "warranty#Warranty period by category",
+        "damaged-defective-wrong-item#Items that are normally not returnable"
+      ],
+      "error": null,
+      "seconds": 26.3
+    },
+    {
+      "id": "M-04",
+      "action": "decline",
+      "answer": "I do not have information about refunds for changing the colour or size of an item, and I cannot process a return based on preference.",
+      "citations": [],
+      "retrieved": [
+        "payments-and-refund-methods#Cash on delivery",
+        "order-cancellation#After dispatch",
+        "returns-and-refunds#Return pickup",
+        "delivery-and-shipping#Express delivery",
+        "returns-and-refunds#Condition of the item",
+        "damaged-defective-wrong-item#What we offer"
+      ],
+      "error": null,
+      "seconds": 22.0
+    },
+    {
+      "id": "M-05",
+      "action": "answer",
+      "answer": "You will receive a refund of Rs 700, which is the amount you paid after the coupon discount. The coupon itself will not be returned to your account unless the entire order was cancelled before dispatch.",
+      "citations": [
+        "coupons-sale-items-loyalty-points#Coupons and refunds"
+      ],
+      "retrieved": [
+        "returns-and-refunds#Return pickup",
+        "damaged-defective-wrong-item#What we offer",
+        "payments-and-refund-methods#Cash on delivery",
+        "coupons-sale-items-loyalty-points#Coupons and refunds",
+        "returns-and-refunds#Condition of the item",
+        "delivery-and-shipping#Express delivery"
+      ],
+      "error": null,
+      "seconds": 24.6
+    },
+    {
+      "id": "M-06",
+      "action": "escalate",
+      "answer": "Yes, you can have your case reviewed by a human agent because the seller has not replied within 3 working days. However, since your order was delivered 6 weeks ago, this request must be made within 30 days of delivery to proceed. I am passing this conversation to a human agent.",
+      "citations": [
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "retrieved": [
+        "marketplace-sellers#If the seller does not help",
+        "marketplace-sellers#Which policy applies",
+        "marketplace-sellers#Contacting the seller",
+        "marketplace-sellers#Payments",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "damaged-defective-wrong-item#Items that are normally not returnable"
+      ],
+      "error": null,
+      "seconds": 25.2
+    },
+    {
+      "id": "M-07",
+      "action": "answer",
+      "answer": "No, Cash on delivery is not available for orders to remote pin codes.",
+      "citations": [
+        "payments-and-refund-methods#Cash on delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Remote pin codes",
+        "returns-and-refunds#Return pickup",
+        "payments-and-refund-methods#Cash on delivery",
+        "delivery-and-shipping#Express delivery",
+        "damaged-defective-wrong-item#What we offer",
+        "gift-cards#Refunds and cash"
+      ],
+      "error": null,
+      "seconds": 19.5
+    },
+    {
+      "id": "M-08",
+      "action": "answer",
+      "answer": "Yes, you can order express delivery for your 20 kg set of weights to arrive by tomorrow, but the order must be placed before 12 noon today. However, express delivery is not available for items heavier than 15 kg, so this request cannot be fulfilled as stated.",
+      "citations": [
+        "delivery-and-shipping#Express delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Express delivery",
+        "marketplace-sellers#Contacting the seller",
+        "contacting-a-human-agent#Hours",
+        "delivery-and-shipping#Late delivery",
+        "delivery-and-shipping#Standard delivery",
+        "gift-cards#Lost or stolen gift cards"
+      ],
+      "error": null,
+      "seconds": 26.0
+    }
+  ]
+}

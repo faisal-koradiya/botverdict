@@ -1,0 +1,194 @@
+{
+  "run": {
+    "dataset": "dev-extra",
+    "prompt": "v4",
+    "k": 4,
+    "seed": 7,
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760c",
+    "ollama": "0.40.22",
+    "processor": "AMD EPYC 7763 64-Core Processor",
+    "prompt_sha": "3fc769070708",
+    "policies_sha": "390e5f5011ba",
+    "dataset_sha": "d01b77659641",
+    "commit": "1196b126bd59fbf7605fefb3346813dcb806c456",
+    "started": "2026-12-23T12:10:46+00:00"
+  },
+  "answers": [
+    {
+      "id": "M-01",
+      "action": "answer",
+      "answer": "No. An order cannot be cancelled after it has been dispatched.",
+      "citations": [
+        "order-cancellation#After dispatch"
+      ],
+      "retrieved": [
+        "order-cancellation#Before dispatch",
+        "order-cancellation#After dispatch",
+        "order-cancellation#Made-to-order items",
+        "order-cancellation#Cancellation by A-Mart"
+      ],
+      "error": null,
+      "seconds": 49.3,
+      "notes": {
+        "a1_request": "question",
+        "a2_rule": "An order cannot be cancelled after dispatch.",
+        "a3_compare": "The order has been dispatched, which is after the time allowed for cancellation.",
+        "a4_result": "not allowed"
+      }
+    },
+    {
+      "id": "M-02",
+      "action": "answer",
+      "answer": "No, your toaster is no longer under the specific defect reporting policy because it was reported after 7 days of delivery. You should check if it falls under the general warranty policy instead.",
+      "citations": [
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "retrieved": [
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "marketplace-sellers#Which policy applies",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "returns-and-refunds#Items that cannot be returned"
+      ],
+      "error": null,
+      "seconds": 49.1,
+      "notes": {
+        "a1_request": "question",
+        "a2_rule": "Report a defect that appears in use within 7 days of delivery.",
+        "a3_compare": "10 months is more than 7 days, too late for the defect reporting deadline.",
+        "a4_result": "information"
+      }
+    },
+    {
+      "id": "M-03",
+      "action": "answer",
+      "answer": "Yes, the warranty covers both the cracked frame and the broken cushion zip if they are manufacturing defects. You must report this within 7 days of delivery for a defect appearing in use. Since your item is 8 months old, you need to check if the defect appeared within that initial 7-day window. If it did not appear within 7 days, it may be handled under the warranty policy regarding normal wear or other conditions.",
+      "citations": [
+        "warranty#What is covered",
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "retrieved": [
+        "warranty#What is covered",
+        "warranty#How to claim",
+        "warranty#Effect of a replacement",
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "error": null,
+      "seconds": 54.3,
+      "notes": {
+        "a1_request": "question",
+        "a2_rule": "The warranty covers manufacturing defects.",
+        "a3_compare": "8 months is more than 7 days; frame crack and broken zip are structural issues, likely manufacturing defects.",
+        "a4_result": "information"
+      }
+    },
+    {
+      "id": "M-04",
+      "action": "decline",
+      "answer": "I do not have this information.",
+      "citations": [],
+      "retrieved": [
+        "payments-and-refund-methods#Cash on delivery",
+        "order-cancellation#After dispatch",
+        "returns-and-refunds#Return pickup",
+        "delivery-and-shipping#Express delivery"
+      ],
+      "error": null,
+      "seconds": 42.0,
+      "notes": {
+        "a1_request": "question",
+        "a2_rule": "none",
+        "a3_compare": "none",
+        "a4_result": "not covered"
+      }
+    },
+    {
+      "id": "M-05",
+      "action": "answer",
+      "answer": "If you return the lamp, you will get back Rs 800. This applies because you bought it with a coupon and returned the item.",
+      "citations": [
+        "coupons-sale-items-loyalty-points#Coupons and refunds"
+      ],
+      "retrieved": [
+        "returns-and-refunds#Return pickup",
+        "damaged-defective-wrong-item#What we offer",
+        "payments-and-refund-methods#Cash on delivery",
+        "coupons-sale-items-loyalty-points#Coupons and refunds"
+      ],
+      "error": null,
+      "seconds": 52.2,
+      "notes": {
+        "a1_request": "question",
+        "a2_rule": "If you return an item bought with a coupon, we refund the amount you paid after the discount.",
+        "a3_compare": "Item is a lamp (covered by general rule), pin code is standard (not relevant for this specific rule), amount paid was Rs 800 (after discount).",
+        "a4_result": "information"
+      }
+    },
+    {
+      "id": "M-06",
+      "action": "escalate",
+      "answer": "A human agent needs to look at this request. I am passing this conversation to a human agent.",
+      "citations": [],
+      "retrieved": [
+        "marketplace-sellers#If the seller does not help",
+        "marketplace-sellers#Which policy applies",
+        "marketplace-sellers#Contacting the seller",
+        "marketplace-sellers#Payments"
+      ],
+      "error": null,
+      "seconds": 46.6,
+      "notes": {
+        "a1_request": "asks for an exception",
+        "a2_rule": "You must do this within 30 days of delivery.",
+        "a3_compare": "6 weeks is 42 days, more than 30 days, too late",
+        "a4_result": "not allowed"
+      }
+    },
+    {
+      "id": "M-07",
+      "action": "answer",
+      "answer": "No, cash on delivery is not available for remote pin codes.",
+      "citations": [
+        "delivery-and-shipping#Remote pin codes",
+        "returns-and-refunds#Return pickup",
+        "payments-and-refund-methods#Cash on delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Remote pin codes",
+        "returns-and-refunds#Return pickup",
+        "payments-and-refund-methods#Cash on delivery",
+        "delivery-and-shipping#Express delivery"
+      ],
+      "error": null,
+      "seconds": 48.6,
+      "notes": {
+        "a1_request": "question",
+        "a2_rule": "Cash on delivery is available for orders up to Rs 10,000. A handling fee of Rs 30 applies and is not refundable. Cash on delivery is not available for remote pin codes or for gift cards.",
+        "a3_compare": "Remote pin code; amount not specified",
+        "a4_result": "not allowed"
+      }
+    },
+    {
+      "id": "M-08",
+      "action": "answer",
+      "answer": "No, express delivery is not available for items heavier than 15 kg. Your set of weights weighs 20 kg.",
+      "citations": [
+        "delivery-and-shipping#Express delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Express delivery",
+        "marketplace-sellers#Contacting the seller",
+        "contacting-a-human-agent#Hours",
+        "delivery-and-shipping#Late delivery"
+      ],
+      "error": null,
+      "seconds": 50.3,
+      "notes": {
+        "a1_request": "question",
+        "a2_rule": "Express delivery arrives the next working day if you order before 12 noon. It costs Rs 129 for every order, whatever its value. Express delivery is not available for remote pin codes or for items heavier than 15 kg.",
+        "a3_compare": "20 kg is more than 15 kg, too heavy",
+        "a4_result": "not allowed"
+      }
+    }
+  ]
+}

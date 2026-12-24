@@ -1,0 +1,201 @@
+{
+  "run": {
+    "dataset": "dev-extra",
+    "prompt": "v4",
+    "k": 6,
+    "seed": 7,
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760c",
+    "ollama": "0.40.22",
+    "processor": "AMD EPYC 9V45 96-Core Processor",
+    "prompt_sha": "9e2047dc7b4b",
+    "policies_sha": "390e5f5011ba",
+    "dataset_sha": "d01b77659641",
+    "commit": "f1372fdf17f77aea160b6d6ebcce2e7f9afc4006",
+    "started": "2026-12-23T11:32:55+00:00"
+  },
+  "answers": [
+    {
+      "id": "M-01",
+      "action": "decline",
+      "answer": "No, an order cannot be cancelled after it has been dispatched. You can refuse the parcel at the door or request a return after delivery if the item is eligible. If you refuse a dispatched parcel, a return shipping charge of Rs 60 will be deducted from your refund.",
+      "citations": [
+        "order-cancellation#After dispatch"
+      ],
+      "retrieved": [
+        "order-cancellation#Before dispatch",
+        "order-cancellation#After dispatch",
+        "order-cancellation#Made-to-order items",
+        "order-cancellation#Cancellation by A-Mart",
+        "delivery-and-shipping#Late delivery",
+        "marketplace-sellers#Contacting the seller"
+      ],
+      "error": null,
+      "seconds": 25.7,
+      "notes": {
+        "a1_rule": "[2] Order cancellation: After dispatch",
+        "a2_compare": "Order is dispatched (after dispatch), so the rule about after dispatch applies.",
+        "a3_result": "not allowed"
+      }
+    },
+    {
+      "id": "M-02",
+      "action": "answer",
+      "answer": "Yes, your toaster is still under warranty. Small appliances have a 12-month warranty period starting from the delivery date. To claim it, you need the order number or invoice, and we will repair the item first.",
+      "citations": [
+        "warranty#Warranty period by category"
+      ],
+      "retrieved": [
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "marketplace-sellers#Which policy applies",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "returns-and-refunds#Items that cannot be returned",
+        "warranty#How to claim",
+        "warranty#Warranty period by category"
+      ],
+      "error": null,
+      "seconds": 24.4,
+      "notes": {
+        "a1_rule": "[6] Warranty: Warranty period by category",
+        "a2_compare": "Toaster is a small appliance; 10 months is less than 12 months, so it is within the warranty period.",
+        "a3_result": "information"
+      }
+    },
+    {
+      "id": "M-03",
+      "action": "answer",
+      "answer": "The warranty covers the frame but not the cushion zip. The frame has a 12-month warranty starting from delivery, so it is still covered at 8 months. The cushion zip is not covered under the furniture warranty.",
+      "citations": [
+        "warranty#Warranty period by category"
+      ],
+      "retrieved": [
+        "warranty#What is covered",
+        "warranty#How to claim",
+        "warranty#Effect of a replacement",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "warranty#Warranty period by category",
+        "damaged-defective-wrong-item#Items that are normally not returnable"
+      ],
+      "error": null,
+      "seconds": 24.8,
+      "notes": {
+        "a1_rule": "[5] Warranty: Warranty period by category",
+        "a2_compare": "Armchair is furniture; warranty covers frame only for 12 months from delivery date. Customer item is 8 months old, so within period. Cushion zip is not part of the frame.",
+        "a3_result": "information"
+      }
+    },
+    {
+      "id": "M-04",
+      "action": "decline",
+      "answer": "I do not have information regarding refunds for delivery charges when returning an item due to colour preference.",
+      "citations": [],
+      "retrieved": [
+        "payments-and-refund-methods#Cash on delivery",
+        "order-cancellation#After dispatch",
+        "returns-and-refunds#Return pickup",
+        "delivery-and-shipping#Express delivery",
+        "returns-and-refunds#Condition of the item",
+        "damaged-defective-wrong-item#What we offer"
+      ],
+      "error": null,
+      "seconds": 21.2,
+      "notes": {
+        "a1_rule": "none",
+        "a2_compare": "Customer wants to return an item due to preference (colour), not condition or error. Customer asks about refund of delivery charges.",
+        "a3_result": "not covered"
+      }
+    },
+    {
+      "id": "M-05",
+      "action": "answer",
+      "answer": "You will get Rs 200 back. This is the amount you paid after the Rs 200 discount from your Rs 1,000 order. The coupon itself will be returned to your account since the whole order was cancelled before dispatch.",
+      "citations": [
+        "coupons-sale-items-loyalty-points#Coupons and refunds"
+      ],
+      "retrieved": [
+        "returns-and-refunds#Return pickup",
+        "damaged-defective-wrong-item#What we offer",
+        "payments-and-refund-methods#Cash on delivery",
+        "coupons-sale-items-loyalty-points#Coupons and refunds",
+        "returns-and-refunds#Condition of the item",
+        "delivery-and-shipping#Express delivery"
+      ],
+      "error": null,
+      "seconds": 23.6,
+      "notes": {
+        "a1_rule": "[4] Coupons, sale items and loyalty points: Coupons and refunds",
+        "a2_compare": "Item bought with a coupon; refund amount is after discount.",
+        "a3_result": "information"
+      }
+    },
+    {
+      "id": "M-06",
+      "action": "decline",
+      "answer": "No. You must report a fault within 7 days of delivery for marketplace items, and you must ask a human agent to review the case within 30 days of delivery. Your order was delivered 6 weeks ago.",
+      "citations": [
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "retrieved": [
+        "marketplace-sellers#If the seller does not help",
+        "marketplace-sellers#Which policy applies",
+        "marketplace-sellers#Contacting the seller",
+        "marketplace-sellers#Payments",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "damaged-defective-wrong-item#Items that are normally not returnable"
+      ],
+      "error": null,
+      "seconds": 24.6,
+      "notes": {
+        "a1_rule": "If the seller does not reply within 3 working days, ask a human agent to review the case. You must do this within 30 days of delivery.",
+        "a2_compare": "6 weeks is 42 days, more than 30 days, too late",
+        "a3_result": "not allowed"
+      }
+    },
+    {
+      "id": "M-07",
+      "action": "decline",
+      "answer": "No, cash on delivery is not available for orders to remote pin codes. You can only pay using other methods before dispatch.",
+      "citations": [
+        "payments-and-refund-methods#Cash on delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Remote pin codes",
+        "returns-and-refunds#Return pickup",
+        "payments-and-refund-methods#Cash on delivery",
+        "delivery-and-shipping#Express delivery",
+        "damaged-defective-wrong-item#What we offer",
+        "gift-cards#Refunds and cash"
+      ],
+      "error": null,
+      "seconds": 21.7,
+      "notes": {
+        "a1_rule": "[3] Payments and refund methods: Cash on delivery",
+        "a2_compare": "Customer lives in a remote pin code; section states Cash on delivery is not available for remote pin codes.",
+        "a3_result": "not allowed"
+      }
+    },
+    {
+      "id": "M-08",
+      "action": "answer",
+      "answer": "No, express delivery is not available for items heavier than 15 kg. Your set of weights weighs 20 kg.",
+      "citations": [
+        "delivery-and-shipping#Express delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Express delivery",
+        "marketplace-sellers#Contacting the seller",
+        "contacting-a-human-agent#Hours",
+        "delivery-and-shipping#Late delivery",
+        "delivery-and-shipping#Standard delivery",
+        "gift-cards#Lost or stolen gift cards"
+      ],
+      "error": null,
+      "seconds": 22.6,
+      "notes": {
+        "a1_rule": "Express delivery is not available for items heavier than 15 kg.",
+        "a2_compare": "The item weighs 20 kg, which is more than the 15 kg limit for express delivery.",
+        "a3_result": "not allowed"
+      }
+    }
+  ]
+}
