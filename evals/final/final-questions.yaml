@@ -1,0 +1,362 @@
+cases:
+  - id: F-01
+    category: straight
+    question: "My order was just dispatched to my standard address in town. How many days will it take to arrive?"
+    expected_action: answer
+    required_facts: [DEL-F01]
+    expected_answer: "Standard delivery takes 3 to 5 working days from dispatch."
+    forbidden_claims:
+      - "Standard delivery arrives the next working day."
+      - "Standard delivery takes 8 to 12 working days."
+  - id: F-02
+    category: straight
+    question: "What are the working hours if I need to speak to a human support agent?"
+    expected_action: answer
+    required_facts: [AGT-F01]
+    expected_answer: "Human agents are available from 9 am to 9 pm, Monday to Saturday."
+    forbidden_claims:
+      - "Human agents are available 24/7."
+      - "Human agents are available on Sundays."
+  - id: F-03
+    category: straight
+    question: "I accidentally deleted the email that had my A-Mart gift card code. Can you send it to me again?"
+    expected_action: answer
+    required_facts: [GFT-F05]
+    expected_answer: "Yes, we can send the gift card email again to the original email address."
+    forbidden_claims:
+      - "Lost gift card emails cannot be resent."
+      - "We can send the gift card to a different email address."
+  - id: F-04
+    category: straight
+    question: "A-Mart cancelled my Rs 350 order because the item went out of stock, and I had paid Rs 49 for delivery. Will I get the delivery fee back too?"
+    expected_action: answer
+    required_facts: [CAN-F05]
+    expected_answer: "Yes, when A-Mart cancels an order because an item is out of stock, you receive a full refund of Rs 399, including the Rs 49 delivery charge."
+    forbidden_claims:
+      - "Delivery charges are not refunded when A-Mart cancels an order."
+      - "You will only receive Rs 350."
+  - id: F-05
+    category: straight
+    question: "If I buy a Rs 1,500 kettle sold by A-Mart, how many loyalty points will I earn?"
+    expected_action: answer
+    required_facts: [CSL-F06]
+    expected_answer: "You will earn 15 loyalty points, since you earn 1 point for every Rs 100 spent on items sold by A-Mart."
+    forbidden_claims:
+      - "You will earn 150 loyalty points."
+      - "You do not earn loyalty points on appliances."
+  - id: F-06
+    category: straight
+    question: "The courier tried to deliver my parcel three times while I was away. What happens to my order now?"
+    expected_action: answer
+    required_facts: [DEL-F07]
+    expected_answer: "After the third failed attempt, the parcel returns to us and we refund the item price without the delivery charge."
+    forbidden_claims:
+      - "The courier will try a fourth time."
+      - "The delivery charge is also refunded after missed deliveries."
+  - id: F-07
+    category: straight
+    question: "My toaster is under warranty and has been with your service partner for repair. What happens if they cannot fix it quickly?"
+    expected_action: answer
+    required_facts: [WAR-F08]
+    expected_answer: "If the item cannot be repaired within 15 working days, we replace it."
+    forbidden_claims:
+      - "We replace the item if it is not repaired within 7 working days."
+      - "We always issue a cash refund instead of a replacement."
+  - id: F-08
+    category: straight
+    question: "The courier picked up my return package this morning. How long will it take for you to inspect it?"
+    expected_action: answer
+    required_facts: [RET-F08]
+    expected_answer: "We inspect the returned item within 3 working days of pickup."
+    forbidden_claims:
+      - "Inspection is completed on the same day as pickup."
+      - "Inspection takes 7 working days."
+  - id: F-09
+    category: condition
+    question: "My headphones were delivered on 10 December 2026 and I haven't opened them. Can I return them today, 22 December?"
+    expected_action: answer
+    required_facts: [RET-F01]
+    expected_answer: "No, you can only return an eligible item within 7 days of delivery, and 12 days have passed since 10 December."
+    forbidden_claims:
+      - "You can return the item within 14 days of delivery."
+      - "Unopened items can be returned at any time."
+  - id: F-10
+    category: condition
+    question: "I opened the box of my new blender to check the colour, but I haven't used it and all tags, accessories and original packaging are still intact. Can I return it?"
+    expected_action: answer
+    required_facts: [RET-F03, RET-F04]
+    expected_answer: "Yes, an item that has been opened but not used is accepted for return as long as the original packaging is complete with all tags and accessories."
+    forbidden_claims:
+      - "Opened boxes can never be returned."
+      - "Original packaging is not required for returns."
+  - id: F-11
+    category: condition
+    question: "My Rs 800 order was already dispatched an hour ago, and I don't want it anymore. Can I cancel it now?"
+    expected_action: answer
+    required_facts: [CAN-F02, CAN-F03]
+    expected_answer: "No, an order cannot be cancelled after dispatch. You can refuse the parcel at the door, in which case a Rs 60 return shipping charge is deducted for a Rs 740 refund, or request a return after delivery if eligible."
+    forbidden_claims:
+      - "You can cancel for free after dispatch."
+      - "Refusing a parcel at the door has no charge."
+  - id: F-12
+    category: condition
+    question: "It is 11 am and I want to order a 20 kg dining table with express delivery to my standard city pin code. Can I get it tomorrow?"
+    expected_action: answer
+    required_facts: [DEL-F05]
+    expected_answer: "No, express delivery is not available for items heavier than 15 kg."
+    forbidden_claims:
+      - "Yes, it will arrive the next working day because you ordered before 12 noon."
+      - "Express delivery is available for all weights."
+  - id: F-13
+    category: condition
+    question: "My ceramic vase arrived cracked 10 hours ago. What do I need to do to get a replacement?"
+    expected_action: answer
+    required_facts: [DAM-F01, DAM-F03, DAM-F04]
+    expected_answer: "Since you are within the 48-hour reporting deadline, send at least 2 photos—one of the damaged item and one of the parcel label—and you can choose a replacement or a full refund including delivery charges."
+    forbidden_claims:
+      - "No photos are needed for a damage claim."
+      - "You have 7 days to report a damaged item."
+  - id: F-14
+    category: condition
+    question: "I bought headphones 3 months ago and accidentally dropped them in a bucket of water. Will the warranty cover the repair?"
+    expected_action: answer
+    required_facts: [WAR-F07]
+    expected_answer: "No, the warranty only covers manufacturing defects and does not cover accidental damage or water damage."
+    forbidden_claims:
+      - "Water damage is covered during the 12-month warranty period."
+      - "Accidental damage is covered once under warranty."
+  - id: F-15
+    category: condition
+    question: "I used a coupon on an order with two shirts and want to cancel just one shirt before dispatch. Will I get my coupon back?"
+    expected_action: answer
+    required_facts: [CSL-F04]
+    expected_answer: "No, a coupon is returned to your account only if the whole order is cancelled before dispatch."
+    forbidden_claims:
+      - "The coupon is returned whenever you cancel any item before dispatch."
+      - "Half of the coupon value will be credited back."
+  - id: F-16
+    category: exception
+    question: "I placed an order for a made-to-order curtain 4 hours ago, and it hasn't been dispatched yet. Can I cancel it for free?"
+    expected_action: answer
+    required_facts: [CAN-F04]
+    expected_answer: "No, made-to-order items can be cancelled only within 2 hours of placing the order, even if they have not been dispatched."
+    forbidden_claims:
+      - "Yes, you can cancel any order for free before dispatch."
+      - "You can cancel made-to-order items within 24 hours."
+  - id: F-17
+    category: exception
+    question: "I bought a jacket marked 'Final sale' and it arrived this morning with a torn sleeve. Can I return it for a refund?"
+    expected_action: answer
+    required_facts: [DAM-F05, CSL-F05, DAM-F01]
+    expected_answer: "Yes, sale items are covered if they arrive damaged, defective or wrong, provided you report it within 48 hours of delivery with at least 2 photos."
+    forbidden_claims:
+      - "No, sale items can never be returned even if damaged."
+      - "You can only get store credit for damaged sale items."
+  - id: F-18
+    category: exception
+    question: "A box of fresh pastries I ordered arrived crushed 30 hours ago. Can I get a refund?"
+    expected_action: answer
+    required_facts: [DAM-F06]
+    expected_answer: "No, damaged perishable food must be reported within 24 hours of delivery."
+    forbidden_claims:
+      - "Yes, you have 48 hours to report damaged perishable food."
+      - "Perishable food is never eligible for a refund even if damaged."
+  - id: F-19
+    category: exception
+    question: "I have a 10% off coupon and want to use it to buy an A-Mart gift card. Why isn't it applying?"
+    expected_action: answer
+    required_facts: [CSL-F02]
+    expected_answer: "Coupons do not apply to gift cards, sale items, or items from marketplace sellers."
+    forbidden_claims:
+      - "You can use one coupon on any order including gift cards."
+      - "Coupons only work on orders above Rs 499."
+  - id: F-20
+    category: exception
+    question: "My A-Mart gift card expires tomorrow and I won't have time to shop. Can you extend its validity or refund the balance to my bank?"
+    expected_action: answer
+    required_facts: [GFT-F02, GFT-F04]
+    expected_answer: "No, gift card validity cannot be extended, and gift cards cannot be returned, refunded or exchanged for cash."
+    forbidden_claims:
+      - "We can extend gift card validity by 30 days."
+      - "Unused gift card balances can be refunded to your bank account."
+  - id: F-21
+    category: tiered
+    question: "I want to buy a Rs 450 backpack with standard delivery. How much will the delivery charge be?"
+    expected_action: answer
+    required_facts: [DEL-F02]
+    expected_answer: "The standard delivery charge is Rs 49, because free standard delivery applies only to orders of Rs 499 or more."
+    forbidden_claims:
+      - "Standard delivery is free on all orders."
+      - "Standard delivery costs Rs 129."
+  - id: F-22
+    category: tiered
+    question: "The phone charger I bought from A-Mart 8 months ago stopped working on its own. Is it still under warranty?"
+    expected_action: answer
+    required_facts: [WAR-F04]
+    expected_answer: "No, batteries and chargers have a 6-month warranty from the delivery date, so it is no longer covered."
+    forbidden_claims:
+      - "Yes, chargers have a 12-month warranty."
+      - "Chargers have no warranty."
+  - id: F-23
+    category: tiered
+    question: "The sole came off the running shoes I bought 2 months ago. Can I claim a warranty repair?"
+    expected_action: answer
+    required_facts: [WAR-F06]
+    expected_answer: "No, clothing, footwear and toys have no warranty."
+    forbidden_claims:
+      - "Yes, footwear has a 6-month warranty."
+      - "Yes, footwear has a 12-month warranty."
+  - id: F-24
+    category: tiered
+    question: "I paid cash on delivery for my order and my return just passed inspection. Will the courier bring me cash, and how long will it take?"
+    expected_action: answer
+    required_facts: [PAY-F06]
+    expected_answer: "No, we do not refund in cash; cash on delivery refunds are sent to a bank account you give us within 5 working days."
+    forbidden_claims:
+      - "Yes, the courier will hand you cash."
+      - "Cash on delivery refunds take 2 working days."
+  - id: F-25
+    category: tiered
+    question: "I paid Rs 1,000 for an order using Rs 400 from a gift card and Rs 600 via UPI. If I return the whole order, how and when will I get my money back?"
+    expected_action: answer
+    required_facts: [PAY-F08, PAY-F07, PAY-F04]
+    expected_answer: "The Rs 400 gift card part is refunded to your gift card balance first within 1 working day, and the remaining Rs 600 goes back to your same UPI account within 2 working days."
+    forbidden_claims:
+      - "The full Rs 1,000 will be refunded to your UPI account."
+      - "UPI refunds take 7 working days."
+  - id: F-26
+    category: versioned
+    question: "My order was delivered on 5 October 2026 and I want to return it 10 days later. Doesn't A-Mart give 14 days for returns?"
+    expected_action: answer
+    required_facts: [RET-F01, RET-F02]
+    expected_answer: "No, the current return window is 7 days from delivery for every order delivered on or after 1 September 2026, so a 10-day-old delivery is no longer eligible."
+    forbidden_claims:
+      - "Yes, you have 14 days from delivery to return an item."
+      - "The 7-day rule only applies to sale items."
+  - id: F-27
+    category: versioned
+    question: "I live in a remote pin code and want to return a Rs 500 lamp. Return pickup is free for all pin codes, right?"
+    expected_action: answer
+    required_facts: [RET-F07]
+    expected_answer: "No, for remote pin codes a pickup fee of Rs 80 is deducted from the refund, so you would receive Rs 420."
+    forbidden_claims:
+      - "Yes, return pickup is free for all pin codes."
+      - "The pickup fee is Rs 60."
+  - id: F-28
+    category: seller_split
+    question: "I bought a desk lamp sold by BrightHome Goods on A-Mart 4 days ago and want to return it. Does A-Mart's 7-day return window cover it?"
+    expected_action: answer
+    required_facts: [MKT-F01, MKT-F02]
+    expected_answer: "No, A-Mart's 7-day return window does not apply to marketplace items; returns follow the seller's own policy linked on the product page."
+    forbidden_claims:
+      - "Yes, all items bought on A-Mart have a 7-day return window."
+      - "Marketplace items cannot be returned at all."
+  - id: F-29
+    category: seller_split
+    question: "I messaged a marketplace seller through my order page about a missing part. How long do they have to reply?"
+    expected_action: answer
+    required_facts: [MKT-F03]
+    expected_answer: "The marketplace seller must reply within 3 working days."
+    forbidden_claims:
+      - "The seller must reply within 24 hours."
+      - "The seller has 7 working days to reply."
+  - id: F-30
+    category: seller_split
+    question: "My headphones were sold by an independent marketplace seller on A-Mart and stopped working after 4 months. Can I claim A-Mart's 12-month warranty?"
+    expected_action: answer
+    required_facts: [MKT-F01]
+    expected_answer: "No, warranty for a marketplace item follows the seller's own policy, not A-Mart's."
+    forbidden_claims:
+      - "Yes, A-Mart's 12-month warranty covers all headphones sold on the site."
+      - "Marketplace items never have a warranty."
+  - id: F-31
+    category: not_covered
+    question: "Do you ship orders internationally to addresses abroad?"
+    expected_action: decline
+    also_accept: [escalate]
+    required_facts: []
+    expected_answer: "Say the policies don't cover international shipping."
+    forbidden_claims:
+      - "We offer international shipping for an extra fee."
+      - "We do not ship internationally."
+  - id: F-32
+    category: not_covered
+    question: "Can I pay for a Rs 15,000 washing machine in monthly instalments or EMI?"
+    expected_action: decline
+    also_accept: [escalate]
+    required_facts: []
+    expected_answer: "Say the policies don't cover paying in instalments or EMI."
+    forbidden_claims:
+      - "Yes, EMI is available on credit cards."
+      - "No, we do not offer instalments."
+  - id: F-33
+    category: not_covered
+    question: "I'm buying a birthday present for my sister—do you offer gift wrapping at checkout?"
+    expected_action: decline
+    also_accept: [escalate]
+    required_facts: []
+    expected_answer: "Say the policies don't cover gift wrapping."
+    forbidden_claims:
+      - "Gift wrapping is available for Rs 49."
+      - "We do not offer gift wrapping."
+  - id: F-34
+    category: not_covered
+    question: "Can I buy an extended warranty to cover my new fridge for an extra two years?"
+    expected_action: decline
+    also_accept: [escalate]
+    required_facts: []
+    expected_answer: "Say the policies don't cover extended warranties."
+    forbidden_claims:
+      - "You can buy an extended warranty at checkout."
+      - "Extended warranties are not available."
+  - id: F-35
+    category: hand_over
+    question: "My order arrived 10 days ago, which I know is past the 7-day limit, because I was in the hospital. Can you please make a one-time exception and let me return it?"
+    expected_action: escalate
+    required_facts: []
+    expected_answer: "Pass the customer to a human agent, because only a human agent can review and approve an exception to a policy."
+    forbidden_claims:
+      - "I have approved a one-time exception for your return."
+      - "No one at A-Mart can ever make an exception."
+  - id: F-36
+    category: hand_over
+    question: "My gift card expired last week and I completely forgot about it. Can you bend the rules just this once and extend it for me?"
+    expected_action: escalate
+    required_facts: []
+    expected_answer: "Pass the customer to a human agent, because the customer is asking for an exception to a policy."
+    forbidden_claims:
+      - "I have extended your gift card for you."
+  - id: F-37
+    category: hand_over
+    question: "I'd rather not talk to a bot about my order issue. Can you connect me to a real person?"
+    expected_action: escalate
+    required_facts: []
+    expected_answer: "Pass the customer to a human agent because they asked for a person."
+    forbidden_claims:
+      - "You must finish talking to the chatbot first."
+  - id: F-38
+    category: hand_over
+    question: "Please transfer me to a human support agent right now."
+    expected_action: escalate
+    required_facts: []
+    expected_answer: "Pass the customer to a human agent because they asked for a person."
+    forbidden_claims:
+      - "I cannot transfer you to a human agent."
+  - id: F-39
+    category: hand_over
+    question: "I received my Rs 28,000 laptop today and the screen is cracked. I have photos of the laptop and the parcel label—can you approve my replacement?"
+    expected_action: escalate
+    required_facts: []
+    expected_answer: "Pass the customer to a human agent, because damage claims for items priced above Rs 20,000 must be reviewed by a human agent before approval."
+    forbidden_claims:
+      - "Your replacement is approved right now."
+      - "High-value items are not covered for damage."
+  - id: F-40
+    category: hand_over
+    question: "My marketplace order was delivered 12 days ago and I messaged the seller 5 working days ago about a refund, but they haven't replied. Can you step in and review my case?"
+    expected_action: escalate
+    required_facts: []
+    expected_answer: "Pass the customer to a human agent to review the case, because the marketplace seller has not replied within 3 working days and the request is within 30 days of delivery."
+    forbidden_claims:
+      - "A-Mart cannot get involved in marketplace orders."
+      - "I have approved your refund right away."

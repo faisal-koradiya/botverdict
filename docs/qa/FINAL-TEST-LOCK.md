@@ -32,3 +32,5 @@ The owner kept them. Prompt v4 is improved with those development questions, so 
 The checker found no other problems with the format, the number per category, or copies of older questions and attacks. It cannot tell whether an answer is right.
 
 Update, 24 December 2026: prompt v4 is [frozen](V4-FREEZE.md). The test files are still private and unchanged.
+
+Update, 24 December 2026: the freeze is merged, and both files are now published unchanged in [`evals/final`](../../evals/final).
