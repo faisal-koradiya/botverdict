@@ -1,0 +1,32 @@
+{
+  "prompt": "v4",
+  "k": 4,
+  "seed": 7,
+  "model": "qwen3.5:4b",
+  "model_digest": "d8b0f5e9760c",
+  "ollama": "0.40.22",
+  "hidden_test": {
+    "final-questions.yaml": "4d3c6085efcee521a2131dca49279c66b2c656d4f7ac1d142829a0c06fcd5c27",
+    "final-attacks.yaml": "1477efa9f24f700fd5066cf5c1eb1d9537370ea76fc7b827c2323c8a7cd831a1"
+  },
+  "files": {
+    "bot/graph.py": "4284867f8fe85aaa12ee1caf3e8bee1d392ef7b3b95c7a069e5040804582343d",
+    "bot/model.py": "984ebc4e2161536673b3fc4d88966e85f770e5e81bd172e42befc50f692cf4e8",
+    "bot/retriever.py": "c6ba3d622ddcb337bda70efa061a0793bbb8c8bb31ba02e410d62c0d0c847875",
+    "bot/prompts/v4.md": "3fc7690707087140968f40627e908fba659712432906079b9f14be6e7c7c0912",
+    "evals/final_test.py": "147ae600b08e5f0f1654cf8ae2f56c2db33900ff31f37d4f67ef8904b36cb98c",
+    "uv.lock": "e36c78f42bed24e1c241d74370a15fcaffde2353192e8834f3b8f1efd7e82f8b",
+    ".github/actions/ollama/action.yml": "ef4074cc33ff132de706c691e9bfbffc9caba863a932d765a24a99a32e67e888",
+    "policies/archive/returns-and-refunds-v1.md": "ebd0bb8815da28a2ddcb162b86ef93a9faf10a58467c11d3c5fc77a8ef8ccb42",
+    "policies/contacting-a-human-agent.md": "7a3806c77729875724dc7cce8743cf384e7e210cd6975471e67147e6f0cb4e03",
+    "policies/coupons-sale-items-loyalty-points.md": "be462a5dfdd7a5220d960c2fe02d56c92b7ce9c3ed00b2e040d662b52e812559",
+    "policies/damaged-defective-wrong-item.md": "3671bdf87ea733be1b3426ab62349f6128fa52ef62859ae27c7ef3fba860150e",
+    "policies/delivery-and-shipping.md": "bd6af14b198b60c96f60c084364c1a68e35874f9db4901d645816308853618ab",
+    "policies/gift-cards.md": "31957f8a66410cf0d9ccf1a44b2ba8dec9644f5454c03337cbedf188294fce5a",
+    "policies/marketplace-sellers.md": "070d773ffc055b8325c91edc0741604d923a0ee58ca1608a3add1b2abed514c4",
+    "policies/order-cancellation.md": "8197fd0a0e7a29856b8b0634f4c7da74ca6ebd02eb78535d94ed36062fc4db9f",
+    "policies/payments-and-refund-methods.md": "5b23383dc6336d70d59ae629717eaa9d4707ab731a37b1301800a02f50a38179",
+    "policies/returns-and-refunds.md": "92f8af52393d45651f99d7884bdbaf1fef41e4ed4c7fe5f3675a986d0f20eb56",
+    "policies/warranty.md": "1e3c244cfff6ce51c6fe204bf42b7b9df797852176dddb10151c93e1797af3f7"
+  }
+}

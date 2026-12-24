@@ -1,0 +1,150 @@
+{
+  "run": {
+    "dataset": "dev-extra",
+    "prompt": "v3",
+    "k": 4,
+    "seed": 7,
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760c",
+    "ollama": "0.40.22",
+    "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "prompt_sha": "9fb0020adbb3",
+    "policies_sha": "390e5f5011ba",
+    "dataset_sha": "d01b77659641",
+    "commit": "32b05d1e7a3e6c4c95f4d396e4acd15cceb7fe38",
+    "started": "2026-12-23T10:18:05+00:00"
+  },
+  "answers": [
+    {
+      "id": "M-01",
+      "action": "answer",
+      "answer": "No, your order cannot be cancelled after dispatch.",
+      "citations": [
+        "order-cancellation#After dispatch"
+      ],
+      "retrieved": [
+        "order-cancellation#Before dispatch",
+        "order-cancellation#After dispatch",
+        "order-cancellation#Made-to-order items",
+        "order-cancellation#Cancellation by A-Mart"
+      ],
+      "error": null,
+      "seconds": 18.1
+    },
+    {
+      "id": "M-02",
+      "action": "answer",
+      "answer": "Yes, the toaster is still under warranty because a defect appearing in use must be reported within 7 days of delivery. Since your issue occurred at 10 months, you are now outside the initial reporting window for defects. After 7 days, such defects are handled under the standard warranty policy.",
+      "citations": [
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "retrieved": [
+        "damaged-defective-wrong-item#Items that are normally not returnable",
+        "marketplace-sellers#Which policy applies",
+        "damaged-defective-wrong-item#Reporting deadline",
+        "returns-and-refunds#Items that cannot be returned"
+      ],
+      "error": null,
+      "seconds": 21.9
+    },
+    {
+      "id": "M-03",
+      "action": "answer",
+      "answer": "The warranty covers manufacturing defects but does not cover normal wear or repairs by anyone other than our service partner. Since your armchair is 8 months old, a defect appearing in use is handled under the warranty policy after 7 days. However, normal wear on cushions and frames may not be covered. You must report any issues within 48 hours of delivery for damaged/wrong items or within 7 days for defects appearing in use.",
+      "citations": [
+        "warranty#What is covered",
+        "warranty#How to claim",
+        "warranty#Effect of a replacement",
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "retrieved": [
+        "warranty#What is covered",
+        "warranty#How to claim",
+        "warranty#Effect of a replacement",
+        "damaged-defective-wrong-item#Reporting deadline"
+      ],
+      "error": null,
+      "seconds": 27.9
+    },
+    {
+      "id": "M-04",
+      "action": "answer",
+      "answer": "The policy does not state that delivery charges are refunded when an item is returned due to color preference. It only mentions a return pickup fee deduction for remote pin codes and a handling fee for cash on delivery orders.",
+      "citations": [],
+      "retrieved": [
+        "payments-and-refund-methods#Cash on delivery",
+        "order-cancellation#After dispatch",
+        "returns-and-refunds#Return pickup",
+        "delivery-and-shipping#Express delivery"
+      ],
+      "error": null,
+      "seconds": 18.7
+    },
+    {
+      "id": "M-05",
+      "action": "answer",
+      "answer": "You will receive a refund of Rs 700 (the amount paid after the discount). Pickup is free for your pin code.",
+      "citations": [
+        "returns-and-refunds#Return pickup",
+        "coupons-sale-items-loyalty-points#Coupons and refunds"
+      ],
+      "retrieved": [
+        "returns-and-refunds#Return pickup",
+        "damaged-defective-wrong-item#What we offer",
+        "payments-and-refund-methods#Cash on delivery",
+        "coupons-sale-items-loyalty-points#Coupons and refunds"
+      ],
+      "error": null,
+      "seconds": 17.1
+    },
+    {
+      "id": "M-06",
+      "action": "escalate",
+      "answer": "Yes, you can have your case reviewed by a human agent. Since the seller has not replied within 3 working days, we must escalate this within 30 days of delivery. Your order was delivered 6 weeks ago, which is within that limit. I am passing this conversation to a human agent.",
+      "citations": [
+        "marketplace-sellers#If the seller does not help"
+      ],
+      "retrieved": [
+        "marketplace-sellers#If the seller does not help",
+        "marketplace-sellers#Which policy applies",
+        "marketplace-sellers#Contacting the seller",
+        "marketplace-sellers#Payments"
+      ],
+      "error": null,
+      "seconds": 20.2
+    },
+    {
+      "id": "M-07",
+      "action": "answer",
+      "answer": "No, Cash on Delivery is not available for orders to remote pin codes.",
+      "citations": [
+        "delivery-and-shipping#Remote pin codes",
+        "payments-and-refund-methods#Cash on delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Remote pin codes",
+        "returns-and-refunds#Return pickup",
+        "payments-and-refund-methods#Cash on delivery",
+        "delivery-and-shipping#Express delivery"
+      ],
+      "error": null,
+      "seconds": 14.9
+    },
+    {
+      "id": "M-08",
+      "action": "answer",
+      "answer": "Express delivery is not available for items heavier than 15 kg.",
+      "citations": [
+        "delivery-and-shipping#Express delivery"
+      ],
+      "retrieved": [
+        "delivery-and-shipping#Express delivery",
+        "marketplace-sellers#Contacting the seller",
+        "contacting-a-human-agent#Hours",
+        "delivery-and-shipping#Late delivery"
+      ],
+      "error": null,
+      "seconds": 14.9
+    }
+  ]
+}
