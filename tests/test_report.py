@@ -17,3 +17,12 @@ def test_reading_covers_each_failed_case_once():
     reading = json.loads((ROOT / "results/holdout-v3/reading.json").read_text())
     assert {c["id"] for c in scores if not c["passed"]} == {*reading["failed_but_safe"], *reading["failed_and_wrong"]}
     assert set(reading["passed_but_wrong"]) <= {c["id"] for c in scores if c["passed"]}
+
+
+def test_page_shows_the_v4_limits_from_the_saved_scores():
+    page = build()
+    limits = json.loads((ROOT / "results/final-v4/scores.json").read_text())["limits"]
+    right = limits["correct_replies"]
+    assert f"{right['correct']} of {right['of']}" in page
+    assert f"{len(limits['false_promises']['found'])} in {limits['false_promises']['of']} replies" in page
+    assert f"missed {sum(not v['ok'] for v in limits.values())} of 4 limits" in page

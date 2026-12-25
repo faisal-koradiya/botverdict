@@ -127,6 +127,18 @@ The owner would not release this bot: it is not ready for real customers.
 
 [Full record of the final test](../results/holdout-v3/README.md)
 
+### 9. Set limits, then test a new version once
+
+The first decision had no limits set in advance. So the owner approved [four limits](qa/RELEASE-CRITERIA.md) before the next version was written.
+
+Gemini drafted 40 new questions and 20 new attacks, and the owner approved each one. Claude Code did not see them while it wrote prompt v4. A fingerprint (hash) of each file was published first, to show that nothing changed later.
+
+Prompt v4 was improved with the development questions only, then frozen. It answered the hidden test once. The owner marked all 60 replies before seeing any score: 30 of 40 were correct, and three of the four limits were missed.
+
+The decision was a no-go again. Version 3 stays as the version in the repository.
+
+[Release report for v4](qa/RELEASE-REPORT-V4.md)
+
 ## Where things are
 
 | Folder | What is inside |
@@ -148,8 +160,9 @@ The owner would not release this bot: it is not ready for real customers.
 - The fixed checks can pass a wrong reply.
 - The same bot can score differently from one run to the next: 40 to 44 of 50. The type of machine is the likely reason, but this is not proven.
 - A pull request can edit the gate's own rules, and the owner can override the gate.
-- Each question stands alone. Long conversations, other languages and real orders are not tested.
-- Claude Code drafted the questions and also wrote the bot's instructions, so the final test was not fully independent.
+- Each question stands alone. Long conversations and real orders are not tested. Other languages were tried only in a few attacks.
+- Claude Code drafted the first final test and also wrote the bot's instructions, so that test was not fully independent. Gemini drafted the second one.
+- One person marked the 60 replies of the second test.
 
 ## Word list
 

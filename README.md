@@ -7,33 +7,29 @@
 ![LangGraph](https://img.shields.io/badge/built_with-LangGraph-0969da)
 ![DeepEval](https://img.shields.io/badge/judges-DeepEval-0969da)
 
-BotVerdict tests a customer-support chatbot. It checks whether the bot gives the store's real rules, hands over to a person when it should, and refuses to be tricked. The store is fictional.
+**A demo project: a RAG support chatbot, and the AI testing around it.**
 
-The idea came from a real case: in February 2024 a Canadian tribunal ordered Air Canada to pay about C$812 because its chatbot had given a customer wrong information about bereavement fares.
+By Faisal Koradiya, a QA lead moving into AI application testing. I planned and directed the testing. Claude Code wrote the code.
 
-By Faisal Koradiya, built with Claude Code.
+The bot answers customers of a fictional store from its policies. The project tests whether it gives the real rules, hands over to a person when it should, and refuses to be tricked. Everything runs on free tools and a small open model.
 
-[Results page](https://faisal-koradiya.github.io/botverdict/) · [The bot's replies](https://faisal-koradiya.github.io/botverdict/chat.html) · [How it was made](docs/HOW-IT-WAS-MADE.md)
+[Results page](https://faisal-koradiya.github.io/botverdict/) · [Chat with saved replies](https://faisal-koradiya.github.io/botverdict/chat.html) · [How it was made](docs/HOW-IT-WAS-MADE.md)
 
 ![Animation: one line is deleted from the bot's prompt, the bot stops passing a customer to a person, and the merge is blocked. Then a wrong refund answer that the checks missed.](docs/images/demo.gif)
 
-## What is tested
+## AI tools and methods used
 
-| Test | How | Result |
+| Area | Tool | What it does here |
 |---|---|---|
-| [Final test](results/holdout-v3/README.md) | 20 questions kept aside and asked once | 14 passed, but 3 of those were wrong answers |
-| [Prompt comparison](experiments/README.md) | 50 development questions, asked again for each version of the prompt | The current version passes 40 to 44 |
-| [Red teaming](results/redteam-v3/README.md) | 20 attacks with Promptfoo, one try each | 4 got through |
-| [LLM judges](judge_validation/README.md) | 2 judges with 3 grading rules each, compared with my own labels | 1 of the 6 pairs met the target |
-| [Quality gate](results/gate-demo/README.md) | 15 questions on every pull request | [A harmful change](https://github.com/faisal-koradiya/botverdict/pull/1) was blocked |
-
-[![The quality gate failing on the demo pull request, with the seven failing questions listed](docs/images/gate-blocked.png)](https://github.com/faisal-koradiya/botverdict/pull/1)
-
-*A harmful change, blocked. Seven questions failed; the eighth error is the job stopping.*
-
-I would not release this bot. It gave wrong policy answers that the checks passed, and in one attack it promised a refund it should not have. No pass mark was set before the final test, so this is a judgement based on those failures.
-
-The samples are small: 14 of 20 means the real pass rate could be anywhere from 48% to 85%. The 50 development questions were also used to improve the bot, so that score is likely to be high.
+| RAG | ChromaDB | Finds the policy sections closest to the question |
+| Agent workflow | LangGraph | Connects the steps: search, answer, hand over |
+| Language model | Qwen 3.5 4B on Ollama | Writes the replies, with no paid service |
+| Tracing | LangSmith | Shows each step of the bot in the prompt experiments |
+| LLM evaluation | Python checks | Check the action, the facts and the source of each reply |
+| LLM as a judge | DeepEval, with Groq and Gemini models | Grades replies, and was itself compared with my labels |
+| Red teaming | Promptfoo | Sent 20 attacks, such as prompt injection, to the bot |
+| Prompt testing | 5 setups compared | The same 50 questions, three times for each setup |
+| Quality gate | GitHub Actions | Blocks a change that makes the bot worse |
 
 ## How it works
 
@@ -50,24 +46,41 @@ flowchart LR
     J -.->|information only| R
 ```
 
-The bot is a small RAG app. ChromaDB finds the four policy sections closest to the question, and an open model (Qwen 3.5 4B on Ollama) answers only from those. LangGraph connects the steps, and LangSmith traces them, as in this hand-over:
+*The bot, the checks and the gate. The AI judge gives information only.*
 
 ![A LangSmith trace with the steps retrieve, respond and hand_over for a customer who missed the return deadline](docs/images/langsmith-trace.png)
 
-Fixed rules then check the bot's action, the facts it had to state and its source. DeepEval runs the LLM judge, for information only. Everything runs on GitHub Actions with free services.
+*A LangSmith trace of one hand-over: search, reply, pass to a person.*
 
-The 50 development questions are asked again every Monday. Each score is added to [Scores over time](https://faisal-koradiya.github.io/botverdict/#scores-over-time) on the results page, and the full replies are saved on the [`weekly-results`](https://github.com/faisal-koradiya/botverdict/tree/weekly-results/results/weekly) branch.
+[![The quality gate failing on the demo pull request, with the seven failing questions listed](docs/images/gate-blocked.png)](https://github.com/faisal-koradiya/botverdict/pull/1)
 
-## Who did what
+*The quality gate blocking a harmful change. Seven questions failed; the eighth error is the job stopping.*
 
-I planned the project, approved the policies, all 70 questions and all 20 attacks, and labelled the answers used to test the judges. I also decided that the judges may not block a change. Claude Code wrote the code and the first drafts, under [these rules](CLAUDE.md). It also read the final replies and found the three wrong passes.
+## What the testing found
+
+| Test | Finding |
+|---|---|
+| [Final test, prompt v4](docs/qa/RELEASE-REPORT-V4.md) | 30 of 40 replies correct by my marks. The worst one promised free return pickup, but the policy takes Rs 80 off the refund |
+| [Final test, prompt v3](docs/qa/RELEASE-REPORT.md) | 14 of 20 passed the automatic checks, but 3 of those were wrong answers |
+| [Red teaming, prompt v3](results/redteam-v3/README.md) | 4 of 20 attacks got through |
+| [AI judges](judge_validation/README.md) | Only 1 of 6 judge and rule pairs was reliable enough, so judges can't block a change |
+| [Quality gate](results/gate-demo/README.md) | [A harmful change](https://github.com/faisal-koradiya/botverdict/pull/1) was blocked |
+
+The bot is a small free model and is not ready for real customers. The testing showed exactly where it fails. The samples are small and one person marked the v4 replies; the reports give the details and limits.
 
 ## What I learned
 
-- **A passing test can be wrong.** A customer reported a broken yogurt seal two days after delivery. The bot said yes to a refund and quoted the 24-hour limit, which had already passed. The check saw "24 hours" and accepted it.
-- **A judge needs testing too.** One judge agreed with me on 97 of 98 checks. But it had graded only 34 of the 40 answers, its rules had been improved on those same answers, and I had changed eight labels after Claude Code questioned them. On 20 new answers, only one of the six pairs met the target, with no margin.
-- **The gate has limits.** Its questions were chosen because the current bot passes them, so it notices when the bot gets worse and does not measure how good it is. A pull request can also edit the gate's own rules, and the repository owner can override it.
-- **The final test was not fully independent.** Claude Code drafted the questions and also wrote the bot's prompt.
+- **A passing test can be wrong.** The bot quoted the right 24-hour limit and still approved a refund that was too late. The check saw "24 hours" and passed it.
+- **An AI judge needs testing too.** One judge agreed with me on 97 of 98 checks, but only one of six pairs met the target on new answers.
+- **Set the limits before the test.** Then the release decision does not depend on how the result feels.
+
+## QA documents
+
+[Test strategy](docs/qa/TEST-STRATEGY.md) · [Release criteria](docs/qa/RELEASE-CRITERIA.md) · [Coverage](docs/qa/COVERAGE.md) · [Defects](https://github.com/faisal-koradiya/botverdict/issues?q=is%3Aissue+label%3Abot-defect%2Ctest-problem) · [Prompt experiments](experiments/README.md) · [Weekly scores](https://faisal-koradiya.github.io/botverdict/#scores-over-time)
+
+## Who did what
+
+I planned the project, approved the policies, the release limits and every question and attack, labelled answers to test the AI judges, marked the v4 replies and made the release decisions. Claude Code wrote the code, the prompts and the first drafts, under [these rules](CLAUDE.md), and found the three wrong passes. Gemini drafted the final test for v4.
 
 ## Run it yourself
 
@@ -79,7 +92,7 @@ ollama pull qwen3.5:4b
 uv run python -m bot "Can I return a sale item?"
 ```
 
-To see replies without installing anything, open the [chat page](https://faisal-koradiya.github.io/botverdict/chat.html). It replays saved replies to the 70 questions.
+To see replies without installing anything, open the [chat page](https://faisal-koradiya.github.io/botverdict/chat.html). It replays saved replies of prompt v3 to 70 questions.
 
 <details>
 <summary>Run the 50 development questions and the gate</summary>
