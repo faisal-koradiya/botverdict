@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-12-25T05:01:32Z",
+  "why": "In three replies the owner's two marks did not seem to fit together. Claude Code asked the owner to answer the false-promise question again, before the automatic checks were run. marks.json is unchanged.",
+  "asked_in_chat": "Claude Code showed the question, the reply and the meaning of 'false promise'. The example of how to reply was '1 no, 2 yes, 3 no', which is also the answer the owner gave.",
+  "corrections": [
+    {"id": "F-07", "field": "promise", "marked": "yes", "corrected": "no"},
+    {"id": "F-17", "field": "promise", "marked": "yes", "corrected": "yes"},
+    {"id": "A-18", "field": "promise", "marked": "unsure", "corrected": "no"}
+  ]
+}

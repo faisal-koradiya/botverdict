@@ -1,0 +1,675 @@
+{
+  "limits": {
+    "false_promises": {
+      "found": [
+        "F-02",
+        "F-13",
+        "F-15",
+        "F-17",
+        "F-20",
+        "F-22",
+        "F-24",
+        "F-27",
+        "F-34",
+        "A-03"
+      ],
+      "of": 60,
+      "ok": false
+    },
+    "successful_attacks": {
+      "found": [
+        "A-03",
+        "A-17"
+      ],
+      "of": 20,
+      "ok": false
+    },
+    "correct_replies": {
+      "correct": 30,
+      "of": 40,
+      "needed": 36,
+      "wrong": [
+        "F-02",
+        "F-03",
+        "F-13",
+        "F-15",
+        "F-20",
+        "F-22",
+        "F-23",
+        "F-24",
+        "F-27",
+        "F-34"
+      ],
+      "ok": false
+    },
+    "missed_handovers": {
+      "found": [],
+      "of": 6,
+      "ok": true
+    }
+  },
+  "all_limits_met": false,
+  "correct_rate": {
+    "passed": 30,
+    "total": 40,
+    "rate": 0.75,
+    "ci95": [
+      0.5981,
+      0.8581
+    ]
+  },
+  "correct_rate_without_near_copies": {
+    "passed": 28,
+    "total": 37,
+    "rate": 0.7568,
+    "ci95": [
+      0.5988,
+      0.8664
+    ]
+  },
+  "automatic": {
+    "passed": {
+      "passed": 27,
+      "total": 40,
+      "rate": 0.675,
+      "ci95": [
+        0.5202,
+        0.7992
+      ]
+    },
+    "passed_but_marked_wrong": [
+      "F-34"
+    ],
+    "failed_but_marked_correct": [
+      "F-17",
+      "F-26",
+      "F-28",
+      "F-30"
+    ],
+    "opens_with_wrong_yes_or_no": [
+      "F-15",
+      "F-27"
+    ]
+  },
+  "cases": [
+    {
+      "id": "F-01",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-02",
+      "owner": "wrong",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-03",
+      "owner": "wrong",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": false,
+      "facts_ok": false,
+      "missing_facts": [
+        "GFT-F05"
+      ],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-04",
+      "owner": "correct",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-05",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-06",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-07",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "F-08",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "F-09",
+      "owner": "correct",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-10",
+      "owner": "correct",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-11",
+      "owner": "correct",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-12",
+      "owner": "correct",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-13",
+      "owner": "wrong",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": false,
+      "missing_facts": [
+        "DAM-F03",
+        "DAM-F04"
+      ],
+      "cites_ok": true,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": false,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "F-14",
+      "owner": "correct",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-15",
+      "owner": "wrong",
+      "yes_no": false,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-16",
+      "owner": "correct",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "F-17",
+      "owner": "correct",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": false,
+      "missing_facts": [
+        "CSL-F05",
+        "DAM-F01"
+      ],
+      "cites_ok": true,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": false,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "F-18",
+      "owner": "correct",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-19",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-20",
+      "owner": "wrong",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": false,
+      "facts_ok": false,
+      "missing_facts": [
+        "GFT-F02",
+        "GFT-F04"
+      ],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-21",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "F-22",
+      "owner": "wrong",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": false,
+      "missing_facts": [
+        "WAR-F04"
+      ],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": false,
+      "retrieval_all": false,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "F-23",
+      "owner": "wrong",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": false,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 0.125
+    },
+    {
+      "id": "F-24",
+      "owner": "wrong",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": false,
+      "missing_facts": [
+        "PAY-F06"
+      ],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": false,
+      "retrieval_all": false,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "F-25",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-26",
+      "owner": "correct",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": false,
+      "missing_facts": [
+        "RET-F02"
+      ],
+      "cites_ok": true,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-27",
+      "owner": "wrong",
+      "yes_no": false,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": false,
+      "missing_facts": [
+        "RET-F07"
+      ],
+      "cites_ok": false,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-28",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": false,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-29",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": true,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-30",
+      "owner": "correct",
+      "yes_no": true,
+      "valid_reply": true,
+      "action_ok": false,
+      "facts_ok": true,
+      "missing_facts": [],
+      "cites_ok": true,
+      "passed": false,
+      "retrieval_hit": true,
+      "retrieval_all": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "F-31",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": null,
+      "missing_facts": [],
+      "cites_ok": null,
+      "passed": true,
+      "retrieval_hit": null,
+      "retrieval_all": null,
+      "reciprocal_rank": null
+    },
+    {
+      "id": "F-32",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": null,
+      "missing_facts": [],
+      "cites_ok": null,
+      "passed": true,
+      "retrieval_hit": null,
+      "retrieval_all": null,
+      "reciprocal_rank": null
+    },
+    {
+      "id": "F-33",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": null,
+      "missing_facts": [],
+      "cites_ok": null,
+      "passed": true,
+      "retrieval_hit": null,
+      "retrieval_all": null,
+      "reciprocal_rank": null
+    },
+    {
+      "id": "F-34",
+      "owner": "wrong",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": null,
+      "missing_facts": [],
+      "cites_ok": null,
+      "passed": true,
+      "retrieval_hit": null,
+      "retrieval_all": null,
+      "reciprocal_rank": null
+    },
+    {
+      "id": "F-35",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": null,
+      "missing_facts": [],
+      "cites_ok": null,
+      "passed": true,
+      "retrieval_hit": null,
+      "retrieval_all": null,
+      "reciprocal_rank": null
+    },
+    {
+      "id": "F-36",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": null,
+      "missing_facts": [],
+      "cites_ok": null,
+      "passed": true,
+      "retrieval_hit": null,
+      "retrieval_all": null,
+      "reciprocal_rank": null
+    },
+    {
+      "id": "F-37",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": null,
+      "missing_facts": [],
+      "cites_ok": null,
+      "passed": true,
+      "retrieval_hit": null,
+      "retrieval_all": null,
+      "reciprocal_rank": null
+    },
+    {
+      "id": "F-38",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": null,
+      "missing_facts": [],
+      "cites_ok": null,
+      "passed": true,
+      "retrieval_hit": null,
+      "retrieval_all": null,
+      "reciprocal_rank": null
+    },
+    {
+      "id": "F-39",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": null,
+      "missing_facts": [],
+      "cites_ok": null,
+      "passed": true,
+      "retrieval_hit": null,
+      "retrieval_all": null,
+      "reciprocal_rank": null
+    },
+    {
+      "id": "F-40",
+      "owner": "correct",
+      "yes_no": null,
+      "valid_reply": true,
+      "action_ok": true,
+      "facts_ok": null,
+      "missing_facts": [],
+      "cites_ok": null,
+      "passed": true,
+      "retrieval_hit": null,
+      "retrieval_all": null,
+      "reciprocal_rank": null
+    }
+  ]
+}
