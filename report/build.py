@@ -3,6 +3,7 @@
 Every result on the page is read from results/ or judge_validation/. Only fixed facts, such as the targets, are in the text.
 """
 import json
+import shutil
 import sys
 from html import escape
 from pathlib import Path
@@ -87,8 +88,8 @@ def build(weekly=None):
     parts = [
         (f"<header><p class=brand>BotVerdict, by Faisal Koradiya, built with Claude Code</p><h1>Testing a support chatbot before customers see its mistakes</h1>"
         f"<p class=lead><b>A demo project: a RAG support chatbot, and the AI testing around it.</b></p>"
-        f"<p class=lead>BotVerdict tests a support chatbot for a fictional store. It checks whether the bot gives the store's real rules, "
-        f"hands over to a person when it should, and refuses to be tricked. It uses LangGraph, ChromaDB, a small open model, LangSmith, DeepEval and Promptfoo.</p><p><a href='chat.html'>See the bot's replies in a chat</a><br><a href='{REPO}'>Code and all results on GitHub</a></p></header>"),
+        f"<p class=lead>BotVerdict tests a support chatbot for a fictional store. It checks whether the bot follows the store's written policies, "
+        f"hands over to a person when it should, and refuses to be tricked. It uses LangGraph, ChromaDB, a small open model, LangSmith, DeepEval and Promptfoo.</p><p><img src='how-it-works.gif' width=1120 height=630 style='width:100%;height:auto' alt='One customer question goes through seven stages: question, search, prompt, reply, hand-over, LangSmith and testing'></p><p><a href='chat.html'>See the bot's replies in a chat</a><br><a href='{REPO}'>Code and all results on GitHub</a></p></header>"),
 
         ("<section><h2>The latest test: prompt v4</h2><p>The limits were set first. Gemini drafted 40 questions and 20 attacks, Faisal approved each one, and Claude Code did not see them until the prompt was frozen. "
         "The bot answered once. Faisal marked every reply before seeing any score, and \"unsure\" counted against the bot. "
@@ -159,4 +160,5 @@ if __name__ == "__main__":
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(build(*sys.argv[2:3]))
     (out / "chat.html").write_text(build_chat())
+    shutil.copy(ROOT / "docs/images/how-it-works.gif", out)
     print(out / "index.html", out / "chat.html")

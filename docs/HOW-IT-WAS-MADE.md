@@ -33,6 +33,8 @@ There are three actions:
 
 For the example, the right action is `escalate`.
 
+![Animation: one customer question goes through seven stages](images/how-it-works.gif)
+
 This way of working is called RAG (retrieval-augmented generation): search first, then answer only from what was found.
 
 ## The tools
@@ -41,7 +43,7 @@ This way of working is called RAG (retrieval-augmented generation): search first
 |---|---|---|
 | Python, uv | The language, and the tool that installs packages | Common in AI testing; one command sets everything up |
 | LangGraph | Connects the bot's steps: search, answer, hand over | Each step is visible and can be tested |
-| ChromaDB | Finds policy sections by meaning | Runs locally, with no account |
+| ChromaDB | Finds policy sections by meaning, with the small model all-MiniLM-L6-v2 | Runs locally, with no account |
 | Ollama | Runs the AI model on an ordinary computer | Free, with no key |
 | Qwen 3.5 4B | The AI model that writes the replies | Open, and small enough for GitHub's free machines |
 | DeepEval | Runs the AI judge with written grading rules | A known library for testing AI |
@@ -97,7 +99,7 @@ These checks give the same result every time, but they cannot judge meaning. A r
 
 An AI judge can read for meaning, but it can also be wrong. So it had to agree with a person first.
 
-The owner labelled 40 answers, and the grading rules were improved over three rounds. One judge then agreed on 97 of 98 checks. That looked excellent, but the rules had been improved on those same answers.
+The owner labelled 40 answers, and the grading rules were improved over three rounds. One judge then agreed on 97 of 98 checks. That looked excellent, but the rules had been improved on those same answers, and the owner had changed eight labels after Claude Code questioned them.
 
 So the owner labelled 20 new answers, and the rules were frozen. Two judges with three grading rules each make six pairings. Only one reached the target, and only just. The owner decided that the AI judge may give information but may not block a change.
 
