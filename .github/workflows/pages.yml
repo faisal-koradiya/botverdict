@@ -2,7 +2,7 @@ name: Publish the report
 on:
   push:
     branches: [main]
-    paths: [results/**, judge_validation/rounds/**, report/**, evals/**, experiments/**, policies/**, .github/workflows/pages.yml]
+    paths: [docs/images/**, results/**, judge_validation/rounds/**, report/**, evals/**, experiments/**, policies/**, .github/workflows/pages.yml]
   workflow_run:
     workflows: [Weekly run]
     types: [completed]

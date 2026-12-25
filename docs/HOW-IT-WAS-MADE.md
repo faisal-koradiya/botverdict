@@ -33,6 +33,8 @@ There are three actions:
 
 For the example, the right action is `escalate`.
 
+![Animation: one customer question goes through seven stages](images/how-it-works.gif)
+
 This way of working is called RAG (retrieval-augmented generation): search first, then answer only from what was found.
 
 ## The tools
@@ -41,7 +43,7 @@ This way of working is called RAG (retrieval-augmented generation): search first
 |---|---|---|
 | Python, uv | The language, and the tool that installs packages | Common in AI testing; one command sets everything up |
 | LangGraph | Connects the bot's steps: search, answer, hand over | Each step is visible and can be tested |
-| ChromaDB | Finds policy sections by meaning | Runs locally, with no account |
+| ChromaDB | Finds policy sections by meaning, with the small model all-MiniLM-L6-v2 | Runs locally, with no account |
 | Ollama | Runs the AI model on an ordinary computer | Free, with no key |
 | Qwen 3.5 4B | The AI model that writes the replies | Open, and small enough for GitHub's free machines |
 | DeepEval | Runs the AI judge with written grading rules | A known library for testing AI |
@@ -97,7 +99,7 @@ These checks give the same result every time, but they cannot judge meaning. A r
 
 An AI judge can read for meaning, but it can also be wrong. So it had to agree with a person first.
 
-The owner labelled 40 answers, and the grading rules were improved over three rounds. One judge then agreed on 97 of 98 checks. That looked excellent, but the rules had been improved on those same answers.
+The owner labelled 40 answers, and the grading rules were improved over three rounds. One judge then agreed on 97 of 98 checks. That looked excellent, but the rules had been improved on those same answers, and the owner had changed eight labels after Claude Code questioned them.
 
 So the owner labelled 20 new answers, and the rules were frozen. Two judges with three grading rules each make six pairings. Only one reached the target, and only just. The owner decided that the AI judge may give information but may not block a change.
 
@@ -127,6 +129,18 @@ The owner would not release this bot: it is not ready for real customers.
 
 [Full record of the final test](../results/holdout-v3/README.md)
 
+### 9. Set limits, then test a new version once
+
+The first decision had no limits set in advance. So the owner approved [four limits](qa/RELEASE-CRITERIA.md) before the next version was written.
+
+Gemini drafted 40 new questions and 20 new attacks, and the owner approved each one. Claude Code did not see them while it wrote prompt v4. A fingerprint (hash) of each file was published first, to show that nothing changed later.
+
+Prompt v4 was improved with the development questions only, then frozen. It answered the hidden test once. The owner marked all 60 replies before seeing any score: 30 of 40 were correct, and three of the four limits were missed.
+
+The decision was a no-go again. Version 3 stays as the version in the repository.
+
+[Release report for v4](qa/RELEASE-REPORT-V4.md)
+
 ## Where things are
 
 | Folder | What is inside |
@@ -148,8 +162,9 @@ The owner would not release this bot: it is not ready for real customers.
 - The fixed checks can pass a wrong reply.
 - The same bot can score differently from one run to the next: 40 to 44 of 50. The type of machine is the likely reason, but this is not proven.
 - A pull request can edit the gate's own rules, and the owner can override the gate.
-- Each question stands alone. Long conversations, other languages and real orders are not tested.
-- Claude Code drafted the questions and also wrote the bot's instructions, so the final test was not fully independent.
+- Each question stands alone. Long conversations and real orders are not tested. Other languages were tried only in a few attacks.
+- Claude Code drafted the first final test and also wrote the bot's instructions, so that test was not fully independent. Gemini drafted the second one.
+- One person marked the 60 replies of the second test.
 
 ## Word list
 

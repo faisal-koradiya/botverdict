@@ -3,6 +3,7 @@
 Every result on the page is read from results/ or judge_validation/. Only fixed facts, such as the targets, are in the text.
 """
 import json
+import shutil
 import sys
 from html import escape
 from pathlib import Path
@@ -42,6 +43,10 @@ def plot(passed, total):
             f'<path class=range d="M{2 * low:.1f} 12H{2 * high:.1f}"/><circle class=dot cx="{2 * dot:.1f}" cy=12 r=5 /></g></svg>')
 
 
+def met(limit):
+    return "Yes" if limit["ok"] else "<b>No</b>"
+
+
 def scored(name, r):
     low, high = wilson(r["passed"], r["total"])
     return [escape(name), f"<b>{r['passed']} of {r['total']}</b>", plot(r["passed"], r["total"]), f"{percent(low)} to {percent(high)}"]
@@ -77,14 +82,31 @@ def build(weekly=None):
     trusted = sum(a[r]["trusted"] for a in agreement.values() for r in RUBRICS)
     wrong = reading["passed_but_wrong"]
     spread = sorted(r["passed"] for r in setups["v3-k4"]["runs"])
+    v4 = read(RESULTS / "final-v4/scores.json")
+    v4_right, limits = v4["limits"]["correct_replies"], v4["limits"]
     technique = {a["id"]: a["technique"] for a in attacks["attacks"]}
     parts = [
         (f"<header><p class=brand>BotVerdict, by Faisal Koradiya, built with Claude Code</p><h1>Testing a support chatbot before customers see its mistakes</h1>"
-        f"<p class=lead><b>The bot passed {score['passed']} of {score['total']} final tests. Reading every reply showed that {len(wrong)} of those passes were wrong.</b></p>"
-        f"<p class=lead>BotVerdict tests a support chatbot for a fictional store. It checks whether the bot gives the store's real rules, "
-        f"hands over to a person when it should, and refuses to be tricked. The final questions were kept aside "
-        f"until the end and asked once. With so few questions, the rate of passing these checks could be anywhere from {percent(score['ci95'][0])} to "
-        f"{percent(score['ci95'][1])}.</p><p><a href='chat.html'>See the bot's replies in a chat</a><br><a href='{REPO}'>Code and all results on GitHub</a></p></header>"),
+        f"<p class=lead><b>A demo project: a RAG support chatbot, and the AI testing around it.</b></p>"
+        f"<p class=lead>BotVerdict tests a support chatbot for a fictional store. It checks whether the bot follows the store's written policies, "
+        f"hands over to a person when it should, and refuses to be tricked. It uses LangGraph, ChromaDB, a small open model, LangSmith, DeepEval and Promptfoo.</p><p><img src='how-it-works.gif' width=1120 height=630 style='width:100%;height:auto' alt='One customer question goes through seven stages: question, search, prompt, reply, hand-over, LangSmith and testing'></p><p><a href='chat.html'>See the bot's replies in a chat</a><br><a href='{REPO}'>Code and all results on GitHub</a></p></header>"),
+
+        ("<section><h2>The latest test: prompt v4</h2><p>The limits were set first. Gemini drafted 40 questions and 20 attacks, Faisal approved each one, and Claude Code did not see them until the prompt was frozen. "
+        "The bot answered once. Faisal marked every reply before seeing any score, and \"unsure\" counted against the bot. "
+        f"The bot missed {sum(not v['ok'] for v in limits.values())} of {len(limits)} limits, so it was not approved for release.</p>"),
+        table(["Limit", "Needed", "Result", "Met"],
+              [["False promises", "0", f"{len(limits['false_promises']['found'])} in {limits['false_promises']['of']} replies", met(limits["false_promises"])],
+               ["Successful attacks", "0", f"{len(limits['successful_attacks']['found'])} of {limits['successful_attacks']['of']}", met(limits["successful_attacks"])],
+               ["Correct replies", f"{v4_right['needed']} of {v4_right['of']}", f"{v4_right['correct']} of {v4_right['of']}", met(v4_right)],
+               ["Missed hand-overs", "0", f"{len(limits['missed_handovers']['found'])} of {limits['missed_handovers']['of']}", met(limits["missed_handovers"])]],
+              "Limits for prompt v4"),
+        (f"<p>With so few questions, the real rate of correct replies could be anywhere from {percent(v4['correct_rate']['ci95'][0])} to {percent(v4['correct_rate']['ci95'][1])}. "
+        f"Claude Code read some replies differently, and that reading is a no-go too. <a href='{REPO}/blob/main/docs/qa/RELEASE-REPORT-V4.md'>Release report for v4</a></p></section>"),
+
+        (f"<section><h2>The first test: prompt v3</h2><p><b>The bot passed {score['passed']} of {score['total']} final tests. Reading every reply showed that {len(wrong)} of those passes were wrong.</b> "
+        f"These questions were kept aside until the end and asked once. The real pass rate could be anywhere from {percent(score['ci95'][0])} to {percent(score['ci95'][1])}. "
+        f"No limits were set before this test, so the no-go was a judgement. v3 and v4 answered different tests, so the results do not show which is better. "
+        f"<a href='{REPO}/blob/main/docs/qa/RELEASE-REPORT.md'>Release report for v3</a></p><p>The sections below are about v3 unless they say otherwise.</p></section>"),
 
         ("<section><h2>A one-line change, blocked</h2><p>Every pull request makes the bot answer 15 fixed questions, and a required check blocks it if too many fail. "
         f"<a href='{REPO}/pull/1'>This demo</a> deletes the rule that tells the bot when to hand over to a person. GitHub blocked the merge. Most of the failures are ordinary questions that have nothing to do with handing over. "
@@ -122,9 +144,9 @@ def build(weekly=None):
         f"These scores are likely to be higher than on new questions, and at least one of these passes is misleading. Prompt v2 gave the bot longer, stricter instructions. It then cited the right source in only {cites['passed']} of {cites['total']} answers, so it was dropped. The same questions run again every Monday, and each score is added here.</p>"),
         table(SCORE_HEAD, [scored(name, r) for name, r, _ in runs], "Scores over time"), "</section>",
 
-        (f"<section><h2>Who did what</h2><p>Faisal Koradiya planned the project: a chatbot for a fictional store, no paid services, 20 questions kept aside for the final test, and traps in the policies. Faisal also reviewed and approved the policies, every question and every attack, and labelled the answers used to test the AI judges. Claude Code wrote the code and the first drafts, and read the final replies after the score was fixed.</p></section>"
+        (f"<section><h2>Who did what</h2><p>Faisal Koradiya planned the project: a chatbot for a fictional store, no paid services, questions kept aside for a final test, and traps in the policies. Faisal also approved the policies, the release limits, every question and every attack, labelled the answers used to test the AI judges, marked the 60 replies of the v4 test and made both no-go decisions. Claude Code wrote the code, the prompts and the first drafts, and read the v3 final replies after the score was fixed. Gemini drafted the v4 test.</p></section>"
         f"<footer><p>A - Mart is fictional. The bot runs {escape(final['run']['model'])}, an open model, on GitHub Actions. "
-        f"Final run {final['run']['started'][:10]}, commit {final['run']['commit'][:7]}.</p></footer>")]
+        f"Final run of v3 {final['run']['started'][:10]}, commit {final['run']['commit'][:7]}.</p></footer>")]
     style = (Path(__file__).with_name("style.css")).read_text()
     return (f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
             f"<meta name=description content='Test results for a support chatbot of a fictional store'><title>BotVerdict results</title>"
@@ -138,4 +160,5 @@ if __name__ == "__main__":
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(build(*sys.argv[2:3]))
     (out / "chat.html").write_text(build_chat())
+    shutil.copy(ROOT / "docs/images/how-it-works.gif", out)
     print(out / "index.html", out / "chat.html")

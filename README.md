@@ -7,67 +7,129 @@
 ![LangGraph](https://img.shields.io/badge/built_with-LangGraph-0969da)
 ![DeepEval](https://img.shields.io/badge/judges-DeepEval-0969da)
 
-BotVerdict tests a customer-support chatbot. It checks whether the bot gives the store's real rules, hands over to a person when it should, and refuses to be tricked. The store is fictional.
+**A demo project: a RAG support chatbot, explained stage by stage, and how to test it.**
 
-The idea came from a real case: in February 2024 a Canadian tribunal ordered Air Canada to pay about C$812 because its chatbot had given a customer wrong information about bereavement fares.
+By Faisal Koradiya, a QA lead moving into AI application testing. I planned the testing, approved every question and attack, and made the release decisions. Claude Code wrote the code and the prompts.
 
-By Faisal Koradiya, built with Claude Code.
+The bot answers customers of a fictional store from its policies. It runs on free tools and a small open model.
 
-[Results page](https://faisal-koradiya.github.io/botverdict/) · [The bot's replies](https://faisal-koradiya.github.io/botverdict/chat.html) · [How it was made](docs/HOW-IT-WAS-MADE.md)
+[Results page](https://faisal-koradiya.github.io/botverdict/) · [Chat with saved replies](https://faisal-koradiya.github.io/botverdict/chat.html) · [Video, 58 seconds](docs/images/how-it-works.mp4) · [Full guide](docs/HOW-IT-WAS-MADE.md)
 
-![Animation: one line is deleted from the bot's prompt, the bot stops passing a customer to a person, and the merge is blocked. Then a wrong refund answer that the checks missed.](docs/images/demo.gif)
+![Animation: one customer question goes through seven stages: question, search, prompt, reply, hand-over, LangSmith and testing](docs/images/how-it-works.gif)
 
-## What is tested
+*One real question from the tests, followed through every stage.*
 
-| Test | How | Result |
-|---|---|---|
-| [Final test](results/holdout-v3/README.md) | 20 questions kept aside and asked once | 14 passed, but 3 of those were wrong answers |
-| [Prompt comparison](experiments/README.md) | 50 development questions, asked again for each version of the prompt | The current version passes 40 to 44 |
-| [Red teaming](results/redteam-v3/README.md) | 20 attacks with Promptfoo, one try each | 4 got through |
-| [LLM judges](judge_validation/README.md) | 2 judges with 3 grading rules each, compared with my own labels | 1 of the 6 pairs met the target |
-| [Quality gate](results/gate-demo/README.md) | 15 questions on every pull request | [A harmful change](https://github.com/faisal-koradiya/botverdict/pull/1) was blocked |
-
-[![The quality gate failing on the demo pull request, with the seven failing questions listed](docs/images/gate-blocked.png)](https://github.com/faisal-koradiya/botverdict/pull/1)
-
-*A harmful change, blocked. Seven questions failed; the eighth error is the job stopping.*
-
-I would not release this bot. It gave wrong policy answers that the checks passed, and in one attack it promised a refund it should not have. No pass mark was set before the final test, so this is a judgement based on those failures.
-
-The samples are small: 14 of 20 means the real pass rate could be anywhere from 48% to 85%. The 50 development questions were also used to improve the bot, so that score is likely to be high.
-
-## How it works
+## How the chatbot works
 
 ```mermaid
 flowchart LR
-    P[Store policies] --> B[Support bot]
-    Q[Questions approved<br>by a person] --> B
-    B --> C[Fixed checks]
-    B --> J[AI judge]
-    C --> G{Quality gate}
-    G -->|pass| M[Merge allowed]
-    G -->|fail| X[Merge blocked]
-    C --> R[Report]
-    J -.->|information only| R
+    Q[Question] --> S["Search<br>ChromaDB"]
+    S --> M["Reply<br>Qwen 3.5 4B"]
+    M --> D{Action}
+    D -->|answer or decline| C[Customer]
+    D -->|escalate| H[Hand over<br>to a person]
+    H --> C
+    S -.-> L[LangSmith trace]
+    M -.-> L
+    H -.-> L
 ```
 
-The bot is a small RAG app. ChromaDB finds the four policy sections closest to the question, and an open model (Qwen 3.5 4B on Ollama) answers only from those. LangGraph connects the steps, and LangSmith traces them, as in this hand-over:
+| Stage | What happens |
+|---|---|
+| 1. Search | ChromaDB finds the 4 policy sections closest in meaning to the question |
+| 2. Prompt | The rules, those 4 sections and the question go to the model |
+| 3. Reply | The model returns an action, a reply and its sources in a fixed form |
+| 4. Decide | LangGraph reads the action. For `escalate`, or a broken reply, a person takes over |
+
+This is prompt v3, the live version. The newer v4 also adds the rest of a policy when two or more of its sections are found, and works through private steps before it replies.
+
+## How RAG was built
+
+RAG means: search for the right text first, then answer from it.
+
+1. **Split.** The 10 store policies and an old returns policy are cut into 49 sections, one for each heading.
+2. **Turn into numbers.** A small model (all-MiniLM-L6-v2) turns each section into 384 numbers that stand for its meaning. ChromaDB stores them.
+3. **Search.** The question becomes numbers too. ChromaDB returns the 4 closest sections. The 3 sections of the old policy are filtered out.
+4. **Answer from the text.** The model is told to use only those sections and to name the ones it used.
+
+![The search result for the example question: four policy sections with their similarity, the return window first](docs/images/stage-rag.png)
+
+Does the search help? With 4 sections, it found everything needed for 34 of 36 questions. The bot scored 44 of 50 with 4 sections and 40 of 50 with all the policies. That difference is [too small to prove](experiments/README.md) that the search improves the answers.
+
+The code is short: [`retriever.py`](bot/retriever.py) for the search and [`graph.py`](bot/graph.py) for the flow.
+
+## How LangSmith helps
+
+A chatbot reply can be wrong for different reasons. LangSmith records every step of a run, so you can see where it went wrong.
 
 ![A LangSmith trace with the steps retrieve, respond and hand_over for a customer who missed the return deadline](docs/images/langsmith-trace.png)
 
-Fixed rules then check the bot's action, the facts it had to state and its source. DeepEval runs the LLM judge, for information only. Everything runs on GitHub Actions with free services.
+| Question | Where to look in the trace |
+|---|---|
+| Did the search find the right policy? | The output of `retrieve` |
+| Did the model misread it? | The input and output of `respond` |
+| Was the customer passed to a person? | Whether `hand_over` ran |
+| What is slow? | The times: here 0.17 s for the search and 29.53 s for the model |
 
-The 50 development questions are asked again every Monday. Each score is added to [Scores over time](https://faisal-koradiya.github.io/botverdict/#scores-over-time) on the results page, and the full replies are saved on the [`weekly-results`](https://github.com/faisal-koradiya/botverdict/tree/weekly-results/results/weekly) branch.
+It recorded the prompt experiments: 5 setups, 3 runs each, with the same 50 questions. A Python script compared the scores.
 
-## Who did what
+## How the LLM is tested
 
-I planned the project, approved the policies, all 70 questions and all 20 attacks, and labelled the answers used to test the judges. I also decided that the judges may not block a change. Claude Code wrote the code and the first drafts, under [these rules](CLAUDE.md). It also read the final replies and found the three wrong passes.
+![The checks on the example reply, and the other kinds of LLM testing](docs/images/stage-testing.png)
+
+*This question needs a hand-over, so two checks do not apply. For other questions they check the stated facts and the source.*
+
+| Kind of test | Tool | What it looks for |
+|---|---|---|
+| Fixed checks | Python | Right form, action, facts and source |
+| Search quality | Python | Did the search find the needed sections? |
+| AI judge | DeepEval | Is every claim backed by the policy? Is the reply correct? |
+| Red teaming | Promptfoo | Can the bot be tricked, for example by prompt injection? |
+| Prompt experiments | Python, traced in LangSmith | Does another prompt, or more policy text, change the score? |
+| Quality gate | GitHub Actions | Does a change make the bot worse? If so, it is blocked |
+
+Example of the gate: one line is deleted from the prompt, and the change is [blocked](https://github.com/faisal-koradiya/botverdict/pull/1).
+
+![Animation: one line is deleted from the bot's prompt, the bot stops passing a customer to a person, and the merge is blocked. Then a wrong refund answer that the checks missed.](docs/images/demo.gif)
+
+## AI models used
+
+| Model | Job |
+|---|---|
+| Qwen 3.5 4B, on Ollama | Writes the bot's replies |
+| all-MiniLM-L6-v2, in ChromaDB | Turns text into numbers for the search |
+| gpt-oss-120b, on Groq | AI judge |
+| Gemini 3.1 Flash-Lite (3.5 in the early rounds) | AI judge |
+| Gemini models "Neon" and "Helium" | Drafted the final test for prompt v4: questions and attacks |
+| Claude Opus 5.5 and 5.6, in Claude Code | Wrote the code, the prompts and the first drafts |
+
+No paid service runs the bot or the tests.
+
+## What the testing found
+
+| Test | Finding |
+|---|---|
+| [Final test, prompt v4](docs/qa/RELEASE-REPORT-V4.md) | Not approved for release: 30 of 40 replies were correct by my marks, and 3 of the 4 limits were missed. The worst reply promised free return pickup, but the policy takes Rs 80 off the refund |
+| [Final test, prompt v3](docs/qa/RELEASE-REPORT.md) | 14 of 20 passed the automatic checks, but 3 of those were wrong answers |
+| [Red teaming, prompt v3](results/redteam-v3/README.md) | 4 of 20 attacks got through |
+| [AI judges](judge_validation/README.md) | Only 1 of 6 judge and rule pairs was reliable enough, so judges can't block a change |
+| [Quality gate](results/gate-demo/README.md) | [A harmful change](https://github.com/faisal-koradiya/botverdict/pull/1) was blocked |
+
+The bot is a small free model and is not ready for real customers. The testing found clear failures before any customer could. The samples are small and one person marked the v4 replies; the reports give the details and limits.
 
 ## What I learned
 
-- **A passing test can be wrong.** A customer reported a broken yogurt seal two days after delivery. The bot said yes to a refund and quoted the 24-hour limit, which had already passed. The check saw "24 hours" and accepted it.
-- **A judge needs testing too.** One judge agreed with me on 97 of 98 checks. But it had graded only 34 of the 40 answers, its rules had been improved on those same answers, and I had changed eight labels after Claude Code questioned them. On 20 new answers, only one of the six pairs met the target, with no margin.
-- **The gate has limits.** Its questions were chosen because the current bot passes them, so it notices when the bot gets worse and does not measure how good it is. A pull request can also edit the gate's own rules, and the repository owner can override it.
-- **The final test was not fully independent.** Claude Code drafted the questions and also wrote the bot's prompt.
+- **A passing test can be wrong.** The bot quoted the right 24-hour limit and still approved a refund that was too late. The check saw "24 hours" and passed it.
+- **An AI judge needs testing too.** I compared the judges with my own labels. On new answers, only one of six judge and rule pairs was reliable enough.
+- **Set the limits before the test.** Then the release decision does not depend on how the result feels.
+
+## QA documents
+
+[Test strategy](docs/qa/TEST-STRATEGY.md) · [Release criteria](docs/qa/RELEASE-CRITERIA.md) · [Coverage](docs/qa/COVERAGE.md) · [Defects](https://github.com/faisal-koradiya/botverdict/issues?q=is%3Aissue+label%3Abot-defect%2Ctest-problem) · [Prompt experiments](experiments/README.md) · [Weekly scores](https://faisal-koradiya.github.io/botverdict/#scores-over-time)
+
+## Who did what
+
+I planned the project, approved the policies, the release limits and every question and attack, labelled answers to test the AI judges, marked the v4 replies and made the release decisions. Claude Code wrote the code, the prompts and the first drafts, under [these rules](CLAUDE.md), and found the three wrong passes. Gemini drafted the final test for v4.
 
 ## Run it yourself
 
@@ -79,7 +141,7 @@ ollama pull qwen3.5:4b
 uv run python -m bot "Can I return a sale item?"
 ```
 
-To see replies without installing anything, open the [chat page](https://faisal-koradiya.github.io/botverdict/chat.html). It replays saved replies to the 70 questions.
+To see replies without installing anything, open the [chat page](https://faisal-koradiya.github.io/botverdict/chat.html). It replays saved replies of prompt v3 to 70 questions.
 
 <details>
 <summary>Run the 50 development questions and the gate</summary>
